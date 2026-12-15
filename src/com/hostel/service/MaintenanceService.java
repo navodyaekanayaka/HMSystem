@@ -1,61 +1,73 @@
 package com.hostel.service;
 
+import com.hostel.dao.MaintenanceDAO;
+import com.hostel.exception.InvalidInputException;
+import com.hostel.exception.UnauthorizedAccessException;
 import com.hostel.model.MaintenanceTicket;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class MaintenanceService {
-    private final List<MaintenanceTicket> ticketQueue = new ArrayList<>();
 
-    public void addTicket(MaintenanceTicket ticket) {
-        if (ticket == null) {
-            throw new IllegalArgumentException("Ticket cannot be null.");
+    private final MaintenanceDAO dao = new MaintenanceDAO();
+
+    public void submitTicket(MaintenanceTicket t, String loggedInStudentId)
+            throws InvalidInputException, UnauthorizedAccessException, SQLException {
+
+        if (t.getStudentId() == null || !t.getStudentId().equals(loggedInStudentId)) {
+            throw new UnauthorizedAccessException("You can only submit tickets for yourself.");
         }
-        ticketQueue.add(ticket);
+        if (t.getBlockName() == null || t.getBlockName().trim().isEmpty()
+                || t.getRoomNo() == null || t.getRoomNo().trim().isEmpty()) {
+            throw new InvalidInputException("Block and room number are required.");
+        }
+        if (t.getDescription() == null || t.getDescription().trim().length() < 10) {
+            throw new InvalidInputException("Description must be at least 10 characters.");
+        }
+        dao.createTicket(t);
     }
 
-    public List<MaintenanceTicket> getAllTickets() {
-        return new ArrayList<>(ticketQueue);
-    }
-
-    public List<MaintenanceTicket> filterByStatus(String status) {
+    public List<MaintenanceTicket> getStudentTickets(String studentId) throws SQLException {
         List<MaintenanceTicket> result = new ArrayList<>();
-        if (status == null || status.trim().isEmpty() || status.equalsIgnoreCase("ALL")) {
-            result.addAll(ticketQueue);
-            return result;
-        }
-        String target = status.trim().toUpperCase();
-        for (MaintenanceTicket t : ticketQueue) {
-            if (t.getStatus() != null && t.getStatus().equalsIgnoreCase(target)) {
+        for (MaintenanceTicket t : dao.getAllTickets()) {
+            if (t.getStudentId().equals(studentId)) {
                 result.add(t);
             }
         }
         return result;
     }
 
-    public List<MaintenanceTicket> filterByBlock(String blockName) {
-        List<MaintenanceTicket> result = new ArrayList<>();
-        if (blockName == null || blockName.trim().isEmpty() || blockName.equalsIgnoreCase("ALL")) {
-            result.addAll(ticketQueue);
-            return result;
+    public void updateTicket(int ticketId, String newStatus, String remarks, String role)
+            throws InvalidInputException, UnauthorizedAccessException, SQLException {
+
+        if (!"STAFF".equals(role)) {
+            throw new UnauthorizedAccessException("Only maintenance staff can update tickets.");
         }
-        String target = blockName.trim().toUpperCase();
-        for (MaintenanceTicket t : ticketQueue) {
-            if (t.getBlockName() != null && t.getBlockName().equalsIgnoreCase(target)) {
+        if (newStatus == null || !(newStatus.equals("PENDING")
+                || newStatus.equals("IN_PROGRESS") || newStatus.equals("RESOLVED"))) {
+            throw new InvalidInputException("Invalid status: " + newStatus);
+        }
+        dao.updateTicketStatusAndRemarks(ticketId, newStatus, remarks);
+    }
+
+    public List<MaintenanceTicket> getRepairQueue(String status, String block) throws SQLException {
+        List<MaintenanceTicket> result = new ArrayList<>();
+        for (MaintenanceTicket t : dao.getAllTickets()) {
+            boolean okStatus = status == null || status.equals("ALL") || t.getStatus().equalsIgnoreCase(status);
+            boolean okBlock = block == null || block.trim().isEmpty()
+                    || t.getBlockName().toUpperCase().contains(block.trim().toUpperCase());
+            if (okStatus && okBlock) {
                 result.add(t);
             }
         }
+        result.sort((a, b) -> rank(b.getPriority()) - rank(a.getPriority()));
         return result;
     }
 
-    public boolean updateTicketStatusAndRemarks(int ticketId, String newStatus, String remarks) {
-        for (MaintenanceTicket t : ticketQueue) {
-            if (t.getTicketId() == ticketId) {
-                t.setStatus(newStatus);
-                t.setRemarks(remarks);
-                return true;
-            }
-        }
-        return false;
+    private int rank(String p) {
+        if ("HIGH".equals(p)) return 3;
+        if ("MEDIUM".equals(p)) return 2;
+        return 1;
     }
 }
