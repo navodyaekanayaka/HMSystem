@@ -15,6 +15,10 @@ public abstract class SharedRoom implements Allocatable {
     public SharedRoom(String roomNo, String blockName, String sharedTier,
                       int totalBeds, int occupiedBeds, double baseMonthlyFee,
                       String status, boolean active) {
+        if (totalBeds <= 0 || occupiedBeds < 0 ||
+        occupiedBeds > totalBeds || baseMonthlyFee < 0) {
+    throw new IllegalArgumentException("Invalid room details.");
+}
         this.roomNo = roomNo;
         this.blockName = blockName;
         this.sharedTier = sharedTier;
@@ -50,11 +54,12 @@ public abstract class SharedRoom implements Allocatable {
     public void releaseBed() {
         if (occupiedBeds > 0) {
             occupiedBeds--;
-            if (active && status.equals("FULL")) {
-                status = "AVAILABLE";
+           if (active && "FULL".equals(status)) {
+    status = "AVAILABLE";
+}
             }
         }
-    }
+    
 
     public String getRoomNo() { return roomNo; }
     public void setRoomNo(String roomNo) { this.roomNo = roomNo; }
