@@ -81,13 +81,14 @@ public class RoomAllocationService {
         }
 
         // Validate bed number
-        if (!bedNumber.matches("BED-[0-9]+")) {
+                // Validate bed number
+        if (!bedNumber.matches("B[0-9]+")) {
             throw new InvalidInputException(
-                    "Bed number must be in BED-1 format.");
+                    "Bed number must be in B1 format.");
         }
 
         int bedNo = Integer.parseInt(
-                bedNumber.substring(4));
+                bedNumber.substring(1));
 
         if (bedNo < 1 || bedNo > room.getTotalBeds()) {
             throw new InvalidInputException(
