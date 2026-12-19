@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.hostel.ui;
+import com.hostel.util.PasswordUtil;
 import com.hostel.util.DBConnection;
 
 /**
@@ -143,6 +144,7 @@ public class LoginFrame extends javax.swing.JFrame {
         String selectedRoleLabel = cmbRole.getSelectedItem().toString();
         String email = txtUsername.getText().trim(); // Users enter their email in this box
         String password = new String(txtPassword.getPassword()).trim();
+        String hashedPassword = PasswordUtil.hashPassword(password);
 
     if (email.isEmpty() || password.isEmpty()) {
         javax.swing.JOptionPane.showMessageDialog(this, "Please enter both email and password.");
@@ -164,7 +166,7 @@ public class LoginFrame extends javax.swing.JFrame {
          java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
 
         pst.setString(1, email);
-        pst.setString(2, password);
+        pst.setString(2, hashedPassword);
         pst.setString(3, dbRole);
 
         try (java.sql.ResultSet rs = pst.executeQuery()) {

@@ -3,6 +3,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.hostel.ui;
+import com.hostel.util.PasswordUtil;
 import com.hostel.util.DBConnection;
 
 /**
@@ -203,6 +204,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         String fullName = txtFullName.getText().trim();
         String email = txtEmail.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
+        String hashedPassword = PasswordUtil.hashPassword(password);
         String phone = txtPhone.getText().trim();
         String regNo = txtRegNo.getText().trim();
 
@@ -234,7 +236,7 @@ public class SignUpFrame extends javax.swing.JFrame {
         pst.setString(1, newUserId);
         pst.setString(2, fullName);
         pst.setString(3, email);
-        pst.setString(4, password);
+        pst.setString(4, hashedPassword);
         pst.setString(5, dbRole);
         pst.setString(6, phone);
         pst.setString(7, regNo.isEmpty() ? null : regNo);
