@@ -36,37 +36,34 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
 
-
 public class FeeBillingFrame extends JFrame {
 
     private final User currentUser;
     private final BillingService billingService;
     private List<Payment> displayedPayments;
 
-   
     private JLabel lblTotalPaid;
     private JLabel lblTotalPending;
 
-    
     private JTextField txtStudentId;
     private JComboBox<String> cmbBillingMonth;
     private JTextField txtAmountDue;
     private JTextField txtDueDate;
 
-    
     private JTextField txtSearch;
     private JComboBox<String> cmbStatusFilter;
 
-    
     private JTable tblPayments;
     private DefaultTableModel tableModel;
 
-    
     private JLabel lblSelectedBill;
     private JLabel lblCalculatedFine;
     private JCheckBox chkGracePeriod;
 
     public FeeBillingFrame(User currentUser) {
+        if (currentUser == null) {
+            throw new IllegalArgumentException("Current user cannot be null.");
+        }
         this.currentUser = currentUser;
         this.billingService = new BillingService();
         this.displayedPayments = new ArrayList<>();
@@ -82,7 +79,6 @@ public class FeeBillingFrame extends JFrame {
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
-        
         JPanel topPanel = new JPanel(new BorderLayout());
         topPanel.setBackground(new Color(30, 58, 95));
         topPanel.setBorder(BorderFactory.createEmptyBorder(12, 18, 12, 18));
@@ -100,14 +96,11 @@ public class FeeBillingFrame extends JFrame {
         topPanel.add(lblUser, BorderLayout.EAST);
         add(topPanel, BorderLayout.NORTH);
 
-       
         JPanel centerPanel = new JPanel(new BorderLayout(10, 10));
         centerPanel.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
 
-        
         JPanel upperSection = new JPanel(new BorderLayout(8, 8));
 
-        
         JPanel summaryPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 25, 8));
         summaryPanel.setBackground(new Color(238, 244, 250));
         summaryPanel.setBorder(BorderFactory.createLineBorder(new Color(200, 215, 230)));
@@ -124,7 +117,6 @@ public class FeeBillingFrame extends JFrame {
         summaryPanel.add(lblTotalPending);
         upperSection.add(summaryPanel, BorderLayout.NORTH);
 
-        
         if (!(currentUser instanceof Student)) {
             JPanel createBillPanel = new JPanel(new GridLayout(2, 5, 10, 6));
             createBillPanel.setBorder(BorderFactory.createTitledBorder("Generate New Monthly Bill"));
@@ -161,7 +153,6 @@ public class FeeBillingFrame extends JFrame {
             upperSection.add(createBillPanel, BorderLayout.CENTER);
         }
 
-       
         JPanel filterPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 6));
         filterPanel.setBorder(BorderFactory.createTitledBorder("Search & Filter Records"));
 
@@ -188,7 +179,6 @@ public class FeeBillingFrame extends JFrame {
         upperSection.add(filterPanel, BorderLayout.SOUTH);
         centerPanel.add(upperSection, BorderLayout.NORTH);
 
-       
         String[] columns = {
             "Bill ID", "Student ID", "Student Name", "Month",
             "Base Fee (Rs.)", "Late Fine (Rs.)", "Total (Rs.)",
@@ -217,8 +207,7 @@ public class FeeBillingFrame extends JFrame {
 
         add(centerPanel, BorderLayout.CENTER);
 
-       
-       JPanel bottomPanel = new JPanel(new GridLayout(2, 1, 5, 5));
+        JPanel bottomPanel = new JPanel(new GridLayout(2, 1, 5, 5));
         bottomPanel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createEmptyBorder(5, 15, 12, 15),
                 BorderFactory.createTitledBorder("Selected Bill Actions & Late Fee Calculator")
@@ -262,20 +251,20 @@ public class FeeBillingFrame extends JFrame {
             buttonStrip.add(btnDeleteBill);
         }
 
-       bottomPanel.add(infoStrip);
-       bottomPanel.add(buttonStrip);
+        bottomPanel.add(infoStrip);
+        bottomPanel.add(buttonStrip);
         add(bottomPanel, BorderLayout.SOUTH);
     }
 
-    
-
     private void loadData() {
         try {
+            List<Payment> result;
             if (currentUser instanceof Student) {
-                displayedPayments = billingService.getPaymentsByStudentId(currentUser.getUserId());
+                result = billingService.getPaymentsByStudentId(currentUser.getUserId());
             } else {
-                displayedPayments = billingService.getAllPayments();
+                result = billingService.getAllPayments();
             }
+            displayedPayments = (result != null) ? result : new ArrayList<>();
             populateTable(displayedPayments);
             updateSummaryLabels();
         } catch (SQLException ex) {
@@ -285,20 +274,25 @@ public class FeeBillingFrame extends JFrame {
 
     private void populateTable(List<Payment> list) {
         tableModel.setRowCount(0);
-        for (Payment p : list) {
-            Object[] row = {
-                p.getPaymentId(),
-                p.getStudentId(),
-                p.getStudentName(),
-                p.getBillingMonth(),
-                String.format("%.2f", p.getAmountDue()),
-                String.format("%.2f", p.getLateFine()),
-                String.format("%.2f", p.getTotalPayable()),
-                p.getDueDate(),
-                (p.getPaidDate() != null) ? p.getPaidDate() : "-",
-                p.getStatus()
-            };
-            tableModel.addRow(row);
+        if (list != null) {
+            for (Payment p : list) {
+                if (p == null) {
+                    continue;
+                }
+                Object[] row = {
+                    p.getPaymentId(),
+                    p.getStudentId(),
+                    p.getStudentName(),
+                    p.getBillingMonth(),
+                    String.format("%.2f", p.getAmountDue()),
+                    String.format("%.2f", p.getLateFine()),
+                    String.format("%.2f", p.getTotalPayable()),
+                    p.getDueDate(),
+                    (p.getPaidDate() != null) ? p.getPaidDate() : "-",
+                    p.getStatus()
+                };
+                tableModel.addRow(row);
+            }
         }
         lblSelectedBill.setText("Selected Bill: None (Click a row in the table above)");
         lblCalculatedFine.setText("Estimated Late Fine Today: Rs. 0.00");
@@ -310,6 +304,9 @@ public class FeeBillingFrame extends JFrame {
                 double paid = 0.0;
                 double pending = 0.0;
                 for (Payment p : displayedPayments) {
+                    if (p == null) {
+                        continue;
+                    }
                     if ("PAID".equalsIgnoreCase(p.getStatus())) {
                         paid += p.getTotalPayable();
                     } else {
@@ -320,8 +317,12 @@ public class FeeBillingFrame extends JFrame {
                 lblTotalPending.setText(String.format("My Total Due: Rs. %.2f", pending));
             } else {
                 Map<String, Double> summary = billingService.getFinancialSummary();
-                lblTotalPaid.setText(String.format("Total Collected: Rs. %.2f", summary.get("TOTAL_PAID")));
-                lblTotalPending.setText(String.format("Total Pending / Overdue: Rs. %.2f", summary.get("TOTAL_PENDING")));
+                double totalPaid = (summary != null && summary.get("TOTAL_PAID") != null)
+                        ? summary.get("TOTAL_PAID") : 0.0;
+                double totalPending = (summary != null && summary.get("TOTAL_PENDING") != null)
+                        ? summary.get("TOTAL_PENDING") : 0.0;
+                lblTotalPaid.setText(String.format("Total Collected: Rs. %.2f", totalPaid));
+                lblTotalPending.setText(String.format("Total Pending / Overdue: Rs. %.2f", totalPending));
             }
         } catch (SQLException ex) {
             showError("Could not calculate financial summary: " + ex.getMessage());
@@ -355,7 +356,6 @@ public class FeeBillingFrame extends JFrame {
             overdueDays = (int) ChronoUnit.DAYS.between(selected.getDueDate(), today);
         }
 
-        
         BillingService calculator = chkGracePeriod.isSelected()
                 ? new GracePeriodBillingService()
                 : billingService;
@@ -364,13 +364,11 @@ public class FeeBillingFrame extends JFrame {
         lblCalculatedFine.setText(String.format("Overdue: %d days | Estimated Fine: Rs. %.2f", overdueDays, previewFine));
     }
 
-   
-
     private void handleGenerateBill() {
         try {
-            String studentId = txtStudentId.getText();
+            String studentId = txtStudentId.getText().trim();
             String month = (cmbBillingMonth.getSelectedItem() != null)
-                    ? cmbBillingMonth.getSelectedItem().toString() : "";
+                    ? cmbBillingMonth.getSelectedItem().toString().trim() : "";
             double amount = Double.parseDouble(txtAmountDue.getText().trim());
             LocalDate dueDate = LocalDate.parse(txtDueDate.getText().trim());
 
@@ -393,25 +391,32 @@ public class FeeBillingFrame extends JFrame {
     }
 
     private void handleSearchAndFilter() {
-        String keyword = txtSearch.getText();
-        String status = cmbStatusFilter.getSelectedItem().toString();
+        String keyword = (txtSearch.getText() != null) ? txtSearch.getText().trim() : "";
+        String status = (cmbStatusFilter.getSelectedItem() != null)
+                ? cmbStatusFilter.getSelectedItem().toString() : "ALL";
 
         try {
             if (currentUser instanceof Student) {
-               
                 List<Payment> allMine = billingService.getPaymentsByStudentId(currentUser.getUserId());
                 List<Payment> filtered = new ArrayList<>();
-                for (Payment p : allMine) {
-                    boolean matchKey = keyword.trim().isEmpty()
-                            || p.getBillingMonth().toLowerCase().contains(keyword.trim().toLowerCase());
-                    boolean matchStatus = status.equals("ALL") || p.getStatus().equalsIgnoreCase(status);
-                    if (matchKey && matchStatus) {
-                        filtered.add(p);
+                if (allMine != null) {
+                    for (Payment p : allMine) {
+                        if (p == null) {
+                            continue;
+                        }
+                        String billingMonth = (p.getBillingMonth() != null) ? p.getBillingMonth().toLowerCase() : "";
+                        boolean matchKey = keyword.isEmpty() || billingMonth.contains(keyword.toLowerCase());
+                        boolean matchStatus = status.equals("ALL")
+                                || (p.getStatus() != null && p.getStatus().equalsIgnoreCase(status));
+                        if (matchKey && matchStatus) {
+                            filtered.add(p);
+                        }
                     }
                 }
                 displayedPayments = filtered;
             } else {
-                displayedPayments = billingService.searchAndFilter(keyword, status);
+                List<Payment> result = billingService.searchAndFilter(keyword, status);
+                displayedPayments = (result != null) ? result : new ArrayList<>();
             }
             populateTable(displayedPayments);
         } catch (SQLException ex) {
@@ -421,6 +426,10 @@ public class FeeBillingFrame extends JFrame {
 
     private void handleMarkAsPaid() {
         Payment selected = getSelectedPayment();
+        if (selected == null) {
+            showError("Please select a bill from the table first.");
+            return;
+        }
         try {
             double fineCharged = billingService.settlePayment(
                     currentUser, selected, LocalDate.now(), chkGracePeriod.isSelected());
@@ -493,7 +502,6 @@ public class FeeBillingFrame extends JFrame {
         JOptionPane.showMessageDialog(this, message, "Notice / Error", JOptionPane.ERROR_MESSAGE);
     }
 
-   
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
             User sampleUser = new User("ADM-001", "Administrative Officer", "admin1@hostel.uni.lk", "STAFF", "0771234567", true) {

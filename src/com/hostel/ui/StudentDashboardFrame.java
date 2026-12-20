@@ -24,13 +24,16 @@ public class StudentDashboardFrame extends JFrame {
     private final String studentId;
 
     public StudentDashboardFrame(String studentId) {
-        this.studentId = studentId;
+        this.studentId = (studentId != null && !studentId.trim().isEmpty())
+                ? studentId.trim()
+                : "Unknown";
+
         setTitle("Hostel Management System - Student Dashboard");
         setSize(1050, 640);
         setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
-        shell = new NavigationShell("Student Dashboard", "Student (" + studentId + ")");
+        shell = new NavigationShell("Student Dashboard", "Student (" + this.studentId + ")");
 
         shell.addNavButton("My Overview", e -> showOverview());
         shell.addNavButton("Warden View", e -> {
@@ -50,11 +53,23 @@ public class StudentDashboardFrame extends JFrame {
         JPanel main = new JPanel(new BorderLayout(16, 16));
         main.setOpaque(false);
 
-        Map<String, String> kpis = reportService.getStudentKPISummaries(studentId);
-        JPanel kpiGrid = new JPanel(new GridLayout(1, kpis.size(), 12, 12));
+        Map<String, String> kpis = null;
+        try {
+            kpis = reportService.getStudentKPISummaries(studentId);
+        } catch (Exception ex) {
+            // Prevents startup crash if database/XAMPP is offline
+        }
+
+        int cols = (kpis != null && !kpis.isEmpty()) ? kpis.size() : 1;
+        JPanel kpiGrid = new JPanel(new GridLayout(1, cols, 12, 12));
         kpiGrid.setOpaque(false);
-        for (Map.Entry<String, String> entry : kpis.entrySet()) {
-            kpiGrid.add(createKpiCard(entry.getKey(), entry.getValue(), new Color(123, 31, 162)));
+
+        if (kpis != null && !kpis.isEmpty()) {
+            for (Map.Entry<String, String> entry : kpis.entrySet()) {
+                kpiGrid.add(createKpiCard(entry.getKey(), entry.getValue(), new Color(123, 31, 162)));
+            }
+        } else {
+            kpiGrid.add(createKpiCard("Student Status", "No KPI data available (check database)", new Color(185, 45, 45)));
         }
 
         JTextArea notices = new JTextArea(
@@ -84,11 +99,11 @@ public class StudentDashboardFrame extends JFrame {
                 BorderFactory.createEmptyBorder(12, 12, 12, 12)
         ));
 
-        JLabel titleLbl = new JLabel(title);
+        JLabel titleLbl = new JLabel(title != null ? title : "");
         titleLbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         titleLbl.setForeground(new Color(90, 98, 110));
 
-        JLabel valueLbl = new JLabel(value);
+        JLabel valueLbl = new JLabel(value != null ? value : "-");
         valueLbl.setFont(new Font("Segoe UI", Font.BOLD, 16));
         valueLbl.setForeground(new Color(30, 40, 55));
 

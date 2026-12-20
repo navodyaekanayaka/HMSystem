@@ -57,6 +57,8 @@ public class LoginFrame extends javax.swing.JFrame {
 
         jLabel3.setText("Username:");
 
+        txtUsername.addActionListener(this::txtUsernameActionPerformed);
+
         jLabel4.setText("Password:");
 
         txtPassword.setText("jPasswordField1");
@@ -84,39 +86,32 @@ public class LoginFrame extends javax.swing.JFrame {
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGap(0, 433, Short.MAX_VALUE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.CENTER)
+                    .addComponent(chkShowPassword)
+                    .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(70, 70, 70)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(jLabel2)
+                        .addGap(42, 42, 42)
+                        .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel3)
+                        .addGap(49, 49, 49)
+                        .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(1, 1, 1)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(cmbRole, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(txtUsername)))
-                            .addComponent(chkShowPassword)
-                            .addComponent(txtPassword)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(62, 62, 62)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(btnLogin)
-                            .addComponent(btnSignUp))))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 37, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(31, 31, 31))
+                        .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnLogin)
+                    .addComponent(btnSignUp))
+                .addGap(396, 396, 396))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(17, 17, 17)
+                .addGap(28, 28, 28)
                 .addComponent(jLabel1)
-                .addGap(29, 29, 29)
+                .addGap(53, 53, 53)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -134,7 +129,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addComponent(btnLogin)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSignUp)
-                .addContainerGap(37, Short.MAX_VALUE))
+                .addContainerGap(380, Short.MAX_VALUE))
         );
 
         pack();
@@ -171,24 +166,28 @@ public class LoginFrame extends javax.swing.JFrame {
 
         try (java.sql.ResultSet rs = pst.executeQuery()) {
             if (rs.next()) {
-                String userId = rs.getString("user_id");
-                String fullName = rs.getString("full_name");
+            String userId = rs.getString("user_id");
+            String fullName = rs.getString("full_name");
 
-                javax.swing.JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + selectedRoleLabel + ")!");
+            javax.swing.JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + selectedRoleLabel + ")!");
 
-                switch (dbRole) {
-                    case "WARDEN":
-                        // new WardenDashboardFrame(userId, fullName).setVisible(true);
-                        break;
-                    case "STUDENT":
-                        // new StudentDashboardFrame(userId, fullName).setVisible(true);
-                        break;
-                    case "STAFF":
-                        // new AdminDashboardFrame(userId, fullName).setVisible(true);
-                        break;
-                }
-                this.dispose();
-            } else {
+            // Build the User object matching exact constructors
+            com.hostel.model.User loggedInUser = null;
+            switch (dbRole) {
+                case "WARDEN":
+                    loggedInUser = new com.hostel.model.Warden(userId, fullName, email, "", true);
+                    break;
+                case "STUDENT":
+                    loggedInUser = new com.hostel.model.Student(userId, fullName, email, "", true, "", "", "");
+                    break;
+                case "STAFF":
+                    loggedInUser = new com.hostel.model.AdministrativeStaff(userId, fullName, email, "", true);
+                    break;
+            }
+
+            // Route to the right dashboard and automatically dispose of LoginFrame
+            RoleRouter.routeToDashboard(loggedInUser, this);
+        }else {
                 javax.swing.JOptionPane.showMessageDialog(this,
                         "Invalid email, password, or role.",
                         "Login Failed",
@@ -218,6 +217,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private void txtPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPasswordMouseClicked
         txtPassword.setText("");
     }//GEN-LAST:event_txtPasswordMouseClicked
+
+    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsernameActionPerformed
 
     /**
      * @param args the command line arguments
