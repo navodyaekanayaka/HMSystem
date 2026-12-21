@@ -189,4 +189,24 @@ public class UserDAO {
                     "Email or registration number already belongs to another user.");
         }
     }
+      /**
+     * Finds one user by user id (used to fill the Edit form).
+     * Returns null when no such user exists.
+     */
+    public User findById(String userId) throws SQLException {
+        String sql = "SELECT * FROM users WHERE user_id = ?";
+
+        try (Connection con = DBConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return mapRow(rs);
+                }
+            }
+        }
+        return null;
+    }  
 }
