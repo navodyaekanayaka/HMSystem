@@ -17,25 +17,40 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author LapMart_lk
  */
-public class StaffMaintenanceForm extends javax.swing.JFrame {
+public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StaffMaintenanceForm.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(StaffMaintenanceDashboardForm.class.getName());
 
     /**
-     * Creates new form StaffMaintenanceForm
+     * Creates new form StaffMaintenanceDashboardForm
      */
     private final MaintenanceService service = new MaintenanceService();
     private final String role;
+    private String userId;
+    private String roleId;
+    private String hostelId;
     private DefaultTableModel tableModel;
 
-    public StaffMaintenanceForm() {
+    public StaffMaintenanceDashboardForm() {
         this("STAFF");
     }
 
-    public StaffMaintenanceForm(String role) {
+    public StaffMaintenanceDashboardForm(String role) {
         this.role = (role != null && !role.trim().isEmpty()) ? role.trim() : "STAFF";
         initComponents();
         setTitle("UniServe - Maintenance & Repair Queue (" + this.role + ")");
+        tableModel = (DefaultTableModel) tblQueue.getModel();
+        refreshTable();
+    }
+
+    public StaffMaintenanceDashboardForm(String userId, String roleId, String hostelId) {
+        this.role = "STAFF";
+        this.userId = userId;
+        this.roleId = roleId;
+        this.hostelId = hostelId;
+        initComponents();
+        setTitle("UniServe - Maintenance & Repair Queue (" + roleId + ")");
+        lblStaffRole.setText("Role: Staff | ID: " + roleId + " | Hostel: " + hostelId);
         tableModel = (DefaultTableModel) tblQueue.getModel();
         refreshTable();
     }
@@ -64,12 +79,17 @@ public class StaffMaintenanceForm extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         txtRemarks = new javax.swing.JTextField();
         btnUpdate = new javax.swing.JButton();
+        topPanel = new javax.swing.JPanel();
+        jLabel5 = new javax.swing.JLabel();
+        lblStaffRole = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("UniServe - Maintenance & Repair Queue (STAFF)");
-        setPreferredSize(new java.awt.Dimension(950, 560));
+        setTitle("Hostel Management System - Maintenance Staff Dashboard");
+        setPreferredSize(new java.awt.Dimension(1050, 640));
 
+        filterPanel.setBackground(null);
         filterPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Filter Tickets"));
+        filterPanel.setOpaque(false);
         filterPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 4));
 
         jLabel1.setText("Status:");
@@ -92,9 +112,9 @@ public class StaffMaintenanceForm extends javax.swing.JFrame {
         btnShowAll.addActionListener(this::btnShowAllActionPerformed);
         filterPanel.add(btnShowAll);
 
-        getContentPane().add(filterPanel, java.awt.BorderLayout.PAGE_START);
-
+        jScrollPane1.setBackground(null);
         jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Repair Queue"));
+        jScrollPane1.setOpaque(false);
 
         tblQueue.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -117,9 +137,9 @@ public class StaffMaintenanceForm extends javax.swing.JFrame {
         tblQueue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
         jScrollPane1.setViewportView(tblQueue);
 
-        getContentPane().add(jScrollPane1, java.awt.BorderLayout.CENTER);
-
+        updatePanel.setBackground(null);
         updatePanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Update Selected Ticket"));
+        updatePanel.setOpaque(false);
         updatePanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
 
         jLabel3.setText("New Status:");
@@ -138,7 +158,44 @@ public class StaffMaintenanceForm extends javax.swing.JFrame {
         btnUpdate.addActionListener(this::btnUpdateActionPerformed);
         updatePanel.add(btnUpdate);
 
-        getContentPane().add(updatePanel, java.awt.BorderLayout.PAGE_END);
+        topPanel.setBackground(new java.awt.Color(22, 36, 62));
+        topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
+        topPanel.setLayout(new java.awt.BorderLayout());
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel5.setText("Maintenance Staff Dashboard");
+        topPanel.add(jLabel5, java.awt.BorderLayout.CENTER);
+
+        lblStaffRole.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblStaffRole.setForeground(new java.awt.Color(210, 220, 235));
+        lblStaffRole.setText("Role: Maintenance Staff");
+        topPanel.add(lblStaffRole, java.awt.BorderLayout.EAST);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
+        getContentPane().setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(filterPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane1)
+                    .addComponent(updatePanel, javax.swing.GroupLayout.DEFAULT_SIZE, 940, Short.MAX_VALUE)
+                    .addComponent(topPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(27, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addComponent(topPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(filterPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 401, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(updatePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
 
         pack();
         setLocationRelativeTo(null);
@@ -236,7 +293,7 @@ private void refreshTable() {
      * @param args the command line arguments
      */
     public static void main(String[] args) {
-    SwingUtilities.invokeLater(() -> new StaffMaintenanceForm("STAFF").setVisible(true));
+    SwingUtilities.invokeLater(() -> new StaffMaintenanceDashboardForm("STAFF").setVisible(true));
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -250,8 +307,11 @@ private void refreshTable() {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblStaffRole;
     private javax.swing.JTable tblQueue;
+    private javax.swing.JPanel topPanel;
     private javax.swing.JTextField txtFilterBlock;
     private javax.swing.JTextField txtRemarks;
     private javax.swing.JPanel updatePanel;

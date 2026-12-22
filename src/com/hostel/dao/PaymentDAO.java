@@ -13,10 +13,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-
 public class PaymentDAO {
 
-    
     public boolean isValidStudent(String studentId) throws SQLException {
         String sql = "SELECT COUNT(*) FROM users WHERE user_id = ? AND role = 'STUDENT' AND is_active = TRUE";
         Connection conn = null;
@@ -38,7 +36,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public boolean isBillExists(String studentId, String billingMonth) throws SQLException {
         String sql = "SELECT COUNT(*) FROM payments WHERE student_id = ? AND billing_month = ?";
         Connection conn = null;
@@ -61,7 +58,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public boolean addPayment(Payment payment) throws SQLException {
         String sql = "INSERT INTO payments (student_id, billing_month, amount_due, late_fine, due_date, status) "
                    + "VALUES (?, ?, ?, ?, ?, ?)";
@@ -84,7 +80,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public List<Payment> getAllPayments() throws SQLException {
         List<Payment> paymentList = new ArrayList<>();
         String sql = "SELECT p.*, u.full_name FROM payments p "
@@ -108,7 +103,31 @@ public class PaymentDAO {
         return paymentList;
     }
 
-    
+    public List<Payment> getPaymentsByHostel(String hostelId) throws SQLException {
+        List<Payment> paymentList = new ArrayList<>();
+        String sql = "SELECT p.*, u.full_name FROM payments p "
+                   + "JOIN users u ON p.student_id = u.user_id "
+                   + "WHERE u.hostel_id = ? "
+                   + "ORDER BY p.payment_id DESC";
+        Connection conn = null;
+        PreparedStatement pst = null;
+        ResultSet rs = null;
+
+        try {
+            conn = DBConnection.getConnection();
+            pst = conn.prepareStatement(sql);
+            pst.setString(1, hostelId);
+            rs = pst.executeQuery();
+
+            while (rs.next()) {
+                paymentList.add(mapResultSetToPayment(rs));
+            }
+        } finally {
+            closeResources(rs, pst, conn);
+        }
+        return paymentList;
+    }
+
     public List<Payment> getPaymentsByStudentId(String studentId) throws SQLException {
         List<Payment> paymentList = new ArrayList<>();
         String sql = "SELECT p.*, u.full_name FROM payments p "
@@ -134,7 +153,6 @@ public class PaymentDAO {
         return paymentList;
     }
 
-    
     public List<Payment> searchAndFilterPayments(String keyword, String statusFilter) throws SQLException {
         List<Payment> paymentList = new ArrayList<>();
         StringBuilder sql = new StringBuilder(
@@ -181,7 +199,6 @@ public class PaymentDAO {
         return paymentList;
     }
 
-    
     public boolean markPaymentAsPaid(int paymentId, double lateFine, LocalDate paidDate) throws SQLException {
         String sql = "UPDATE payments SET late_fine = ?, paid_date = ?, status = 'PAID' WHERE payment_id = ?";
         Connection conn = null;
@@ -200,7 +217,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public boolean updatePaymentDetails(int paymentId, double amountDue, LocalDate dueDate, String status) throws SQLException {
         String sql = "UPDATE payments SET amount_due = ?, due_date = ?, status = ? WHERE payment_id = ?";
         Connection conn = null;
@@ -220,7 +236,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public boolean deletePayment(int paymentId) throws SQLException {
         String sql = "DELETE FROM payments WHERE payment_id = ?";
         Connection conn = null;
@@ -237,7 +252,6 @@ public class PaymentDAO {
         }
     }
 
-    
     public Map<String, Double> getPaymentSummary() throws SQLException {
         Map<String, Double> summary = new HashMap<>();
         summary.put("TOTAL_PAID", 0.0);
@@ -268,7 +282,6 @@ public class PaymentDAO {
         return summary;
     }
 
-   
     private Payment mapResultSetToPayment(ResultSet rs) throws SQLException {
         int paymentId = rs.getInt("payment_id");
         String studentId = rs.getString("student_id");
@@ -289,7 +302,6 @@ public class PaymentDAO {
                 amountDue, lateFine, dueDate, paidDate, status);
     }
 
-    
     private void closeResources(ResultSet rs, PreparedStatement pst, Connection conn) {
         try {
             if (rs != null) rs.close();
