@@ -30,7 +30,7 @@ public class RoleRouter {
 
             switch (role) {
                 case "WARDEN":
-                    nextFrame = new WardenDashboardFrame();
+                    nextFrame = new WardenDashboardForm();
                     break;
                 case "ADMINISTRATIVE":
                 case "ADMIN":
@@ -42,7 +42,7 @@ public class RoleRouter {
                     if (userId == null || userId.trim().isEmpty()) {
                         throw new UnauthorizedAccessException("Student ID is missing for this account.");
                     }
-                    nextFrame = new StudentDashboardFrame(userId.trim());
+                    nextFrame = new StudentDashboardForm(userId.trim());
                     break;
                 default:
                     throw new UnauthorizedAccessException("Unknown role: " + role);
