@@ -5,6 +5,8 @@
 package com.hostel.ui;
 import com.hostel.util.PasswordUtil;
 import com.hostel.util.DBConnection;
+import com.hostel.dao.UserDAO;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -38,7 +40,7 @@ public class LoginFrame extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         cmbRole = new javax.swing.JComboBox<>();
         jLabel3 = new javax.swing.JLabel();
-        txtUsername = new javax.swing.JTextField();
+        txtLoginId = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtPassword = new javax.swing.JPasswordField();
         btnLogin = new javax.swing.JButton();
@@ -48,7 +50,6 @@ public class LoginFrame extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("University Hostel Management System - Login");
         setBackground(new java.awt.Color(255, 255, 255));
-        setPreferredSize(new java.awt.Dimension(480, 440));
         setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(22, 36, 62));
@@ -73,9 +74,9 @@ public class LoginFrame extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(90, 98, 110));
-        jLabel3.setText("Username:");
+        jLabel3.setText("Role ID:");
 
-        txtUsername.addActionListener(this::txtUsernameActionPerformed);
+        txtLoginId.addActionListener(this::txtLoginIdActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(90, 98, 110));
@@ -87,6 +88,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 txtPasswordMouseClicked(evt);
             }
         });
+        txtPassword.addActionListener(this::txtPasswordActionPerformed);
 
         btnLogin.setBackground(new java.awt.Color(30, 115, 190));
         btnLogin.setForeground(new java.awt.Color(255, 255, 255));
@@ -117,8 +119,8 @@ public class LoginFrame extends javax.swing.JFrame {
                         .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(cardPanelLayout.createSequentialGroup()
                         .addComponent(jLabel3)
-                        .addGap(49, 49, 49)
-                        .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(txtLoginId, javax.swing.GroupLayout.PREFERRED_SIZE, 140, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(cardPanelLayout.createSequentialGroup()
                         .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 73, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(30, 30, 30)
@@ -126,7 +128,7 @@ public class LoginFrame extends javax.swing.JFrame {
                     .addComponent(btnLogin)
                     .addComponent(btnSignUp)
                     .addComponent(chkShowPassword))
-                .addContainerGap(98, Short.MAX_VALUE))
+                .addContainerGap(472, Short.MAX_VALUE))
         );
         cardPanelLayout.setVerticalGroup(
             cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -138,7 +140,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addGap(18, 18, 18)
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtLoginId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4)
@@ -149,7 +151,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addComponent(btnLogin)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSignUp)
-                .addContainerGap(182, Short.MAX_VALUE))
+                .addContainerGap(235, Short.MAX_VALUE))
         );
 
         getContentPane().add(cardPanel, java.awt.BorderLayout.CENTER);
@@ -157,75 +159,51 @@ public class LoginFrame extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
+    private void txtLoginIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginIdActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtUsernameActionPerformed
+    }//GEN-LAST:event_txtLoginIdActionPerformed
 
     private void txtPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPasswordMouseClicked
         txtPassword.setText("");
     }//GEN-LAST:event_txtPasswordMouseClicked
 
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
-        String selectedRoleLabel = cmbRole.getSelectedItem().toString();
-        String email = txtUsername.getText().trim(); // Users enter their email in this box
+        String loginId = txtLoginId.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
-        String hashedPassword = PasswordUtil.hashPassword(password);
 
-        if (email.isEmpty() || password.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please enter both email and password.");
+        if (loginId.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter your ID and password.");
             return;
         }
 
-        // Match the exact role values currently inside your users table
-        // Map UI label to database role value safely
-        String dbRole = "STUDENT";
-        if (selectedRoleLabel.contains("Warden")) {
-            dbRole = "WARDEN";
-        } else if (selectedRoleLabel.contains("Maintenance") || selectedRoleLabel.contains("Staff")) {
-            dbRole = "STAFF";
-        }
+        try {
+            UserDAO userDAO = new UserDAO();
+            String[] user = userDAO.loginByRoleId(loginId, password);
 
-        String sql = "SELECT user_id, full_name, role FROM users WHERE email = ? AND password = ? AND role = ? AND is_active = 1";
-
-        try (java.sql.Connection conn = DBConnection.getConnection();
-            java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
-
-            pst.setString(1, email);
-            pst.setString(2, hashedPassword);
-            pst.setString(3, dbRole);
-
-            try (java.sql.ResultSet rs = pst.executeQuery()) {
-                if (rs.next()) {
-                    String userId = rs.getString("user_id");
-                    String fullName = rs.getString("full_name");
-
-                    javax.swing.JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + selectedRoleLabel + ")!");
-
-                    // Build the User object matching exact constructors
-                    com.hostel.model.User loggedInUser = null;
-                    switch (dbRole) {
-                        case "WARDEN":
-                        loggedInUser = new com.hostel.model.Warden(userId, fullName, email, "", true);
-                        break;
-                        case "STUDENT":
-                        loggedInUser = new com.hostel.model.Student(userId, fullName, email, "", true, "", "", "");
-                        break;
-                        case "STAFF":
-                        loggedInUser = new com.hostel.model.AdministrativeStaff(userId, fullName, email, "", true);
-                        break;
-                    }
-
-                    // Route to the right dashboard and automatically dispose of LoginFrame
-                    RoleRouter.routeToDashboard(loggedInUser, this);
-                }else {
-                    javax.swing.JOptionPane.showMessageDialog(this,
-                        "Invalid email, password, or role.",
-                        "Login Failed",
-                        javax.swing.JOptionPane.ERROR_MESSAGE);
-                }
+            if (user == null) {
+                JOptionPane.showMessageDialog(this, "Invalid ID or password. Please try again.");
+                return;
             }
-        } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
+
+            String userId = user[0];
+            String fullName = user[1];
+            String role = user[3];
+            String roleId = user[4];
+            String hostelId = user[5];
+
+            JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
+
+            if ("WARDEN".equalsIgnoreCase(role)) {
+                new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else if ("STAFF".equalsIgnoreCase(role)) {
+                new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else {
+                new StudentDashboardForm(userId, roleId, hostelId).setVisible(true);
+            }
+            this.dispose();
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Login error: " + ex.getMessage());
         }
     }//GEN-LAST:event_btnLoginActionPerformed
 
@@ -243,6 +221,10 @@ public class LoginFrame extends javax.swing.JFrame {
             txtPassword.setEchoChar('•');
         }
     }//GEN-LAST:event_chkShowPasswordActionPerformed
+
+    private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPasswordActionPerformed
 
     /**
      * @param args the command line arguments
@@ -280,7 +262,7 @@ public class LoginFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JTextField txtLoginId;
     private javax.swing.JPasswordField txtPassword;
-    private javax.swing.JTextField txtUsername;
     // End of variables declaration//GEN-END:variables
 }

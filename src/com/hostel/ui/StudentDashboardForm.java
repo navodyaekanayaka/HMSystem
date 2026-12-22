@@ -26,6 +26,8 @@ public class StudentDashboardForm extends javax.swing.JFrame {
      */
     private final ReportService reportService = new ReportService();
     private final String studentId;
+    private String roleId;
+    private String hostelId;
 
     public StudentDashboardForm() {
         this("STU-2026-001");
@@ -35,9 +37,23 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         this.studentId = (studentId != null && !studentId.trim().isEmpty())
                 ? studentId.trim()
                 : "Unknown";
+        this.roleId = this.studentId;
+        this.hostelId = "N/A";
 
         initComponents();
         lblRole.setText("Role: Student (" + this.studentId + ")");
+        loadOverview();
+    }
+
+    public StudentDashboardForm(String userId, String roleId, String hostelId) {
+        this.studentId = (userId != null && !userId.trim().isEmpty())
+                ? userId.trim()
+                : "Unknown";
+        this.roleId = roleId;
+        this.hostelId = hostelId;
+
+        initComponents();
+        lblRole.setText("Role: Student | Reg No: " + roleId + " | Hostel: " + hostelId);
         loadOverview();
     }
 

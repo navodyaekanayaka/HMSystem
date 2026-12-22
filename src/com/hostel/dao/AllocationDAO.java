@@ -3,7 +3,11 @@ package com.hostel.dao;
 import com.hostel.exception.DuplicateRecordException;
 import com.hostel.exception.RoomFullException;
 import com.hostel.util.DBConnection;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class AllocationDAO {
 
@@ -11,8 +15,10 @@ public class AllocationDAO {
             throws SQLException, DuplicateRecordException, RoomFullException {
 
         String checkDupSql = "SELECT COUNT(*) FROM allocations WHERE student_id = ? AND status = 'ACTIVE'";
-        String checkCapSql = "SELECT total_beds, occupied_beds FROM rooms WHERE room_no = ?";
-        String insertSql = "INSERT INTO allocations (student_id, room_no, bed_number, check_in_date, expected_checkout, status) VALUES (?, ?, ?, ?, ?, 'ACTIVE')";
+        String checkHostelMatchSql = "SELECT u.hostel_id AS student_hostel, r.hostel_id AS room_hostel, r.total_beds, r.occupied_beds "
+                                   + "FROM users u, rooms r WHERE u.user_id = ? AND r.room_no = ?";
+        String insertSql = "INSERT INTO allocations (student_id, room_no, bed_number, check_in_date, expected_checkout, status) "
+                         + "VALUES (?, ?, ?, ?, ?, 'ACTIVE')";
         String updateRoomSql = "UPDATE rooms SET occupied_beds = occupied_beds + 1 WHERE room_no = ?";
 
         try (Connection conn = DBConnection.getConnection()) {
@@ -27,11 +33,22 @@ public class AllocationDAO {
                 }
             }
 
-            try (PreparedStatement capStmt = conn.prepareStatement(checkCapSql)) {
-                capStmt.setString(1, roomNo);
-                try (ResultSet rs = capStmt.executeQuery()) {
-                    if (rs.next() && rs.getInt("occupied_beds") >= rs.getInt("total_beds")) {
-                        throw new RoomFullException("Room " + roomNo + " has no vacant beds.");
+            try (PreparedStatement checkStmt = conn.prepareStatement(checkHostelMatchSql)) {
+                checkStmt.setString(1, studentId);
+                checkStmt.setString(2, roomNo);
+                try (ResultSet rs = checkStmt.executeQuery()) {
+                    if (rs.next()) {
+                        String studentHostel = rs.getString("student_hostel");
+                        String roomHostel = rs.getString("room_hostel");
+                        if (studentHostel == null || !studentHostel.equals(roomHostel)) {
+                            throw new SQLException("Student belongs to hostel " + studentHostel
+                                    + " and cannot be assigned to room " + roomNo + " in hostel " + roomHostel + ".");
+                        }
+                        if (rs.getInt("occupied_beds") >= rs.getInt("total_beds")) {
+                            throw new RoomFullException("Room " + roomNo + " has no vacant beds.");
+                        }
+                    } else {
+                        throw new SQLException("Invalid student ID or room number.");
                     }
                 }
             }

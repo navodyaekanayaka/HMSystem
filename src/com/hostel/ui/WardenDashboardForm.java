@@ -27,11 +27,24 @@ public class WardenDashboardForm extends javax.swing.JFrame {
      * Creates new form WardenDashboardForm
      */
     private final ReportService reportService = new ReportService();
+    private String userId;
+    private String roleId;
+    private String hostelId;
 
     public WardenDashboardForm() {
         initComponents();
         loadOverview();
     }
+
+    public WardenDashboardForm(String userId, String roleId, String hostelId) {
+        initComponents();
+        this.userId = userId;
+        this.roleId = roleId;
+        this.hostelId = hostelId;
+        jLabel2.setText("Role: Warden | ID: " + roleId + " | Hostel: " + hostelId);
+        loadOverview();
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
