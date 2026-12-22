@@ -98,7 +98,7 @@ public class LoginFrame extends JFrame {
                     JOptionPane.INFORMATION_MESSAGE
             );
 
-            dispose();
+                        openDashboard(target, loggedInUser);
         } catch (InvalidInputException | UnauthorizedAccessException ex) {
             JOptionPane.showMessageDialog(
                     this,
@@ -115,7 +115,21 @@ public class LoginFrame extends JFrame {
             );
         }
     }
-
+    /**
+     * Role Router: opens the correct screen for the logged-in user's role.
+     */
+    private void openDashboard(String target, User user) throws UnauthorizedAccessException {
+        switch (target) {
+            case "WARDEN_DASHBOARD":
+                // Temporary: until WardenDashboardFrame is merged, open user management
+                new UserManagementForm(user).setVisible(true);
+                dispose(); // close the login window
+                break;
+            default:
+                JOptionPane.showMessageDialog(this,
+                        "The dashboard for this role is not ready yet: " + target);
+        }
+    }
     public static void main(String[] args) {
         javax.swing.SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }

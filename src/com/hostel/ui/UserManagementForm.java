@@ -29,6 +29,7 @@ import javax.swing.RowFilter;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.TableRowSorter;
+import com.hostel.exception.UnauthorizedAccessException;
 
 public class UserManagementForm extends javax.swing.JFrame {
     
@@ -40,7 +41,19 @@ public class UserManagementForm extends javax.swing.JFrame {
         private final UserDAO userDAO = new UserDAO();
     private DefaultTableModel tableModel;
         private TableRowSorter<DefaultTableModel> sorter;
-        public UserManagementForm() {
+           private final User currentUser;
+
+    /**
+     * Only a Warden (administrator) may open this screen.
+     * Any other role causes an UnauthorizedAccessException.
+     */
+    public UserManagementForm(User currentUser) throws UnauthorizedAccessException {
+        if (currentUser == null || !(currentUser instanceof Warden)) {
+            throw new UnauthorizedAccessException(
+                    "Only the Warden can manage user accounts.");
+        }
+        this.currentUser = currentUser;
+
         initComponents();
         setLocationRelativeTo(null); // open in the middle of the screen
         setDefaultCloseOperation(javax.swing.JFrame.DISPOSE_ON_CLOSE);
@@ -49,7 +62,7 @@ public class UserManagementForm extends javax.swing.JFrame {
         loadUsers();
     }
 
-    /** Sets the column names of the table. */
+    
        /** Sets the column names of the table and creates its sorter. */
     private void setupTable() {
         String[] columns = {"User ID", "Full Name", "Email", "Role", "Phone", "Active"};
@@ -246,7 +259,16 @@ public class UserManagementForm extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new UserManagementForm().setVisible(true));
+                java.awt.EventQueue.invokeLater(() -> {
+            try {
+                // Temporary test user. The real user will come from the login screen.
+                User testWarden = new Warden("W001", "Test Warden",
+                        "warden@hostel.uni.lk", "0771234567", true);
+                new UserManagementForm(testWarden).setVisible(true);
+            } catch (UnauthorizedAccessException ex) {
+                javax.swing.JOptionPane.showMessageDialog(null, ex.getMessage());
+            }
+        });
     }
     /** Shows a form, validates the input and saves a new user. */
     private void showAddUserDialog() {
