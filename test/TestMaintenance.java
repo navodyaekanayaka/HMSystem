@@ -1,6 +1,6 @@
 
 
-import com.hostel.ui.StaffMaintenancePanel;
+import com.hostel.ui.StaffMaintenanceDashboardForm;
 import com.hostel.ui.StudentMaintenancePanel;
 import javax.swing.JFrame;
 import javax.swing.JTabbedPane;
@@ -11,7 +11,7 @@ public class TestMaintenance {
         SwingUtilities.invokeLater(() -> {
             JTabbedPane tabs = new JTabbedPane();
             tabs.addTab("Student View", new StudentMaintenancePanel("STU001"));
-            tabs.addTab("Staff View", new StaffMaintenancePanel("STAFF"));
+            tabs.addTab("Staff View", new StaffMaintenanceDashboardForm("STAFF"));
 
             JFrame f = new JFrame("Maintenance Module Test");
             f.setContentPane(tabs);
