@@ -112,6 +112,7 @@ public class AllocationDAO {
         }
         return null;
     }
+
     public List<String[]> getAllocationsByStatus(String status) throws SQLException {
         List<String[]> rows = new ArrayList<>();
         String sql = "SELECT allocation_id, student_id, room_no, bed_number, "
@@ -138,9 +139,6 @@ public class AllocationDAO {
         }
         return rows;
     }
-}
-
-public class AllocationDAO {
 
     public boolean allocateBed(String studentId, String roomNo, String bedNo, Date checkIn, Date expectedCheckout)
             throws SQLException, DuplicateRecordException, RoomFullException {

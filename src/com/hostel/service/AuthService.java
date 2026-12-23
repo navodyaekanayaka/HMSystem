@@ -34,6 +34,10 @@ public class AuthService {
             throw new UnauthorizedAccessException("User role not found.");
         }
 
+        if (user instanceof Admin) {
+            return "ADMIN_DASHBOARD";
+        }
+        
         String role = user.getRole().trim().toUpperCase();
         switch (role) {
             case "WARDEN":

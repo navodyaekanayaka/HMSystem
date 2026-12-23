@@ -10,5 +10,4 @@ public interface Allocatable {
     double calculateMonthlyFee();
     void allocateBed(String studentId, String bedNo) throws RoomFullException;
     void releaseBed(String studentId, String bedNo);
-    int getAvailableBeds();
 }
