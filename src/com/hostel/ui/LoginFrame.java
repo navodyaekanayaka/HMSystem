@@ -87,7 +87,8 @@ public class LoginFrame extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(90, 98, 110));
         jLabel2.setText("Select Role:");
 
-        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student", "Warden", "Administrative Staff" }));
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student", "Warden", "Maintance Staff", "Administrative Staff" }));
+        cmbRole.addActionListener(this::cmbRoleActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(90, 98, 110));
@@ -177,7 +178,45 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtLoginIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginIdActionPerformed
-        // TODO add your handling code here:
+        String loginId = txtLoginId.getText().trim();
+        String password = new String(txtPassword.getPassword()).trim();
+
+        if (loginId.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter your ID and password.");
+            return;
+        }
+
+        try {
+            UserDAO userDAO = new UserDAO();
+            String[] user = userDAO.loginByRoleId(loginId, password);
+
+            if (user == null) {
+                JOptionPane.showMessageDialog(this, "Invalid ID or password. Please try again.");
+                return;
+            }
+
+            String userId = user[0];
+            String fullName = user[1];
+            String role = user[3];
+            String roleId = user[4];
+            String hostelId = user[5];
+
+            JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
+
+            if ("ADMIN".equalsIgnoreCase(role)) {
+                new AdminDashboardFrame().setVisible(true);
+            } else if ("WARDEN".equalsIgnoreCase(role)) {
+                new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else if ("STAFF".equalsIgnoreCase(role)) {
+                new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else {
+                new StudentDashboardForm(userId, roleId, hostelId).setVisible(true);
+            }
+            this.dispose();
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Login error: " + ex.getMessage());
+        }
     }//GEN-LAST:event_txtLoginIdActionPerformed
 
     private void txtPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPasswordMouseClicked
@@ -242,6 +281,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPasswordActionPerformed
+
+    private void cmbRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRoleActionPerformed
+        
+    }//GEN-LAST:event_cmbRoleActionPerformed
 
     /**
      * @param args the command line arguments

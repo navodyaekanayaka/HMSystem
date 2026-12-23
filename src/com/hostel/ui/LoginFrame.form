@@ -164,13 +164,17 @@
         <Component class="javax.swing.JComboBox" name="cmbRole">
           <Properties>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="3">
+              <StringArray count="4">
                 <StringItem index="0" value="Student"/>
                 <StringItem index="1" value="Warden"/>
-                <StringItem index="2" value="Administrative Staff"/>
+                <StringItem index="2" value="Maintance Staff"/>
+                <StringItem index="3" value="Administrative Staff"/>
               </StringArray>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbRoleActionPerformed"/>
+          </Events>
           <AuxValues>
             <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
           </AuxValues>
