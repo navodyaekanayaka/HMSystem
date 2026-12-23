@@ -1,0 +1,27 @@
+package com.hostel.model;
+
+import com.hostel.exception.RoomFullException;
+
+public class FourBedSharedRoom extends SharedRoom {
+
+    public FourBedSharedRoom(String roomNo, String blockName, int occupiedBeds, double baseRate) {
+        super(roomNo, blockName, 4, occupiedBeds, baseRate);
+    }
+
+    @Override
+    public double calculateMonthlyFee() {
+        return getBaseRate();
+    }
+
+    @Override
+    public void allocateBed(String studentId, String bedNo) throws RoomFullException {
+        if (getAvailableBeds() <= 0) {
+            throw new RoomFullException("Room " + getRoomNo() + " is already full.");
+        }
+    }
+
+    @Override
+    public void releaseBed(String studentId, String bedNo) {
+        // Handled via AllocationDAO database update
+    }
+}
