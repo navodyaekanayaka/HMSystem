@@ -63,14 +63,14 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnStudentView = new javax.swing.JButton();
         btnGenerateReport = new javax.swing.JButton();
         btnFeeBilling = new javax.swing.JButton();
+        btnGatePass = new javax.swing.JButton();
         contentPanel = new javax.swing.JPanel();
         kpiGrid = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblTasks = new javax.swing.JTable();
+        tblRecentTasks = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Warden Dashboard");
-        setPreferredSize(new java.awt.Dimension(1050, 640));
 
         topPanel.setBackground(new java.awt.Color(22, 36, 62));
         topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
@@ -91,7 +91,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         navPanel.setBackground(new java.awt.Color(30, 48, 80));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
-        navPanel.setLayout(new java.awt.GridLayout(4, 1, 0, 12));
+        navPanel.setLayout(new java.awt.GridLayout(5, 1, 0, 12));
 
         btnOverview.setBackground(new java.awt.Color(48, 69, 108));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -129,6 +129,15 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnFeeBilling.addActionListener(this::btnFeeBillingActionPerformed);
         navPanel.add(btnFeeBilling);
 
+        btnGatePass.setBackground(new java.awt.Color(48, 69, 108));
+        btnGatePass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnGatePass.setForeground(new java.awt.Color(255, 255, 255));
+        btnGatePass.setText("Gate Pass & Logs");
+        btnGatePass.setFocusPainted(false);
+        btnGatePass.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnGatePass.addActionListener(this::btnGatePassActionPerformed);
+        navPanel.add(btnGatePass);
+
         getContentPane().add(navPanel, java.awt.BorderLayout.LINE_START);
 
         contentPanel.setBackground(new java.awt.Color(240, 244, 248));
@@ -141,7 +150,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
 
         jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Recent Warden Tasks"));
 
-        tblTasks.setModel(new javax.swing.table.DefaultTableModel(
+        tblRecentTasks.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
                 {null, null, null, null, null},
@@ -160,10 +169,10 @@ public class WardenDashboardForm extends javax.swing.JFrame {
                 return canEdit [columnIndex];
             }
         });
-        tblTasks.setRowHeight(26);
-        tblTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        tblTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        jScrollPane1.setViewportView(tblTasks);
+        tblRecentTasks.setRowHeight(26);
+        tblRecentTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblRecentTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane1.setViewportView(tblRecentTasks);
 
         contentPanel.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -187,8 +196,28 @@ public class WardenDashboardForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnStudentViewActionPerformed
 
     private void btnGenerateReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateReportActionPerformed
-        JOptionPane.showMessageDialog(this, "Warden KPI summary exported to console/report log.");
+        javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+        chooser.setDialogTitle("Save Report as CSV");
+        chooser.setSelectedFile(new java.io.File("warden_kpi_report.csv"));
+
+        int result = chooser.showSaveDialog(this);
+        if (result == javax.swing.JFileChooser.APPROVE_OPTION) {
+            java.io.File file = chooser.getSelectedFile();
+            if (!file.getName().toLowerCase().endsWith(".csv")) {
+                file = new java.io.File(file.getAbsolutePath() + ".csv");
+            }
+            try {
+                com.hostel.util.FileExportUtil.exportTableToCSV(tblRecentTasks, file);
+                javax.swing.JOptionPane.showMessageDialog(this, "Report saved to:\n" + file.getAbsolutePath());
+            } catch (java.io.IOException ex) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Export failed: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            }
+        }
     }//GEN-LAST:event_btnGenerateReportActionPerformed
+
+    private void btnGatePassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGatePassActionPerformed
+        new GatePassManagementFrame().setVisible(true);
+    }//GEN-LAST:event_btnGatePassActionPerformed
 
     
     private void loadOverview() {
@@ -215,7 +244,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
     kpiGrid.revalidate();
     kpiGrid.repaint();
 
-    DefaultTableModel model = (DefaultTableModel) tblTasks.getModel();
+    DefaultTableModel model = (DefaultTableModel) tblRecentTasks.getModel();
     model.setRowCount(0);
     model.addRow(new Object[]{"REQ-101", "Nethmi Perera", "A-102", "Room Change", "Pending"});
     model.addRow(new Object[]{"REQ-102", "Heshan Silva", "B-205", "Maintenance", "Pending"});
@@ -253,6 +282,7 @@ private JPanel createKpiCard(String title, String value, Color accent) {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnFeeBilling;
+    private javax.swing.JButton btnGatePass;
     private javax.swing.JButton btnGenerateReport;
     private javax.swing.JButton btnOverview;
     private javax.swing.JButton btnStudentView;
@@ -262,7 +292,7 @@ private JPanel createKpiCard(String title, String value, Color accent) {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JPanel kpiGrid;
     private javax.swing.JPanel navPanel;
-    private javax.swing.JTable tblTasks;
+    private javax.swing.JTable tblRecentTasks;
     private javax.swing.JPanel topPanel;
     // End of variables declaration//GEN-END:variables
 }
