@@ -1,5 +1,10 @@
 package com.hostel.model;
 
+public class SixBedSharedRoom extends SharedRoom {
+
+    public SixBedSharedRoom(String roomNo, String blockName, int occupiedBeds,
+                            double baseMonthlyFee, String status, boolean active) {
+        super(roomNo, blockName, "SIX_BED", 6, occupiedBeds, baseMonthlyFee, status, active);
 import com.hostel.exception.RoomFullException;
 
 public class SixBedSharedRoom extends SharedRoom {
@@ -10,6 +15,9 @@ public class SixBedSharedRoom extends SharedRoom {
 
     @Override
     public double calculateMonthlyFee() {
+        return getBaseMonthlyFee();
+    }
+}
         return getBaseRate() * 0.85; // Lower per-bed rate for higher occupancy
     }
 
