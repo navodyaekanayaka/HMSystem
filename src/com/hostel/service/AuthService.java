@@ -3,7 +3,9 @@ package com.hostel.service;
 import com.hostel.dao.UserDAO;
 import com.hostel.exception.InvalidInputException;
 import com.hostel.exception.UnauthorizedAccessException;
+import com.hostel.model.Admin;
 import com.hostel.model.User;
+import com.hostel.ui.AdminDashboardFrame;
 import java.sql.SQLException;
 
 public class AuthService {
@@ -40,15 +42,14 @@ public class AuthService {
         
         String role = user.getRole().trim().toUpperCase();
         switch (role) {
-            case "WARDEN":
-                return "WARDEN_DASHBOARD";
-            case "STUDENT":
-                return "STUDENT_DASHBOARD";
-            case "ADMINISTRATIVE":
-            case "STAFF":
-                return "ADMIN_DASHBOARD";
-            default:
-                throw new UnauthorizedAccessException("Unsupported role: " + role);
-        }
+        case "ADMIN":
+            return "ADMIN_DASHBOARD";
+        case "WARDEN":
+            return "WARDEN_DASHBOARD";
+        case "STUDENT":
+            return "STUDENT_DASHBOARD";
+        default:
+            throw new UnauthorizedAccessException("Unsupported role: " + role);
+    }
     }
 }

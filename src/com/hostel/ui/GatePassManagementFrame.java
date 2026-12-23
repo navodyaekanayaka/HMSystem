@@ -4,6 +4,17 @@
  */
 package com.hostel.ui;
 
+import java.sql.Timestamp;
+import java.util.ArrayList;
+import java.util.List;
+import com.hostel.dao.GateLogDAO;
+import com.hostel.model.LeaveLog;
+import com.hostel.model.VisitorLog;
+import java.sql.SQLException;
+import java.util.List;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author LapMart_lk
@@ -15,9 +26,72 @@ public class GatePassManagementFrame extends javax.swing.JFrame {
     /**
      * Creates new form GatePassManagementFrame
      */
-    public GatePassManagementFrame() {
-        initComponents();
+    private com.hostel.dao.GateLogDAO gateLogDAO;
+
+public GatePassManagementFrame() {
+    initComponents();
+    this.gateLogDAO = new com.hostel.dao.GateLogDAO();
+    setLocationRelativeTo(null);
+    loadLeaveLogs();
+    loadVisitorLogs();
+}
+
+private void loadLeaveLogs() {
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) tblLeaveLogs.getModel();
+    model.setRowCount(0);
+    try {
+        java.util.List<com.hostel.model.LeaveLog> list = gateLogDAO.getAllLeaveLogs();
+        if (list == null) {
+            return;
+        }
+        for (com.hostel.model.LeaveLog l : list) {
+            model.addRow(new Object[]{
+                l.getLeaveId(),
+                l.getStudentId(),
+                l.getDestination(),
+                l.getDepartureTime(),
+                l.getExpectedReturn()
+            });
+        }
+    } catch (java.sql.SQLException ex) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Failed to load leave logs: " + ex.getMessage(),
+            "Database Error",
+            javax.swing.JOptionPane.ERROR_MESSAGE
+        );
     }
+}
+
+private void loadVisitorLogs() {
+    javax.swing.table.DefaultTableModel model =
+        (javax.swing.table.DefaultTableModel) tblVisitorLogs.getModel();
+    model.setRowCount(0);
+    try {
+        java.util.List<com.hostel.model.VisitorLog> list = gateLogDAO.getAllVisitorLogs();
+        if (list == null) {
+            return;
+        }
+        for (com.hostel.model.VisitorLog v : list) {
+            model.addRow(new Object[]{
+                v.getVisitorId(),
+                v.getStudentId(),
+                v.getVisitorName(),
+                v.getCheckIn(),
+                v.getCheckOut()
+            });
+        }
+    } catch (java.sql.SQLException ex) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Failed to load visitor logs: " + ex.getMessage(),
+            "Database Error",
+            javax.swing.JOptionPane.ERROR_MESSAGE
+        );
+    }
+}
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,21 +102,143 @@ public class GatePassManagementFrame extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jPanel1 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jTabbedPane1 = new javax.swing.JTabbedPane();
+        jPanel2 = new javax.swing.JPanel();
+        JScrollPane = new javax.swing.JScrollPane();
+        tblLeaveLogs = new javax.swing.JTable();
+        btnRefreshLeave = new javax.swing.JButton();
+        jPanel3 = new javax.swing.JPanel();
+        JScrollPanel = new javax.swing.JScrollPane();
+        tblVisitorLogs = new javax.swing.JTable();
+        btnRefreshVisitor = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        setTitle("Gate Pass & Visitor Logs");
+        setPreferredSize(new java.awt.Dimension(1050, 640));
+
+        jPanel1.setBackground(new java.awt.Color(22, 36, 62));
+        jPanel1.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        jLabel1.setText("Gate Pass & Visitor Logs");
+        jPanel1.add(jLabel1, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
+
+        tblLeaveLogs.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Log ID", "Student ID", "Reason", "Out Time", "Expected In"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        JScrollPane.setViewportView(tblLeaveLogs);
+
+        btnRefreshLeave.setText("Refresh");
+        btnRefreshLeave.addActionListener(this::btnRefreshLeaveActionPerformed);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel2Layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addComponent(btnRefreshLeave)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addComponent(JScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 828, Short.MAX_VALUE)))
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(JScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
+                .addComponent(btnRefreshLeave)
+                .addContainerGap())
         );
+
+        jTabbedPane1.addTab("Leave / Gate Pass", jPanel2);
+
+        tblVisitorLogs.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "Visitor ID", "Student ID", "Visitor Name", "Entry Time", "Exit Time"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        JScrollPanel.setViewportView(tblVisitorLogs);
+
+        btnRefreshVisitor.setText("Refresh");
+        btnRefreshVisitor.addActionListener(this::btnRefreshVisitorActionPerformed);
+
+        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
+        jPanel3.setLayout(jPanel3Layout);
+        jPanel3Layout.setHorizontalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel3Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnRefreshVisitor)
+                .addContainerGap(756, Short.MAX_VALUE))
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addComponent(JScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 828, Short.MAX_VALUE)
+                    .addContainerGap()))
+        );
+        jPanel3Layout.setVerticalGroup(
+            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
+                .addContainerGap(469, Short.MAX_VALUE)
+                .addComponent(btnRefreshVisitor)
+                .addContainerGap())
+            .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addContainerGap()
+                    .addComponent(JScrollPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 421, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addContainerGap(71, Short.MAX_VALUE)))
+        );
+
+        jTabbedPane1.addTab("Visitor Logs", jPanel3);
+
+        getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRefreshVisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshVisitorActionPerformed
+        loadVisitorLogs();
+    }//GEN-LAST:event_btnRefreshVisitorActionPerformed
+
+    private void btnRefreshLeaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshLeaveActionPerformed
+        loadLeaveLogs();
+    }//GEN-LAST:event_btnRefreshLeaveActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +266,16 @@ public class GatePassManagementFrame extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JScrollPane JScrollPane;
+    private javax.swing.JScrollPane JScrollPanel;
+    private javax.swing.JButton btnRefreshLeave;
+    private javax.swing.JButton btnRefreshVisitor;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JTabbedPane jTabbedPane1;
+    private javax.swing.JTable tblLeaveLogs;
+    private javax.swing.JTable tblVisitorLogs;
     // End of variables declaration//GEN-END:variables
 }

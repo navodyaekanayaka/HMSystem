@@ -12,6 +12,7 @@ import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import com.hostel.ui.StudentGateVisitorFrame;
 
 /**
  *
@@ -71,8 +72,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         lblRole = new javax.swing.JLabel();
         navPanel = new javax.swing.JPanel();
         btnOverview = new javax.swing.JButton();
-        btnWardenView = new javax.swing.JButton();
-        btnAdminView = new javax.swing.JButton();
+        btnGateVisitor = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         kpiGrid = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -101,7 +101,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         navPanel.setBackground(new java.awt.Color(30, 48, 80));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
-        navPanel.setLayout(new java.awt.GridLayout(3, 1, 0, 12));
+        navPanel.setLayout(new java.awt.GridLayout(4, 1, 0, 12));
 
         btnOverview.setBackground(new java.awt.Color(48, 69, 108));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -112,23 +112,14 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnOverview.addActionListener(this::btnOverviewActionPerformed);
         navPanel.add(btnOverview);
 
-        btnWardenView.setBackground(new java.awt.Color(48, 69, 108));
-        btnWardenView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnWardenView.setForeground(new java.awt.Color(255, 255, 255));
-        btnWardenView.setText("Warden View");
-        btnWardenView.setFocusPainted(false);
-        btnWardenView.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnWardenView.addActionListener(this::btnWardenViewActionPerformed);
-        navPanel.add(btnWardenView);
-
-        btnAdminView.setBackground(new java.awt.Color(48, 69, 108));
-        btnAdminView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnAdminView.setForeground(new java.awt.Color(255, 255, 255));
-        btnAdminView.setText("Admin View");
-        btnAdminView.setFocusPainted(false);
-        btnAdminView.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnAdminView.addActionListener(this::btnAdminViewActionPerformed);
-        navPanel.add(btnAdminView);
+        btnGateVisitor.setBackground(new java.awt.Color(48, 69, 108));
+        btnGateVisitor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnGateVisitor.setForeground(new java.awt.Color(255, 255, 255));
+        btnGateVisitor.setText("Gate Pass / Visitor");
+        btnGateVisitor.setFocusPainted(false);
+        btnGateVisitor.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnGateVisitor.addActionListener(this::btnGateVisitorActionPerformed);
+        navPanel.add(btnGateVisitor);
 
         getContentPane().add(navPanel, java.awt.BorderLayout.WEST);
 
@@ -163,15 +154,9 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         loadOverview();
     }//GEN-LAST:event_btnOverviewActionPerformed
 
-    private void btnWardenViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWardenViewActionPerformed
-        new WardenDashboardForm().setVisible(true);
-        dispose();
-    }//GEN-LAST:event_btnWardenViewActionPerformed
-
-    private void btnAdminViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminViewActionPerformed
-        new AdminDashboardFrame().setVisible(true);
-        dispose();
-    }//GEN-LAST:event_btnAdminViewActionPerformed
+    private void btnGateVisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGateVisitorActionPerformed
+        new StudentGateVisitorFrame(studentId).setVisible(true);
+    }//GEN-LAST:event_btnGateVisitorActionPerformed
 
     
     private void loadOverview() {
@@ -229,9 +214,8 @@ private JPanel createKpiCard(String title, String value, Color accent) {
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAdminView;
+    private javax.swing.JButton btnGateVisitor;
     private javax.swing.JButton btnOverview;
-    private javax.swing.JButton btnWardenView;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
