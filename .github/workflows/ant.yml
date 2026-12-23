@@ -22,4 +22,4 @@ jobs:
         java-version: '26'
         distribution: 'temurin'
     - name: Build with Ant
-      run: ant -noinput -buildfile build.xml
+      run: ant -noinput -buildfile build.xml jar
