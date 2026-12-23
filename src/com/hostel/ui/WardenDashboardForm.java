@@ -60,9 +60,9 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         navPanel = new javax.swing.JPanel();
         btnOverview = new javax.swing.JButton();
-        btnAdminView = new javax.swing.JButton();
         btnStudentView = new javax.swing.JButton();
         btnGenerateReport = new javax.swing.JButton();
+        btnFeeBilling = new javax.swing.JButton();
         contentPanel = new javax.swing.JPanel();
         kpiGrid = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -102,15 +102,6 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnOverview.addActionListener(this::btnOverviewActionPerformed);
         navPanel.add(btnOverview);
 
-        btnAdminView.setBackground(new java.awt.Color(48, 69, 108));
-        btnAdminView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnAdminView.setForeground(new java.awt.Color(255, 255, 255));
-        btnAdminView.setText("Admin View");
-        btnAdminView.setFocusPainted(false);
-        btnAdminView.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnAdminView.addActionListener(this::btnAdminViewActionPerformed);
-        navPanel.add(btnAdminView);
-
         btnStudentView.setBackground(new java.awt.Color(48, 69, 108));
         btnStudentView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnStudentView.setForeground(new java.awt.Color(255, 255, 255));
@@ -128,6 +119,15 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnGenerateReport.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnGenerateReport.addActionListener(this::btnGenerateReportActionPerformed);
         navPanel.add(btnGenerateReport);
+
+        btnFeeBilling.setBackground(new java.awt.Color(48, 69, 108));
+        btnFeeBilling.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnFeeBilling.setForeground(new java.awt.Color(255, 255, 255));
+        btnFeeBilling.setText("Fee Billing & Payments");
+        btnFeeBilling.setFocusPainted(false);
+        btnFeeBilling.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnFeeBilling.addActionListener(this::btnFeeBillingActionPerformed);
+        navPanel.add(btnFeeBilling);
 
         getContentPane().add(navPanel, java.awt.BorderLayout.LINE_START);
 
@@ -177,10 +177,9 @@ public class WardenDashboardForm extends javax.swing.JFrame {
        loadOverview();
     }//GEN-LAST:event_btnOverviewActionPerformed
 
-    private void btnAdminViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAdminViewActionPerformed
-        new AdminDashboardFrame().setVisible(true);
-        dispose();
-    }//GEN-LAST:event_btnAdminViewActionPerformed
+    private void btnFeeBillingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFeeBillingActionPerformed
+       new FeeBillingForm().setVisible(true);
+    }//GEN-LAST:event_btnFeeBillingActionPerformed
 
     private void btnStudentViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStudentViewActionPerformed
         new StudentDashboardForm("STU-2026-001").setVisible(true);
@@ -253,7 +252,7 @@ private JPanel createKpiCard(String title, String value, Color accent) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnAdminView;
+    private javax.swing.JButton btnFeeBilling;
     private javax.swing.JButton btnGenerateReport;
     private javax.swing.JButton btnOverview;
     private javax.swing.JButton btnStudentView;

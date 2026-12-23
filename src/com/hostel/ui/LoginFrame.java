@@ -1,5 +1,8 @@
 package com.hostel.ui;
-
+import com.hostel.util.PasswordUtil;
+import com.hostel.util.DBConnection;
+import com.hostel.dao.UserDAO;
+import javax.swing.JOptionPane;
 import com.hostel.exception.InvalidInputException;
 import com.hostel.exception.UnauthorizedAccessException;
 import com.hostel.model.User;
@@ -20,128 +23,7 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 
-public class LoginFrame extends JFrame {
 
-    private final AuthService authService;
-    private JTextField txtEmail;
-    private JPasswordField txtPassword;
-    private JButton btnLogin;
-
-    public LoginFrame() {
-        this.authService = new AuthService();
-        initComponents();
-    }
-
-    private void initComponents() {
-        setTitle("University Hostel Management System - Login");
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(420, 260);
-        setLocationRelativeTo(null);
-        setResizable(false);
-        setLayout(new BorderLayout(10, 10));
-
-        JLabel lblTitle = new JLabel("Hostel Management Login", SwingConstants.CENTER);
-        lblTitle.setFont(new Font("SansSerif", Font.BOLD, 18));
-        lblTitle.setBorder(BorderFactory.createEmptyBorder(15, 10, 5, 10));
-        add(lblTitle, BorderLayout.NORTH);
-
-        JPanel formPanel = new JPanel(new GridBagLayout());
-        formPanel.setBorder(BorderFactory.createEmptyBorder(10, 25, 10, 25));
-        GridBagConstraints gbc = new GridBagConstraints();
-        gbc.insets = new Insets(6, 6, 6, 6);
-        gbc.fill = GridBagConstraints.HORIZONTAL;
-
-        gbc.gridx = 0;
-        gbc.gridy = 0;
-        gbc.weightx = 0.25;
-        formPanel.add(new JLabel("Email:"), gbc);
-
-        gbc.gridx = 1;
-        gbc.weightx = 0.75;
-        txtEmail = new JTextField(20);
-        formPanel.add(txtEmail, gbc);
-
-        gbc.gridx = 0;
-        gbc.gridy = 1;
-        gbc.weightx = 0.25;
-        formPanel.add(new JLabel("Password:"), gbc);
-
-        gbc.gridx = 1;
-        gbc.weightx = 0.75;
-        txtPassword = new JPasswordField(20);
-        formPanel.add(txtPassword, gbc);
-
-        gbc.gridx = 1;
-        gbc.gridy = 2;
-        gbc.insets = new Insets(12, 6, 6, 6);
-        btnLogin = new JButton("Login");
-        formPanel.add(btnLogin, gbc);
-
-        add(formPanel, BorderLayout.CENTER);
-
-        btnLogin.addActionListener(e -> handleLogin());
-        txtPassword.addActionListener(e -> handleLogin());
-    }
-
-    private void handleLogin() {
-        String email = txtEmail.getText();
-        String password = new String(txtPassword.getPassword());
-
-        try {
-            User loggedInUser = authService.login(email, password);
-            String target = authService.resolveRoleTarget(loggedInUser);
-
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Welcome, " + loggedInUser.getFullName() + " (" + target + ")",
-                    "Login Successful",
-                    JOptionPane.INFORMATION_MESSAGE
-            );
-
-                        openDashboard(target, loggedInUser);
-        } catch (InvalidInputException | UnauthorizedAccessException ex) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    ex.getMessage(),
-                    "Authentication Failed",
-                    JOptionPane.WARNING_MESSAGE
-            );
-        } catch (SQLException ex) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Database error: " + ex.getMessage(),
-                    "System Error",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
-    }
-    /**
-     * Role Router: opens the correct screen for the logged-in user's role.
-     */
-    private void openDashboard(String target, User user) throws UnauthorizedAccessException {
-        switch (target) {
-            case "WARDEN_DASHBOARD":
-                // Temporary: until WardenDashboardFrame is merged, open user management
-                new UserManagementForm(user).setVisible(true);
-                dispose(); // close the login window
-                break;
-            default:
-                JOptionPane.showMessageDialog(this,
-                        "The dashboard for this role is not ready yet: " + target);
-        }
-    }
-    public static void main(String[] args) {
-        javax.swing.SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
-    }
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
-package com.hostel.ui;
-import com.hostel.util.PasswordUtil;
-import com.hostel.util.DBConnection;
-import com.hostel.dao.UserDAO;
-import javax.swing.JOptionPane;
 
 /**
  *
@@ -205,7 +87,8 @@ public class LoginFrame extends javax.swing.JFrame {
         jLabel2.setForeground(new java.awt.Color(90, 98, 110));
         jLabel2.setText("Select Role:");
 
-        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student", "Warden", "Administrative Staff" }));
+        cmbRole.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Student", "Warden", "Maintance Staff", "Administrative Staff" }));
+        cmbRole.addActionListener(this::cmbRoleActionPerformed);
 
         jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(90, 98, 110));
@@ -263,7 +146,7 @@ public class LoginFrame extends javax.swing.JFrame {
                     .addComponent(btnLogin)
                     .addComponent(btnSignUp)
                     .addComponent(chkShowPassword))
-                .addContainerGap(472, Short.MAX_VALUE))
+                .addContainerGap(84, Short.MAX_VALUE))
         );
         cardPanelLayout.setVerticalGroup(
             cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -286,7 +169,7 @@ public class LoginFrame extends javax.swing.JFrame {
                 .addComponent(btnLogin)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(btnSignUp)
-                .addContainerGap(235, Short.MAX_VALUE))
+                .addContainerGap(49, Short.MAX_VALUE))
         );
 
         getContentPane().add(cardPanel, java.awt.BorderLayout.CENTER);
@@ -295,7 +178,45 @@ public class LoginFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtLoginIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtLoginIdActionPerformed
-        // TODO add your handling code here:
+        String loginId = txtLoginId.getText().trim();
+        String password = new String(txtPassword.getPassword()).trim();
+
+        if (loginId.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Please enter your ID and password.");
+            return;
+        }
+
+        try {
+            UserDAO userDAO = new UserDAO();
+            String[] user = userDAO.loginByRoleId(loginId, password);
+
+            if (user == null) {
+                JOptionPane.showMessageDialog(this, "Invalid ID or password. Please try again.");
+                return;
+            }
+
+            String userId = user[0];
+            String fullName = user[1];
+            String role = user[3];
+            String roleId = user[4];
+            String hostelId = user[5];
+
+            JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
+
+            if ("ADMIN".equalsIgnoreCase(role)) {
+                new AdminDashboardFrame().setVisible(true);
+            } else if ("WARDEN".equalsIgnoreCase(role)) {
+                new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else if ("STAFF".equalsIgnoreCase(role)) {
+                new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);
+            } else {
+                new StudentDashboardForm(userId, roleId, hostelId).setVisible(true);
+            }
+            this.dispose();
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Login error: " + ex.getMessage());
+        }
     }//GEN-LAST:event_txtLoginIdActionPerformed
 
     private void txtPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPasswordMouseClicked
@@ -360,6 +281,10 @@ public class LoginFrame extends javax.swing.JFrame {
     private void txtPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPasswordActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtPasswordActionPerformed
+
+    private void cmbRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRoleActionPerformed
+        
+    }//GEN-LAST:event_cmbRoleActionPerformed
 
     /**
      * @param args the command line arguments

@@ -19,16 +19,16 @@ public class RoomManagementFrame extends javax.swing.JFrame {
         initComponents();
         loadRooms();
         setTitle("Room Allocation");
-setLocationRelativeTo(null);
+        setLocationRelativeTo(null);
 
-btnAllocate.setBackground(new java.awt.Color(46, 125, 50));
-btnAllocate.setForeground(java.awt.Color.WHITE);
+        btnAllocate.setBackground(new java.awt.Color(46, 125, 50));
+        btnAllocate.setForeground(java.awt.Color.WHITE);
 
-btnRelease.setBackground(new java.awt.Color(198, 40, 40));
-btnRelease.setForeground(java.awt.Color.WHITE);
+        btnRelease.setBackground(new java.awt.Color(198, 40, 40));
+        btnRelease.setForeground(java.awt.Color.WHITE);
 
-tblRooms.setRowHeight(26);
-tblRooms.getTableHeader().setFont(
+        tblRooms.setRowHeight(26);
+        tblRooms.getTableHeader().setFont(
         new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
     }
 
