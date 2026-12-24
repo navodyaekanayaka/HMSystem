@@ -48,9 +48,10 @@ public class UserManagementForm extends javax.swing.JFrame {
      * Any other role causes an UnauthorizedAccessException.
      */
     public UserManagementForm(User currentUser) throws UnauthorizedAccessException {
-        if (currentUser == null || !(currentUser instanceof Warden)) {
-            throw new UnauthorizedAccessException(
-                    "Only the Warden can manage user accounts.");
+        if (!(currentUser instanceof com.hostel.model.Admin)) {
+            throw new com.hostel.exception.UnauthorizedAccessException(
+                    "Only the Admin can manage user accounts."
+            );
         }
         this.currentUser = currentUser;
 

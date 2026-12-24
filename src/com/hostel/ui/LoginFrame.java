@@ -264,8 +264,10 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignUpActionPerformed
-        new SignUpFrame().setVisible(true);
-        this.dispose();
+            SignUpFrame signUp = new SignUpFrame();
+            signUp.setLocationRelativeTo(this); // opens in the exact same spot
+            signUp.setVisible(true);
+            this.dispose();
     }//GEN-LAST:event_btnSignUpActionPerformed
 
     private void chkShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPasswordActionPerformed
