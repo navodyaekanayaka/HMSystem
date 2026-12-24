@@ -198,8 +198,9 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         plnHeaderRA = new javax.swing.JLabel();
         plnSidebar = new javax.swing.JPanel();
         btnOverView = new javax.swing.JButton();
-        btnHostels = new javax.swing.JButton();
         btnUsers = new javax.swing.JButton();
+        btnHostels = new javax.swing.JButton();
+        btnWardens = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
         btnComplaints = new javax.swing.JButton();
         btnRoomAllocation = new javax.swing.JButton();
@@ -288,7 +289,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         plnSidebar.setBackground(new java.awt.Color(26, 40, 66));
         plnSidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 15, 10));
         plnSidebar.setPreferredSize(new java.awt.Dimension(210, 580));
-        plnSidebar.setLayout(new java.awt.GridLayout(9, 0, 1, 12));
+        plnSidebar.setLayout(new java.awt.GridLayout(10, 0, 1, 12));
 
         btnOverView.setBackground(new java.awt.Color(45, 65, 100));
         btnOverView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -300,6 +301,16 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnOverView.addActionListener(this::btnOverViewActionPerformed);
         plnSidebar.add(btnOverView);
 
+        btnUsers.setBackground(new java.awt.Color(45, 65, 100));
+        btnUsers.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnUsers.setForeground(new java.awt.Color(255, 255, 255));
+        btnUsers.setText("Manage All Users");
+        btnUsers.setBorderPainted(false);
+        btnUsers.setFocusPainted(false);
+        btnUsers.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnUsers.addActionListener(this::btnUsersActionPerformed);
+        plnSidebar.add(btnUsers);
+
         btnHostels.setBackground(new java.awt.Color(45, 65, 100));
         btnHostels.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnHostels.setForeground(new java.awt.Color(255, 255, 255));
@@ -310,15 +321,15 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnHostels.addActionListener(this::btnHostelsActionPerformed);
         plnSidebar.add(btnHostels);
 
-        btnUsers.setBackground(new java.awt.Color(45, 65, 100));
-        btnUsers.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnUsers.setForeground(new java.awt.Color(255, 255, 255));
-        btnUsers.setText("Manage Wardens");
-        btnUsers.setBorderPainted(false);
-        btnUsers.setFocusPainted(false);
-        btnUsers.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnUsers.addActionListener(this::btnUsersActionPerformed);
-        plnSidebar.add(btnUsers);
+        btnWardens.setBackground(new java.awt.Color(45, 65, 100));
+        btnWardens.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnWardens.setForeground(new java.awt.Color(255, 255, 255));
+        btnWardens.setText("Manage Wardens");
+        btnWardens.setBorderPainted(false);
+        btnWardens.setFocusPainted(false);
+        btnWardens.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnWardens.addActionListener(this::btnWardensActionPerformed);
+        plnSidebar.add(btnWardens);
 
         btnLogout.setBackground(new java.awt.Color(45, 65, 100));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -867,10 +878,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         loadHostelsTable("", "ALL");
     }//GEN-LAST:event_btnHostelsActionPerformed
 
-    private void btnUsersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsersActionPerformed
+    private void btnWardensActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnWardensActionPerformed
         tabMain.setSelectedIndex(2);
         loadWardensTable("", "ALL");
-    }//GEN-LAST:event_btnUsersActionPerformed
+    }//GEN-LAST:event_btnWardensActionPerformed
 
     private void btnLogoutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogoutActionPerformed
         tabMain.setSelectedIndex(3);
@@ -944,6 +955,29 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         new HostelManagementFrame().setVisible(true);
     }//GEN-LAST:event_jButton2ActionPerformed
 
+    private void btnUsersActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUsersActionPerformed
+        try {
+            com.hostel.model.User adminUser = new com.hostel.model.Admin(
+                    "USR-ADM-001",
+                    "System Administrator",
+                    "admin@hostel.edu",
+                    "0770000001",
+                    true
+            );
+            UserManagementForm userForm = new UserManagementForm(adminUser);
+            userForm.setLocationRelativeTo(this);
+            userForm.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+            userForm.setVisible(true);
+        } catch (com.hostel.exception.UnauthorizedAccessException ex) {
+            javax.swing.JOptionPane.showMessageDialog(
+                    this,
+                    ex.getMessage(),
+                    "Access Denied",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }//GEN-LAST:event_btnUsersActionPerformed
+
     
     /**
      * @param args the command line arguments
@@ -986,6 +1020,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     private javax.swing.JButton btnOverView;
     private javax.swing.JButton btnRoomAllocation;
     private javax.swing.JButton btnUsers;
+    private javax.swing.JButton btnWardens;
     private javax.swing.JComboBox<String> cmbHostelWardenFilter;
     private javax.swing.JComboBox<String> cmbStudentFacultyFilter;
     private javax.swing.JComboBox<String> cmbStudentHostelFilter;
