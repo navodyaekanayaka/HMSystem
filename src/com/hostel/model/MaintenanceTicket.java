@@ -15,17 +15,17 @@ public class MaintenanceTicket {
     }
 
     public MaintenanceTicket(int ticketId, String studentId, String blockName,
-                             String roomNo, String description, String priority,
-                             String status, String remarks) {
-        this.ticketId = ticketId;
-        this.studentId = studentId;
-        this.blockName = blockName;
-        this.roomNo = roomNo;
-        setDescription(description);
-        setPriority(priority);
-        setStatus(status);
-        this.remarks = remarks;
-    }
+        String roomNo, String description, String priority,
+        String status, String remarks) {
+    this.ticketId = ticketId;
+    this.studentId = studentId;
+    this.blockName = blockName;
+    this.roomNo = roomNo;
+    setDescription(description);
+    setPriority(priority);
+    setStatus(status);
+    this.remarks = remarks;
+}
 
     public int getTicketId() {
         return ticketId;

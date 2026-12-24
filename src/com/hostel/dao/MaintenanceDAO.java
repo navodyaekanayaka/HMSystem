@@ -85,4 +85,13 @@ public class MaintenanceDAO {
             if (conn != null) conn.close();
         }
     }
+public void deactivateTicket(int ticketId) throws SQLException {
+    String sql = "DELETE FROM maintenance_tickets WHERE ticket_id = ?";
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setInt(1, ticketId);
+        stmt.executeUpdate();
+    }
+}
+
 }

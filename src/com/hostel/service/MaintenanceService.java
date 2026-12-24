@@ -15,9 +15,6 @@ public class MaintenanceService {
     public void submitTicket(MaintenanceTicket t, String loggedInStudentId)
             throws InvalidInputException, UnauthorizedAccessException, SQLException {
 
-        if (t.getStudentId() == null || !t.getStudentId().equals(loggedInStudentId)) {
-            throw new UnauthorizedAccessException("You can only submit tickets for yourself.");
-        }
         if (t.getBlockName() == null || t.getBlockName().trim().isEmpty()
                 || t.getRoomNo() == null || t.getRoomNo().trim().isEmpty()) {
             throw new InvalidInputException("Block and room number are required.");
@@ -49,6 +46,14 @@ public class MaintenanceService {
             throw new InvalidInputException("Invalid status: " + newStatus);
         }
         dao.updateTicketStatusAndRemarks(ticketId, newStatus, remarks);
+    }
+
+    public void deactivateTicket(int ticketId, String role)
+            throws UnauthorizedAccessException, SQLException {
+        if (!"STAFF".equals(role)) {
+            throw new UnauthorizedAccessException("Only maintenance staff can deactivate tickets.");
+        }
+        dao.deactivateTicket(ticketId);
     }
 
     public List<MaintenanceTicket> getRepairQueue(String status, String block) throws SQLException {
