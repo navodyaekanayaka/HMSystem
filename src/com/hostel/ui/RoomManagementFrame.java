@@ -199,13 +199,64 @@ setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     private void txtStudentIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtStudentIdActionPerformed
-        // TODO add your handling code here:
+        loadAvailableRoomsForStudent(txtStudentId.getText().trim());
     }//GEN-LAST:event_txtStudentIdActionPerformed
 
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
+        String stuId = txtStudentId.getText().trim();
+    if (stuId.isEmpty()) {
         loadRooms();
+    } else {
+        loadAvailableRoomsForStudent(stuId);
+    }
     }//GEN-LAST:event_btnRefreshActionPerformed
 
+    private void loadAvailableRoomsForStudent(String studentId) {
+    if (studentId == null || studentId.trim().isEmpty()) {
+        loadRooms();
+        return;
+    }
+
+    String sql = "SELECT r.room_no, h.hostel_name, r.total_beds, r.occupied_beds, "
+               + "(r.total_beds - r.occupied_beds) AS available_beds, r.status "
+               + "FROM rooms r "
+               + "JOIN hostels h ON r.hostel_id = h.hostel_id "
+               + "JOIN users u ON u.hostel_id = r.hostel_id "
+               + "WHERE u.user_id = ? AND r.is_active = 1 "
+               + "ORDER BY r.room_no";
+
+    try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+        pst.setString(1, studentId.trim());
+        try (java.sql.ResultSet rs = pst.executeQuery()) {
+            javax.swing.table.DefaultTableModel model =
+                new javax.swing.table.DefaultTableModel(
+                    new Object[]{"Room No", "Hostel", "Total Beds", "Occupied", "Available Beds", "Status"}, 0);
+
+            boolean found = false;
+            while (rs.next()) {
+                found = true;
+                model.addRow(new Object[]{
+                    rs.getString("room_no"),
+                    rs.getString("hostel_name"),
+                    rs.getInt("total_beds"),
+                    rs.getInt("occupied_beds"),
+                    rs.getInt("available_beds"),
+                    rs.getString("status")
+                });
+            }
+            tblRooms.setModel(model);
+
+            if (!found) {
+                javax.swing.JOptionPane.showMessageDialog(this,
+                    "No rooms found for this student's hostel (check Student ID and assigned hostel).");
+            }
+        }
+    } catch (java.sql.SQLException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
+    }
+}
+    
         private void loadRooms() {
         try {
             javax.swing.table.DefaultTableModel model =
@@ -233,39 +284,47 @@ setLocationRelativeTo(null);
     }//GEN-LAST:event_txtCheckoutActionPerformed
 
     private void btnReleaseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReleaseActionPerformed
-       try {
-    boolean ok = new com.hostel.service.RoomAllocationService()
-            .releaseStudentRoom(txtStudentId.getText());
-
-    javax.swing.JOptionPane.showMessageDialog(this,
-            ok ? "Room released successfully!" : "Release failed.");
-    loadRooms();
-
-} catch (Exception e) {
-    javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
-}
+    String studentId = txtStudentId.getText().trim();
+    try {
+        boolean ok = new com.hostel.service.RoomAllocationService()
+                .releaseStudentRoom(studentId);
+        javax.swing.JOptionPane.showMessageDialog(this,
+                ok ? "Room released successfully!" : "Release failed.");
+        loadAvailableRoomsForStudent(studentId);
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+    }
     }//GEN-LAST:event_btnReleaseActionPerformed
 
     private void btnAllocateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAllocateActionPerformed
-        try {
-    boolean ok = new com.hostel.service.RoomAllocationService()
-            .allocateStudentToRoom(
-                    txtStudentId.getText(),
-                    txtRoomNumber.getText(),
-                    txtBedNumber.getText(),
-                    java.time.LocalDate.parse(txtCheckIn.getText().trim()),
-                    java.time.LocalDate.parse(txtCheckout.getText().trim()));
+    String studentId = txtStudentId.getText().trim();
+    String roomNo = txtRoomNumber.getText().trim();
+    String bedNo = txtBedNumber.getText().trim();
 
-    javax.swing.JOptionPane.showMessageDialog(this,
-            ok ? "Room allocated successfully!" : "Allocation failed.");
-    loadRooms();
+    try {
+        boolean ok = new com.hostel.service.RoomAllocationService()
+                .allocateStudentToRoom(
+                        studentId,
+                        roomNo,
+                        bedNo,
+                        java.time.LocalDate.parse(txtCheckIn.getText().trim()),
+                        java.time.LocalDate.parse(txtCheckout.getText().trim()));
 
-} catch (java.time.format.DateTimeParseException e) {
-    javax.swing.JOptionPane.showMessageDialog(this,
-            "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
-} catch (Exception e) {
-    javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
-}
+        if (ok) {
+            // Also update users.hostel_id from the selected room's hostel_id
+            updateStudentHostelFromRoom(studentId, roomNo);
+            javax.swing.JOptionPane.showMessageDialog(this, "Hostel, room, and bed allocated successfully!");
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "Allocation failed.");
+        }
+        loadRooms();
+
+    } catch (java.time.format.DateTimeParseException e) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+    }
     }//GEN-LAST:event_btnAllocateActionPerformed
 
     private void btnHistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistoryActionPerformed
@@ -292,6 +351,22 @@ try {
 }
     }//GEN-LAST:event_btnHistoryActionPerformed
 
+    private void updateStudentHostelFromRoom(String studentId, String roomNo) {
+    String sql = "UPDATE users u "
+               + "JOIN rooms r ON r.room_no = ? "
+               + "SET u.hostel_id = r.hostel_id "
+               + "WHERE u.user_id = ?";
+    try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+        pst.setString(1, roomNo);
+        pst.setString(2, studentId);
+        pst.executeUpdate();
+    } catch (java.sql.SQLException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Room allocated, but failed to update student's hostel_id: " + ex.getMessage());
+    }
+}
+    
     /**
      * @param args the command line arguments
      */

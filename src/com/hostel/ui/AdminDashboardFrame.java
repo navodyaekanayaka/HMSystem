@@ -201,6 +201,11 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnHostels = new javax.swing.JButton();
         btnUsers = new javax.swing.JButton();
         btnLogout = new javax.swing.JButton();
+        btnComplaints = new javax.swing.JButton();
+        btnRoomAllocation = new javax.swing.JButton();
+        btnGatePass = new javax.swing.JButton();
+        btnNotifications = new javax.swing.JButton();
+        btnFeeBilling = new javax.swing.JButton();
         pnlContent = new javax.swing.JPanel();
         pnlKpiGrid = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -246,6 +251,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnClearWardenFilter = new javax.swing.JButton();
         tblWarden = new javax.swing.JScrollPane();
         tblWardens = new javax.swing.JTable();
+        jButton2 = new javax.swing.JButton();
         pnlStudents = new javax.swing.JPanel();
         jLabel5 = new javax.swing.JLabel();
         cmbStudentHostelFilter = new javax.swing.JComboBox<>();
@@ -282,7 +288,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         plnSidebar.setBackground(new java.awt.Color(26, 40, 66));
         plnSidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 15, 10));
         plnSidebar.setPreferredSize(new java.awt.Dimension(210, 580));
-        plnSidebar.setLayout(new java.awt.GridLayout(5, 0, 1, 12));
+        plnSidebar.setLayout(new java.awt.GridLayout(9, 0, 1, 12));
 
         btnOverView.setBackground(new java.awt.Color(45, 65, 100));
         btnOverView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -307,7 +313,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnUsers.setBackground(new java.awt.Color(45, 65, 100));
         btnUsers.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnUsers.setForeground(new java.awt.Color(255, 255, 255));
-        btnUsers.setText("Manage Users");
+        btnUsers.setText("Manage Wardens");
         btnUsers.setBorderPainted(false);
         btnUsers.setFocusPainted(false);
         btnUsers.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -323,6 +329,54 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnLogout.addActionListener(this::btnLogoutActionPerformed);
         plnSidebar.add(btnLogout);
+
+        btnComplaints.setBackground(new java.awt.Color(45, 65, 100));
+        btnComplaints.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnComplaints.setForeground(new java.awt.Color(255, 255, 255));
+        btnComplaints.setText("Complaints");
+        btnComplaints.setBorderPainted(false);
+        btnComplaints.setFocusPainted(false);
+        btnComplaints.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnComplaints.addActionListener(this::btnComplaintsActionPerformed);
+        plnSidebar.add(btnComplaints);
+
+        btnRoomAllocation.setBackground(new java.awt.Color(48, 69, 108));
+        btnRoomAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnRoomAllocation.setForeground(new java.awt.Color(255, 255, 255));
+        btnRoomAllocation.setText("Room Allocation");
+        btnRoomAllocation.setFocusPainted(false);
+        btnRoomAllocation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnRoomAllocation.addActionListener(this::btnRoomAllocationActionPerformed);
+        plnSidebar.add(btnRoomAllocation);
+
+        btnGatePass.setBackground(new java.awt.Color(45, 65, 100));
+        btnGatePass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnGatePass.setForeground(new java.awt.Color(255, 255, 255));
+        btnGatePass.setText("Gate Pass");
+        btnGatePass.setBorderPainted(false);
+        btnGatePass.setFocusPainted(false);
+        btnGatePass.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnGatePass.addActionListener(this::btnGatePassActionPerformed);
+        plnSidebar.add(btnGatePass);
+
+        btnNotifications.setBackground(new java.awt.Color(45, 65, 100));
+        btnNotifications.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
+        btnNotifications.setText("Send Notifications");
+        btnNotifications.setBorderPainted(false);
+        btnNotifications.setFocusPainted(false);
+        btnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
+        plnSidebar.add(btnNotifications);
+
+        btnFeeBilling.setBackground(new java.awt.Color(48, 69, 108));
+        btnFeeBilling.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnFeeBilling.setForeground(new java.awt.Color(255, 255, 255));
+        btnFeeBilling.setText("Fee Billing & Payments");
+        btnFeeBilling.setFocusPainted(false);
+        btnFeeBilling.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnFeeBilling.addActionListener(this::btnFeeBillingActionPerformed);
+        plnSidebar.add(btnFeeBilling);
 
         pnlContent.setBackground(new java.awt.Color(240, 244, 248));
         pnlContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
@@ -536,9 +590,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
 
         tabMain.addTab("Overview", jScrollPane1);
 
-        pnlHostels.setLayout(new java.awt.BorderLayout());
-
-        jPanel16.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
+        jPanel16.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
 
         jLabel1.setText("Search:");
         jPanel16.add(jLabel1);
@@ -560,8 +612,6 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnClearHostelFilter.addActionListener(this::btnClearHostelFilterActionPerformed);
         jPanel16.add(btnClearHostelFilter);
 
-        pnlHostels.add(jPanel16, java.awt.BorderLayout.PAGE_START);
-
         tblHostel.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -580,35 +630,43 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         });
         tblHostels.setViewportView(tblHostel);
 
-        pnlHostels.add(tblHostels, java.awt.BorderLayout.CENTER);
-
         jButton1.setText("Edit Hostels");
         jButton1.addActionListener(this::jButton1ActionPerformed);
-        pnlHostels.add(jButton1, java.awt.BorderLayout.PAGE_END);
+
+        javax.swing.GroupLayout pnlHostelsLayout = new javax.swing.GroupLayout(pnlHostels);
+        pnlHostels.setLayout(pnlHostelsLayout);
+        pnlHostelsLayout.setHorizontalGroup(
+            pnlHostelsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, 802, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(tblHostels, javax.swing.GroupLayout.PREFERRED_SIZE, 802, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jButton1)
+        );
+        pnlHostelsLayout.setVerticalGroup(
+            pnlHostelsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlHostelsLayout.createSequentialGroup()
+                .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, 0)
+                .addComponent(tblHostels, javax.swing.GroupLayout.PREFERRED_SIZE, 458, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jButton1)
+                .addContainerGap())
+        );
 
         tabMain.addTab("Hostels", pnlHostels);
 
-        pnlWardens.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
-
         jLabel3.setText("Search:");
-        pnlWardens.add(jLabel3);
 
         txtFilterWarden.setColumns(15);
-        pnlWardens.add(txtFilterWarden);
 
         jLabel4.setText("Warden Stauts:");
-        pnlWardens.add(jLabel4);
 
         cmbWardenStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "ASSIGNED", "UNASSIGNED" }));
-        pnlWardens.add(cmbWardenStatus);
 
         btnFilterWarden.setText("Filter");
         btnFilterWarden.addActionListener(this::btnFilterWardenActionPerformed);
-        pnlWardens.add(btnFilterWarden);
 
         btnClearWardenFilter.setText("Show All");
         btnClearWardenFilter.addActionListener(this::btnClearWardenFilterActionPerformed);
-        pnlWardens.add(btnClearWardenFilter);
 
         tblWardens.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -628,7 +686,53 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         });
         tblWarden.setViewportView(tblWardens);
 
-        pnlWardens.add(tblWarden);
+        jButton2.setText("Assign Wardens");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+
+        javax.swing.GroupLayout pnlWardensLayout = new javax.swing.GroupLayout(pnlWardens);
+        pnlWardens.setLayout(pnlWardensLayout);
+        pnlWardensLayout.setHorizontalGroup(
+            pnlWardensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlWardensLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(pnlWardensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlWardensLayout.createSequentialGroup()
+                        .addComponent(jLabel3)
+                        .addGap(8, 8, 8)
+                        .addComponent(txtFilterWarden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel4)
+                        .addGap(8, 8, 8)
+                        .addComponent(cmbWardenStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(btnFilterWarden)
+                        .addGap(8, 8, 8)
+                        .addComponent(btnClearWardenFilter))
+                    .addComponent(tblWarden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+            .addGroup(pnlWardensLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jButton2))
+        );
+        pnlWardensLayout.setVerticalGroup(
+            pnlWardensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlWardensLayout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addGroup(pnlWardensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(txtFilterWarden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbWardenStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnFilterWarden)
+                    .addComponent(btnClearWardenFilter)
+                    .addGroup(pnlWardensLayout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlWardensLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4))))
+                .addGap(6, 6, 6)
+                .addComponent(tblWarden, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButton2)
+                .addContainerGap())
+        );
 
         tabMain.addTab("Wardens", pnlWardens);
 
@@ -816,6 +920,30 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         new HostelManagementFrame().setVisible(true);
     }//GEN-LAST:event_jButton1ActionPerformed
 
+    private void btnComplaintsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComplaintsActionPerformed
+        new ComplaintManagementFrame("USR-ADM-001", "ADMIN", null).setVisible(true);
+    }//GEN-LAST:event_btnComplaintsActionPerformed
+
+    private void btnGatePassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGatePassActionPerformed
+       new GatePassManagementFrame().setVisible(true);
+    }//GEN-LAST:event_btnGatePassActionPerformed
+
+    private void btnNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotificationsActionPerformed
+        new SendNotificationFrame("USR-ADM-001", "ADMIN").setVisible(true);
+    }//GEN-LAST:event_btnNotificationsActionPerformed
+
+    private void btnFeeBillingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFeeBillingActionPerformed
+        new FeeBillingForm().setVisible(true);
+    }//GEN-LAST:event_btnFeeBillingActionPerformed
+
+    private void btnRoomAllocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRoomAllocationActionPerformed
+        new RoomManagementFrame().setVisible(true);
+    }//GEN-LAST:event_btnRoomAllocationActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        new HostelManagementFrame().setVisible(true);
+    }//GEN-LAST:event_jButton2ActionPerformed
+
     
     /**
      * @param args the command line arguments
@@ -846,18 +974,24 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     private javax.swing.JButton btnClearHostelFilter;
     private javax.swing.JButton btnClearStudentFilter;
     private javax.swing.JButton btnClearWardenFilter;
+    private javax.swing.JButton btnComplaints;
+    private javax.swing.JButton btnFeeBilling;
     private javax.swing.JButton btnFilterHostel;
     private javax.swing.JButton btnFilterStudent;
     private javax.swing.JButton btnFilterWarden;
+    private javax.swing.JButton btnGatePass;
     private javax.swing.JButton btnHostels;
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnOverView;
+    private javax.swing.JButton btnRoomAllocation;
     private javax.swing.JButton btnUsers;
     private javax.swing.JComboBox<String> cmbHostelWardenFilter;
     private javax.swing.JComboBox<String> cmbStudentFacultyFilter;
     private javax.swing.JComboBox<String> cmbStudentHostelFilter;
     private javax.swing.JComboBox<String> cmbWardenStatus;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

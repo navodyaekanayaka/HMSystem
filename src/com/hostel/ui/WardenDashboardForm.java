@@ -14,6 +14,13 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+import com.hostel.dao.HostelDAO;
+import com.hostel.dao.UserDAO;
+import com.hostel.model.Hostel;
+import com.hostel.service.ReportService;
+import java.util.List;
+import java.util.Map;
+
 
 /**
  *
@@ -27,6 +34,8 @@ public class WardenDashboardForm extends javax.swing.JFrame {
      * Creates new form WardenDashboardForm
      */
     private final ReportService reportService = new ReportService();
+    private final HostelDAO hostelDAO = new HostelDAO();
+    private final UserDAO userDAO = new UserDAO();
     private String userId;
     private String roleId;
     private String hostelId;
@@ -60,14 +69,45 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         navPanel = new javax.swing.JPanel();
         btnOverview = new javax.swing.JButton();
-        btnStudentView = new javax.swing.JButton();
-        btnGenerateReport = new javax.swing.JButton();
+        btnRoomAllocation = new javax.swing.JButton();
         btnFeeBilling = new javax.swing.JButton();
         btnGatePass = new javax.swing.JButton();
-        contentPanel = new javax.swing.JPanel();
-        kpiGrid = new javax.swing.JPanel();
+        btnNotifications = new javax.swing.JButton();
+        btnComplaints = new javax.swing.JButton();
+        btnGenerateReport = new javax.swing.JButton();
+        jPanel1 = new javax.swing.JPanel();
+        pnlContent = new javax.swing.JPanel();
+        pnlKpiGrid = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        lblOccupancyTitle = new javax.swing.JLabel();
+        pnlOccupancyVal = new javax.swing.JPanel();
+        lblOccupancyVal = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        lblStudentsTitle = new javax.swing.JLabel();
+        pnlStudentsVal = new javax.swing.JPanel();
+        lblStudentsVal = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        lblRevenueTitle = new javax.swing.JLabel();
+        pnlRevenueVal = new javax.swing.JPanel();
+        lblRevenueVal = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        lblOverdueTitle = new javax.swing.JLabel();
+        pnlOverdueVal = new javax.swing.JPanel();
+        lblOverdueVal = new javax.swing.JLabel();
+        tabMain = new javax.swing.JTabbedPane();
         jScrollPane1 = new javax.swing.JScrollPane();
-        tblRecentTasks = new javax.swing.JTable();
+        tblOccupancy = new javax.swing.JTable();
+        pnlStudents = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        cmbStudentHostelFilter = new javax.swing.JComboBox<>();
+        jLabel8 = new javax.swing.JLabel();
+        cmbStudentFacultyFilter = new javax.swing.JComboBox<>();
+        jLabel9 = new javax.swing.JLabel();
+        txtFilterStudent = new javax.swing.JTextField();
+        btnFilterStudent = new javax.swing.JButton();
+        btnClearStudentFilter = new javax.swing.JButton();
+        tblStudent = new javax.swing.JScrollPane();
+        tblStudents = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Warden Dashboard");
@@ -91,7 +131,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         navPanel.setBackground(new java.awt.Color(30, 48, 80));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
-        navPanel.setLayout(new java.awt.GridLayout(5, 1, 0, 12));
+        navPanel.setLayout(new java.awt.GridLayout(7, 1, 0, 12));
 
         btnOverview.setBackground(new java.awt.Color(48, 69, 108));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -102,23 +142,14 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnOverview.addActionListener(this::btnOverviewActionPerformed);
         navPanel.add(btnOverview);
 
-        btnStudentView.setBackground(new java.awt.Color(48, 69, 108));
-        btnStudentView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnStudentView.setForeground(new java.awt.Color(255, 255, 255));
-        btnStudentView.setText("Student View");
-        btnStudentView.setFocusPainted(false);
-        btnStudentView.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnStudentView.addActionListener(this::btnStudentViewActionPerformed);
-        navPanel.add(btnStudentView);
-
-        btnGenerateReport.setBackground(new java.awt.Color(48, 69, 108));
-        btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        btnGenerateReport.setForeground(new java.awt.Color(255, 255, 255));
-        btnGenerateReport.setText("Generate Report");
-        btnGenerateReport.setFocusPainted(false);
-        btnGenerateReport.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        btnGenerateReport.addActionListener(this::btnGenerateReportActionPerformed);
-        navPanel.add(btnGenerateReport);
+        btnRoomAllocation.setBackground(new java.awt.Color(48, 69, 108));
+        btnRoomAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnRoomAllocation.setForeground(new java.awt.Color(255, 255, 255));
+        btnRoomAllocation.setText("Room Allocation");
+        btnRoomAllocation.setFocusPainted(false);
+        btnRoomAllocation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnRoomAllocation.addActionListener(this::btnRoomAllocationActionPerformed);
+        navPanel.add(btnRoomAllocation);
 
         btnFeeBilling.setBackground(new java.awt.Color(48, 69, 108));
         btnFeeBilling.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -138,46 +169,302 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnGatePass.addActionListener(this::btnGatePassActionPerformed);
         navPanel.add(btnGatePass);
 
+        btnNotifications.setBackground(new java.awt.Color(48, 69, 108));
+        btnNotifications.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
+        btnNotifications.setText("Send Notifications");
+        btnNotifications.setFocusPainted(false);
+        btnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
+        navPanel.add(btnNotifications);
+
+        btnComplaints.setBackground(new java.awt.Color(48, 69, 108));
+        btnComplaints.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnComplaints.setForeground(new java.awt.Color(255, 255, 255));
+        btnComplaints.setText("Complaints");
+        btnComplaints.setFocusPainted(false);
+        btnComplaints.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnComplaints.addActionListener(this::btnComplaintsActionPerformed);
+        navPanel.add(btnComplaints);
+
+        btnGenerateReport.setBackground(new java.awt.Color(48, 69, 108));
+        btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnGenerateReport.setForeground(new java.awt.Color(255, 255, 255));
+        btnGenerateReport.setText("Generate Report");
+        btnGenerateReport.setFocusPainted(false);
+        btnGenerateReport.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnGenerateReport.addActionListener(this::btnGenerateReportActionPerformed);
+        navPanel.add(btnGenerateReport);
+
         getContentPane().add(navPanel, java.awt.BorderLayout.LINE_START);
 
-        contentPanel.setBackground(new java.awt.Color(240, 244, 248));
-        contentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
-        contentPanel.setPreferredSize(new java.awt.Dimension(1050, 640));
-        contentPanel.setLayout(new java.awt.BorderLayout(16, 16));
+        pnlContent.setBackground(new java.awt.Color(240, 244, 248));
+        pnlContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        pnlContent.setLayout(new java.awt.BorderLayout());
 
-        kpiGrid.setOpaque(false);
-        kpiGrid.setLayout(new java.awt.GridLayout(1, 5, 12, 12));
-        contentPanel.add(kpiGrid, java.awt.BorderLayout.PAGE_START);
+        pnlKpiGrid.setOpaque(false);
+        pnlKpiGrid.setPreferredSize(new java.awt.Dimension(500, 90));
+        pnlKpiGrid.setLayout(new java.awt.GridLayout(1, 5, 12, 12));
 
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Recent Warden Tasks"));
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel2.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel2.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
-        tblRecentTasks.setModel(new javax.swing.table.DefaultTableModel(
+        lblOccupancyTitle.setForeground(new java.awt.Color(90, 98, 110));
+        lblOccupancyTitle.setText("Occupancy Rate");
+        jPanel2.add(lblOccupancyTitle);
+
+        pnlOccupancyVal.setForeground(new java.awt.Color(90, 98, 110));
+
+        lblOccupancyVal.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+
+        javax.swing.GroupLayout pnlOccupancyValLayout = new javax.swing.GroupLayout(pnlOccupancyVal);
+        pnlOccupancyVal.setLayout(pnlOccupancyValLayout);
+        pnlOccupancyValLayout.setHorizontalGroup(
+            pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 157, Short.MAX_VALUE)
+            .addGroup(pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlOccupancyValLayout.createSequentialGroup()
+                    .addGap(0, 78, Short.MAX_VALUE)
+                    .addComponent(lblOccupancyVal)
+                    .addGap(0, 79, Short.MAX_VALUE)))
+        );
+        pnlOccupancyValLayout.setVerticalGroup(
+            pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 29, Short.MAX_VALUE)
+            .addGroup(pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlOccupancyValLayout.createSequentialGroup()
+                    .addGap(0, 14, Short.MAX_VALUE)
+                    .addComponent(lblOccupancyVal)
+                    .addGap(0, 15, Short.MAX_VALUE)))
+        );
+
+        jPanel2.add(pnlOccupancyVal);
+
+        pnlKpiGrid.add(jPanel2);
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel4.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel4.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
+
+        lblStudentsTitle.setForeground(new java.awt.Color(90, 98, 110));
+        lblStudentsTitle.setText("Total Students");
+        jPanel4.add(lblStudentsTitle);
+
+        lblStudentsVal.setForeground(new java.awt.Color(90, 98, 110));
+
+        javax.swing.GroupLayout pnlStudentsValLayout = new javax.swing.GroupLayout(pnlStudentsVal);
+        pnlStudentsVal.setLayout(pnlStudentsValLayout);
+        pnlStudentsValLayout.setHorizontalGroup(
+            pnlStudentsValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlStudentsValLayout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(lblStudentsVal, javax.swing.GroupLayout.DEFAULT_SIZE, 145, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        pnlStudentsValLayout.setVerticalGroup(
+            pnlStudentsValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(lblStudentsVal, javax.swing.GroupLayout.DEFAULT_SIZE, 29, Short.MAX_VALUE)
+        );
+
+        jPanel4.add(pnlStudentsVal);
+
+        pnlKpiGrid.add(jPanel4);
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel5.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel5.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
+
+        lblRevenueTitle.setForeground(new java.awt.Color(90, 98, 110));
+        lblRevenueTitle.setText("Monthly Revenue");
+        jPanel5.add(lblRevenueTitle);
+
+        lblRevenueVal.setForeground(new java.awt.Color(90, 98, 110));
+
+        javax.swing.GroupLayout pnlRevenueValLayout = new javax.swing.GroupLayout(pnlRevenueVal);
+        pnlRevenueVal.setLayout(pnlRevenueValLayout);
+        pnlRevenueValLayout.setHorizontalGroup(
+            pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 157, Short.MAX_VALUE)
+            .addGroup(pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlRevenueValLayout.createSequentialGroup()
+                    .addGap(0, 47, Short.MAX_VALUE)
+                    .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 47, Short.MAX_VALUE)))
+        );
+        pnlRevenueValLayout.setVerticalGroup(
+            pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 29, Short.MAX_VALUE)
+            .addGroup(pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlRevenueValLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel5.add(pnlRevenueVal);
+
+        pnlKpiGrid.add(jPanel5);
+
+        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel6.setForeground(new java.awt.Color(51, 51, 51));
+        jPanel6.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
+
+        lblOverdueTitle.setForeground(new java.awt.Color(90, 98, 110));
+        lblOverdueTitle.setText("Overdue Payments");
+        jPanel6.add(lblOverdueTitle);
+
+        lblOverdueVal.setForeground(new java.awt.Color(90, 98, 110));
+
+        javax.swing.GroupLayout pnlOverdueValLayout = new javax.swing.GroupLayout(pnlOverdueVal);
+        pnlOverdueVal.setLayout(pnlOverdueValLayout);
+        pnlOverdueValLayout.setHorizontalGroup(
+            pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 157, Short.MAX_VALUE)
+            .addGroup(pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlOverdueValLayout.createSequentialGroup()
+                    .addGap(0, 47, Short.MAX_VALUE)
+                    .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 47, Short.MAX_VALUE)))
+        );
+        pnlOverdueValLayout.setVerticalGroup(
+            pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 29, Short.MAX_VALUE)
+            .addGroup(pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(pnlOverdueValLayout.createSequentialGroup()
+                    .addGap(0, 0, Short.MAX_VALUE)
+                    .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGap(0, 0, Short.MAX_VALUE)))
+        );
+
+        jPanel6.add(pnlOverdueVal);
+
+        pnlKpiGrid.add(jPanel6);
+
+        pnlContent.add(pnlKpiGrid, java.awt.BorderLayout.PAGE_START);
+
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Block Occupancy Summary"));
+
+        tblOccupancy.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
-                "Request ID", "Student Name", "Room", "Type", "Status"
+                "Hostel block", "Capacity", "Occupied", "Occupancy %"
             }
         ) {
             boolean[] canEdit = new boolean [] {
-                false, false, false, false, false
+                false, false, false, false
             };
 
             public boolean isCellEditable(int rowIndex, int columnIndex) {
                 return canEdit [columnIndex];
             }
         });
-        tblRecentTasks.setRowHeight(26);
-        tblRecentTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        tblRecentTasks.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        jScrollPane1.setViewportView(tblRecentTasks);
+        tblOccupancy.setRowHeight(26);
+        tblOccupancy.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblOccupancy.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane1.setViewportView(tblOccupancy);
 
-        contentPanel.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+        tabMain.addTab("Overview", jScrollPane1);
 
-        getContentPane().add(contentPanel, java.awt.BorderLayout.CENTER);
+        jLabel7.setText("Hostel Status:");
+
+        cmbStudentHostelFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "ASSIGNED", "UNASSIGNED" }));
+
+        jLabel8.setText("Faculty:");
+
+        cmbStudentFacultyFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "Faculty of Humanities and Social Sciences", "Faculty of Management Studies and Commerce", "Faculty of Applied Sciences", "Faculty of Medical Sciences", "Faculty of Graduate Studies", "Faculty of Allied Health Sciences", "Faculty of Technology", "Faculty of Engineering", "Faculty of Dental Sciences", "Faculty of Urban and Aquatic Bioresources", "Faculty of Computing" }));
+
+        jLabel9.setText("Search:");
+
+        txtFilterStudent.setColumns(14);
+
+        btnFilterStudent.setText("Filter");
+        btnFilterStudent.addActionListener(this::btnFilterStudentActionPerformed);
+
+        btnClearStudentFilter.setText("Show All");
+        btnClearStudentFilter.addActionListener(this::btnClearStudentFilterActionPerformed);
+
+        tblStudents.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "User ID", "Full Name", "Reg No", "Email", "Faculty", "Intake", "Hostel ID"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblStudent.setViewportView(tblStudents);
+
+        javax.swing.GroupLayout pnlStudentsLayout = new javax.swing.GroupLayout(pnlStudents);
+        pnlStudents.setLayout(pnlStudentsLayout);
+        pnlStudentsLayout.setHorizontalGroup(
+            pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlStudentsLayout.createSequentialGroup()
+                .addGroup(pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(pnlStudentsLayout.createSequentialGroup()
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel7)
+                        .addGap(8, 8, 8)
+                        .addComponent(cmbStudentHostelFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel8)
+                        .addGap(8, 8, 8)
+                        .addComponent(cmbStudentFacultyFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(8, 8, 8)
+                        .addComponent(jLabel9)
+                        .addGap(8, 8, 8)
+                        .addComponent(txtFilterStudent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnlStudentsLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(btnFilterStudent)
+                        .addGap(8, 8, 8)
+                        .addComponent(btnClearStudentFilter)))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(tblStudent, javax.swing.GroupLayout.Alignment.TRAILING)
+        );
+        pnlStudentsLayout.setVerticalGroup(
+            pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlStudentsLayout.createSequentialGroup()
+                .addGap(6, 6, 6)
+                .addGroup(pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cmbStudentHostelFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbStudentFacultyFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtFilterStudent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnlStudentsLayout.createSequentialGroup()
+                        .addGap(3, 3, 3)
+                        .addGroup(pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel8)
+                            .addComponent(jLabel9))))
+                .addGap(18, 18, 18)
+                .addGroup(pnlStudentsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnFilterStudent)
+                    .addComponent(btnClearStudentFilter))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(tblStudent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        tabMain.addTab("Students", pnlStudents);
+
+        pnlContent.add(tabMain, java.awt.BorderLayout.PAGE_END);
+
+        jPanel1.add(pnlContent);
+
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
         pack();
         setLocationRelativeTo(null);
@@ -191,86 +478,145 @@ public class WardenDashboardForm extends javax.swing.JFrame {
        new FeeBillingForm().setVisible(true);
     }//GEN-LAST:event_btnFeeBillingActionPerformed
 
-    private void btnStudentViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnStudentViewActionPerformed
-        new StudentDashboardForm("STU-2026-001").setVisible(true);
-        dispose();
-    }//GEN-LAST:event_btnStudentViewActionPerformed
+    private void btnComplaintsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComplaintsActionPerformed
+    new ComplaintManagementFrame(userId, "WARDEN", hostelId).setVisible(true);
+    }//GEN-LAST:event_btnComplaintsActionPerformed
 
     private void btnGenerateReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerateReportActionPerformed
         javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
-        chooser.setDialogTitle("Save Report as CSV");
-        chooser.setSelectedFile(new java.io.File("warden_kpi_report.csv"));
+    chooser.setDialogTitle("Save Report as CSV");
+    chooser.setSelectedFile(new java.io.File("warden_report.csv"));
 
-        int result = chooser.showSaveDialog(this);
-        if (result == javax.swing.JFileChooser.APPROVE_OPTION) {
-            java.io.File file = chooser.getSelectedFile();
-            if (!file.getName().toLowerCase().endsWith(".csv")) {
-                file = new java.io.File(file.getAbsolutePath() + ".csv");
-            }
-            try {
-                com.hostel.util.FileExportUtil.exportTableToCSV(tblRecentTasks, file);
-                javax.swing.JOptionPane.showMessageDialog(this, "Report saved to:\n" + file.getAbsolutePath());
-            } catch (java.io.IOException ex) {
-                javax.swing.JOptionPane.showMessageDialog(this, "Export failed: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
-            }
+    int result = chooser.showSaveDialog(this);
+    if (result == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        if (!file.getName().toLowerCase().endsWith(".csv")) {
+            file = new java.io.File(file.getAbsolutePath() + ".csv");
         }
+        try {
+            javax.swing.JTable tableToExport = (tabMain.getSelectedIndex() == 1) ? tblStudents : tblOccupancy;
+            com.hostel.util.FileExportUtil.exportTableToCSV(tableToExport, file);
+            javax.swing.JOptionPane.showMessageDialog(this, "Report saved to:\n" + file.getAbsolutePath());
+        } catch (java.io.IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Export failed: " + ex.getMessage(), "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }
     }//GEN-LAST:event_btnGenerateReportActionPerformed
 
     private void btnGatePassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGatePassActionPerformed
         new GatePassManagementFrame().setVisible(true);
     }//GEN-LAST:event_btnGatePassActionPerformed
 
+    private void btnNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotificationsActionPerformed
+        new SendNotificationFrame(userId, "WARDEN").setVisible(true);
+    }//GEN-LAST:event_btnNotificationsActionPerformed
+
+    private void btnFilterStudentActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnFilterStudentActionPerformed
+        String hostel = (cmbStudentHostelFilter.getSelectedItem() != null)
+        ? cmbStudentHostelFilter.getSelectedItem().toString() : "ALL";
+        String faculty = (cmbStudentFacultyFilter.getSelectedItem() != null)
+        ? cmbStudentFacultyFilter.getSelectedItem().toString() : "ALL";
+        loadStudentsTable(hostel, faculty, txtFilterStudent.getText());
+    }//GEN-LAST:event_btnFilterStudentActionPerformed
+
+    private void btnClearStudentFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearStudentFilterActionPerformed
+        txtFilterStudent.setText("");
+        cmbStudentHostelFilter.setSelectedItem("ALL");
+        cmbStudentFacultyFilter.setSelectedItem("ALL");
+        loadStudentsTable("ALL", "ALL", "");
+    }//GEN-LAST:event_btnClearStudentFilterActionPerformed
+
+    private void btnRoomAllocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRoomAllocationActionPerformed
+        new RoomManagementFrame().setVisible(true);
+    }//GEN-LAST:event_btnRoomAllocationActionPerformed
+
     
     private void loadOverview() {
-    kpiGrid.removeAll();
-
-    Map<String, String> kpis = null;
-    try {
-        kpis = reportService.getWardenKPISummaries();
-    } catch (Exception ex) {
-        // Prevents startup crash if database/XAMPP is offline
-    }
-
-    int cols = (kpis != null && !kpis.isEmpty()) ? kpis.size() : 1;
-    kpiGrid.setLayout(new GridLayout(1, cols, 12, 12));
-
-    if (kpis != null && !kpis.isEmpty()) {
-        for (Map.Entry<String, String> entry : kpis.entrySet()) {
-            kpiGrid.add(createKpiCard(entry.getKey(), entry.getValue(), new Color(46, 125, 50)));
-        }
-    } else {
-        kpiGrid.add(createKpiCard("Warden Status", "No KPI data available (check database)", new Color(185, 45, 45)));
-    }
-
-    kpiGrid.revalidate();
-    kpiGrid.repaint();
-
-    DefaultTableModel model = (DefaultTableModel) tblRecentTasks.getModel();
-    model.setRowCount(0);
-    model.addRow(new Object[]{"REQ-101", "Nethmi Perera", "A-102", "Room Change", "Pending"});
-    model.addRow(new Object[]{"REQ-102", "Heshan Silva", "B-205", "Maintenance", "Pending"});
-    model.addRow(new Object[]{"REQ-103", "Isuri Fernando", "C-301", "Late Entry", "Approved"});
+    loadKpis();
+    loadBlockSummaryTable();
+    loadStudentHostelFilter();
+    loadStudentsTable("ALL", "ALL", "");
 }
 
-private JPanel createKpiCard(String title, String value, Color accent) {
-    JPanel card = new JPanel(new GridLayout(2, 1, 4, 4));
-    card.setBackground(Color.WHITE);
-    card.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createMatteBorder(3, 0, 0, 0, accent),
-            BorderFactory.createEmptyBorder(12, 12, 12, 12)
-    ));
+private void loadKpis() {
+    try {
+        Map<String, String> kpis = reportService.getAdminKPISummaries();
+        if (kpis != null && !kpis.isEmpty()) {
+            lblOccupancyVal.setText(kpis.getOrDefault("Occupancy Rate", "-"));
+            lblStudentsVal.setText(kpis.getOrDefault("Total Students", "-"));
+            lblRevenueVal.setText(kpis.getOrDefault("Monthly Revenue", "-"));
+            lblOverdueVal.setText(kpis.getOrDefault("Overdue Payments", "-"));
+        }
+    } catch (Exception ex) {
+        lblOccupancyVal.setText("DB Offline");
+        lblStudentsVal.setText("-");
+        lblRevenueVal.setText("-");
+        lblOverdueVal.setText("-");
+    }
+}
 
-    JLabel titleLbl = new JLabel(title != null ? title : "");
-    titleLbl.setFont(new Font("Segoe UI", Font.PLAIN, 12));
-    titleLbl.setForeground(new Color(90, 98, 110));
+private void loadBlockSummaryTable() {
+    DefaultTableModel model = (DefaultTableModel) tblOccupancy.getModel();
+    model.setRowCount(0);
+    try {
+        List<Object[]> rows = reportService.getBlockOccupancySummary();
+        for (Object[] row : rows) {
+            model.addRow(row);
+        }
+    } catch (Exception ex) {
+        // Prevents crash if database is offline
+    }
+}
 
-    JLabel valueLbl = new JLabel(value != null ? value : "-");
-    valueLbl.setFont(new Font("Segoe UI", Font.BOLD, 20));
-    valueLbl.setForeground(new Color(30, 40, 55));
+private void loadStudentHostelFilter() {
+    try {
+        cmbStudentHostelFilter.removeAllItems();
+        cmbStudentHostelFilter.addItem("ALL");
+        for (Hostel h : hostelDAO.getAllHostels()) {
+            cmbStudentHostelFilter.addItem(h.getHostelId() + " - " + h.getHostelName());
+        }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Error loading hostel filter: " + ex.getMessage());
+    }
+}
 
-    card.add(titleLbl);
-    card.add(valueLbl);
-    return card;
+private void loadStudentsTable(String selectedHostel, String facultyFilter, String keyword) {
+    try {
+        DefaultTableModel model = (DefaultTableModel) tblStudents.getModel();
+        model.setRowCount(0);
+        String key = (keyword == null) ? "" : keyword.trim().toLowerCase();
+        String hostelIdFilter = (selectedHostel != null && selectedHostel.contains(" - "))
+                ? selectedHostel.split(" - ")[0].trim()
+                : "ALL";
+
+        for (String[] row : userDAO.getAllActiveUsers()) {
+            if (!"STUDENT".equalsIgnoreCase(row[3])) {
+                continue;
+            }
+            String uId = row[0];
+            String fullName = row[1];
+            String email = row[2];
+            String regNo = row[4];
+            String faculty = (row[5] != null) ? row[5] : "-";
+            String intake = (row[6] != null) ? row[6] : "-";
+            String hId = (row[7] != null) ? row[7] : "Unassigned";
+
+            boolean matchesHostel = "ALL".equalsIgnoreCase(hostelIdFilter)
+                    || hostelIdFilter.equalsIgnoreCase(hId);
+            boolean matchesFaculty = "ALL".equalsIgnoreCase(facultyFilter)
+                    || facultyFilter.equalsIgnoreCase(faculty);
+            boolean matchesKey = key.isEmpty()
+                    || fullName.toLowerCase().contains(key)
+                    || regNo.toLowerCase().contains(key)
+                    || email.toLowerCase().contains(key);
+
+            if (matchesHostel && matchesFaculty && matchesKey) {
+                model.addRow(new Object[]{uId, fullName, regNo, email, faculty, intake, hId});
+            }
+        }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Error loading students: " + ex.getMessage());
+    }
 }
 
 
@@ -282,18 +628,49 @@ private JPanel createKpiCard(String title, String value, Color accent) {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnClearStudentFilter;
+    private javax.swing.JButton btnComplaints;
     private javax.swing.JButton btnFeeBilling;
+    private javax.swing.JButton btnFilterStudent;
     private javax.swing.JButton btnGatePass;
     private javax.swing.JButton btnGenerateReport;
+    private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnOverview;
-    private javax.swing.JButton btnStudentView;
-    private javax.swing.JPanel contentPanel;
+    private javax.swing.JButton btnRoomAllocation;
+    private javax.swing.JComboBox<String> cmbStudentFacultyFilter;
+    private javax.swing.JComboBox<String> cmbStudentHostelFilter;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
     private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JPanel kpiGrid;
+    private javax.swing.JLabel lblOccupancyTitle;
+    private javax.swing.JLabel lblOccupancyVal;
+    private javax.swing.JLabel lblOverdueTitle;
+    private javax.swing.JLabel lblOverdueVal;
+    private javax.swing.JLabel lblRevenueTitle;
+    private javax.swing.JLabel lblRevenueVal;
+    private javax.swing.JLabel lblStudentsTitle;
+    private javax.swing.JLabel lblStudentsVal;
     private javax.swing.JPanel navPanel;
-    private javax.swing.JTable tblRecentTasks;
+    private javax.swing.JPanel pnlContent;
+    private javax.swing.JPanel pnlKpiGrid;
+    private javax.swing.JPanel pnlOccupancyVal;
+    private javax.swing.JPanel pnlOverdueVal;
+    private javax.swing.JPanel pnlRevenueVal;
+    private javax.swing.JPanel pnlStudents;
+    private javax.swing.JPanel pnlStudentsVal;
+    private javax.swing.JTabbedPane tabMain;
+    private javax.swing.JTable tblOccupancy;
+    private javax.swing.JScrollPane tblStudent;
+    private javax.swing.JTable tblStudents;
     private javax.swing.JPanel topPanel;
+    private javax.swing.JTextField txtFilterStudent;
     // End of variables declaration//GEN-END:variables
 }

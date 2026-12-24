@@ -23,10 +23,45 @@ public class SignUpFrame extends javax.swing.JFrame {
      * Creates new form SignUpFrame
      */
     public SignUpFrame() {
-        initComponents();
-        setLocationRelativeTo(null); // Centers the signup window
-        setTitle("Hostel Management - Create Account");
+    initComponents();
+    setLocationRelativeTo(null);
+    setTitle("Hostel Management - Create Account");
+    loadHostels();
+    toggleStudentFields();
+}
+
+private void loadHostels() {
+    cmbHostel.removeAllItems();
+    try {
+        List<Hostel> hostels = new HostelDAO().getAllHostels();
+        for (Hostel h : hostels) {
+            cmbHostel.addItem(h.getHostelId() + " - " + h.getHostelName());
+        }
+    } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Error loading hostels: " + ex.getMessage());
     }
+}
+
+private void toggleStudentFields() {
+    String selected = String.valueOf(cmbRole.getSelectedItem());
+    boolean isStudent = "Student Assistant (Standard User)".equals(selected);
+
+    jLabel9.setVisible(isStudent);
+    txtRegNo.setVisible(isStudent);
+    lblFaculty.setVisible(isStudent);
+    cmbFaculty.setVisible(isStudent);
+    lblHostel.setVisible(isStudent);
+    cmbHostel.setVisible(isStudent);
+
+    if (!isStudent) {
+        txtRegNo.setText("");
+        cmbFaculty.setSelectedIndex(0);
+    }
+
+    cardPanel.revalidate();
+    cardPanel.repaint();
+    pack();
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -56,16 +91,19 @@ public class SignUpFrame extends javax.swing.JFrame {
         jLabel9 = new javax.swing.JLabel();
         txtRegNo = new javax.swing.JTextField();
         btnRegister = new javax.swing.JButton();
-        lblHostel = new javax.swing.JLabel();
         btnBackToLogin = new javax.swing.JButton();
         chkShowPassword = new javax.swing.JCheckBox();
-        jComboBox1 = new javax.swing.JComboBox<>();
+        lblFaculty = new javax.swing.JLabel();
+        cmbFaculty = new javax.swing.JComboBox<>();
+        lblHostel = new javax.swing.JLabel();
+        cmbHostel = new javax.swing.JComboBox<>();
 
         jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Create New Account");
         setBackground(new java.awt.Color(240, 244, 248));
+        setResizable(false);
 
         jPanel1.setBackground(new java.awt.Color(22, 36, 62));
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
@@ -96,6 +134,9 @@ public class SignUpFrame extends javax.swing.JFrame {
         jLabel4.setForeground(new java.awt.Color(90, 98, 100));
         jLabel4.setText("Username:");
 
+        txtUsername.setColumns(10);
+        txtUsername.addActionListener(this::txtUsernameActionPerformed);
+
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(90, 98, 100));
         jLabel6.setText("Password:");
@@ -122,7 +163,7 @@ public class SignUpFrame extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel9.setForeground(new java.awt.Color(90, 98, 100));
-        jLabel9.setText("Reg No (Student Asst.):");
+        jLabel9.setText("Reg No ");
 
         btnRegister.setBackground(new java.awt.Color(30, 115, 190));
         btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -130,9 +171,6 @@ public class SignUpFrame extends javax.swing.JFrame {
         btnRegister.setText("Create Account");
         btnRegister.setFocusPainted(false);
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
-
-        lblHostel.setForeground(new java.awt.Color(90, 98, 100));
-        lblHostel.setText("Assigned Hostel:");
 
         btnBackToLogin.setBackground(new java.awt.Color(48, 69, 108));
         btnBackToLogin.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
@@ -145,37 +183,35 @@ public class SignUpFrame extends javax.swing.JFrame {
         chkShowPassword.setText("Show password");
         chkShowPassword.addActionListener(this::chkShowPasswordActionPerformed);
 
+        lblFaculty.setForeground(new java.awt.Color(90, 98, 100));
+        lblFaculty.setText("Faculty:");
+
+        cmbFaculty.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Faculty of Computing", "Faculty of Applied Sciences", "Faculty of Management Studies and Commerce", "Faculty of Humanities and Social Sciences", "Faculty of Engineering", "Faculty of Technology", "Faculty of Medical Sciences", "Faculty of Allied Health Sciences", "Faculty of Dental Sciences", "Faculty of Graduate Studies", "Faculty of Urban and Aquatic Bioresources" }));
+
+        lblHostel.setText("Hostel:");
+
         javax.swing.GroupLayout cardPanelLayout = new javax.swing.GroupLayout(cardPanel);
         cardPanel.setLayout(cardPanelLayout);
         cardPanelLayout.setHorizontalGroup(
             cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(cardPanelLayout.createSequentialGroup()
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel9, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel7, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel6, javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel4, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtEmail)
-                    .addGroup(cardPanelLayout.createSequentialGroup()
-                        .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                .addComponent(txtPassword, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtRegNo, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(0, 0, Short.MAX_VALUE))))
-            .addGroup(cardPanelLayout.createSequentialGroup()
+                .addGap(277, 277, 277)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(lblHostel, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRegister)
+                    .addComponent(jLabel7)
+                    .addComponent(jLabel2)
+                    .addComponent(jLabel3)
+                    .addComponent(jLabel6)
+                    .addComponent(jLabel8)
+                    .addComponent(jLabel9)
+                    .addComponent(jLabel4)
+                    .addComponent(lblFaculty))
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(cardPanelLayout.createSequentialGroup()
-                        .addGap(39, 39, 39)
-                        .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel3)
-                            .addComponent(jLabel2)
-                            .addComponent(lblHostel))
+                        .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 231, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(0, 0, Short.MAX_VALUE))
+                    .addGroup(cardPanelLayout.createSequentialGroup()
                         .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(cardPanelLayout.createSequentialGroup()
                                 .addGap(5, 5, 5)
@@ -184,13 +220,21 @@ public class SignUpFrame extends javax.swing.JFrame {
                                     .addComponent(cmbRole, javax.swing.GroupLayout.PREFERRED_SIZE, 177, javax.swing.GroupLayout.PREFERRED_SIZE)))
                             .addGroup(cardPanelLayout.createSequentialGroup()
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                    .addGroup(cardPanelLayout.createSequentialGroup()
-                        .addGap(102, 102, 102)
-                        .addComponent(btnRegister)
-                        .addGap(5, 5, 5)
-                        .addComponent(btnBackToLogin)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(cmbFaculty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(cardPanelLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 118, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(btnBackToLogin)
+                                    .addComponent(cmbHostel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(cardPanelLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addComponent(txtRegNo, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addContainerGap(220, Short.MAX_VALUE))))
         );
         cardPanelLayout.setVerticalGroup(
             cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -202,38 +246,45 @@ public class SignUpFrame extends javax.swing.JFrame {
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel3)
                     .addComponent(txtFullName, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblHostel)
-                    .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(27, 27, 27)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel4)
-                    .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(5, 5, 5)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel6)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(5, 5, 5)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel8)
-                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel9)
                     .addComponent(txtRegNo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(40, 40, 40)
+                .addGap(8, 8, 8)
                 .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(btnRegister)
-                    .addComponent(btnBackToLogin))
-                .addContainerGap())
+                    .addGroup(cardPanelLayout.createSequentialGroup()
+                        .addComponent(lblFaculty)
+                        .addGap(5, 5, 5)
+                        .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(txtUsername, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addComponent(cmbFaculty, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel6)
+                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(2, 2, 2)
+                .addComponent(chkShowPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel7)
+                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(8, 8, 8)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblHostel)
+                    .addComponent(cmbHostel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(40, 40, 40)
+                .addGroup(cardPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnBackToLogin)
+                    .addComponent(btnRegister))
+                .addGap(13, 13, 13))
         );
+
+        cardPanelLayout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {cmbFaculty, jLabel4, lblFaculty, txtUsername});
 
         getContentPane().add(cardPanel, java.awt.BorderLayout.CENTER);
 
@@ -241,7 +292,7 @@ public class SignUpFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void cmbRoleActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbRoleActionPerformed
-        // TODO add your handling code here:
+        toggleStudentFields();
     }//GEN-LAST:event_cmbRoleActionPerformed
 
     private void txtPasswordMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPasswordMouseClicked
@@ -261,6 +312,8 @@ public class SignUpFrame extends javax.swing.JFrame {
     String hashedPassword = PasswordUtil.hashPassword(password);
     String phone = txtPhone.getText().trim();
     String regNo = txtRegNo.getText().trim();
+    String faculty = (cmbFaculty.getSelectedItem() != null)
+            ? cmbFaculty.getSelectedItem().toString() : "";
 
     if (fullName.isEmpty() || username.isEmpty() || email.isEmpty() || password.isEmpty() || phone.isEmpty()) {
         JOptionPane.showMessageDialog(this, "Full Name, Username, Email, Password, and Phone are required.");
@@ -279,10 +332,22 @@ public class SignUpFrame extends javax.swing.JFrame {
         return;
     }
 
+    // Declare and validate hostelId BEFORE the SQL / try block
+    String selectedHostel = (cmbHostel.getSelectedItem() != null)
+            ? cmbHostel.getSelectedItem().toString() : "";
+    String hostelId = selectedHostel.contains(" - ")
+            ? selectedHostel.split(" - ")[0].trim() : null;
+
+    if (dbRole.equals("STUDENT") && (hostelId == null || hostelId.isEmpty())) {
+        JOptionPane.showMessageDialog(this, "Please select a Hostel.");
+        return;
+    }
+
     String newUserId = "USR-" + (100 + new java.util.Random().nextInt(900));
 
-    String sql = "INSERT INTO users (user_id, username, full_name, email, password, role, phone, reg_no) "
-               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    String sql = "INSERT INTO users (user_id, username, full_name, email, password, role, phone, reg_no, faculty, hostel_id) "
+               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+
     try (java.sql.Connection conn = DBConnection.getConnection();
          java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
 
@@ -293,7 +358,9 @@ public class SignUpFrame extends javax.swing.JFrame {
         pst.setString(5, hashedPassword);
         pst.setString(6, dbRole);
         pst.setString(7, phone);
-        pst.setString(8, regNo.isEmpty() ? null : regNo);
+        pst.setString(8, dbRole.equals("STUDENT") ? regNo : null);
+        pst.setString(9, dbRole.equals("STUDENT") ? faculty : null);
+        pst.setString(10, dbRole.equals("STUDENT") ? hostelId : null);
 
         pst.executeUpdate();
         JOptionPane.showMessageDialog(this, "Account created! Your ID is " + newUserId + ". Please sign in.");
@@ -320,6 +387,10 @@ public class SignUpFrame extends javax.swing.JFrame {
             txtPassword.setEchoChar('•');
         }
     }//GEN-LAST:event_chkShowPasswordActionPerformed
+
+    private void txtUsernameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUsernameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUsernameActionPerformed
 
     /**
      * @param args the command line arguments
@@ -351,9 +422,10 @@ public class SignUpFrame extends javax.swing.JFrame {
     private javax.swing.JButton btnRegister;
     private javax.swing.JPanel cardPanel;
     private javax.swing.JCheckBox chkShowPassword;
+    private javax.swing.JComboBox<String> cmbFaculty;
+    private javax.swing.JComboBox<String> cmbHostel;
     private javax.swing.JComboBox<String> cmbRole;
     private javax.swing.JButton jButton1;
-    private javax.swing.JComboBox<String> jComboBox1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -363,6 +435,7 @@ public class SignUpFrame extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblFaculty;
     private javax.swing.JLabel lblHostel;
     private javax.swing.JTextField txtEmail;
     private javax.swing.JTextField txtFullName;
