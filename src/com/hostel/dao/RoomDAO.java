@@ -17,21 +17,21 @@ import java.util.Map;
 public class RoomDAO {
 
     public List<SharedRoom> getAllRooms() throws SQLException {
-        List<SharedRoom> rooms = new ArrayList<>();
-        String sql = "SELECT room_no, block_name, shared_tier, total_beds, "
-           + "occupied_beds, base_monthly_fee, status, is_active "
-           + "FROM rooms WHERE shared_tier IN ('TWO_BED', 'FOUR_BED', 'SIX_BED')";
+    List<SharedRoom> rooms = new ArrayList<>();
+    String sql = "SELECT room_no, block_name, shared_tier, total_beds, "
+               + "occupied_beds, base_monthly_fee, status, is_active "
+               + "FROM rooms";
 
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql);
-             ResultSet rs = ps.executeQuery()) {
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
 
-            while (rs.next()) {
-                rooms.add(mapRowToRoom(rs));
-            }
+        while (rs.next()) {
+            rooms.add(mapRowToRoom(rs));
         }
-        return rooms;
     }
+    return rooms;
+}
 
     public List<SharedRoom> getRoomsByTier(String sharedTier) throws SQLException {
         List<SharedRoom> rooms = new ArrayList<>();
@@ -94,53 +94,84 @@ public class RoomDAO {
         }
     }
 
-    public int addRoomsInRange(
-            String hostelId,
-            String blockName,
-            int startRoom,
-            int endRoom,
-            int bedsPerRoom,
-            double monthlyFee) throws SQLException {
+    public int addRoomsInRange(String hostelId, String blockName,
+       int startRoom, int endRoom, int bedsPerRoom, double monthlyFee) throws SQLException {
 
-        String sharedTier = bedsPerRoom == 6 ? "SIX_BED" : "FOUR_BED";
-        String roomSql = "INSERT INTO rooms "
-                       + "(room_no, hostel_id, block_name, shared_tier, total_beds, "
-                       + "occupied_beds, base_monthly_fee, status, is_active) "
-                       + "VALUES (?, ?, ?, ?, ?, 0, ?, 'AVAILABLE', 1)";
-        String bedSql = "INSERT INTO beds (room_no, bed_number, student_id, status) "
-                      + "VALUES (?, ?, NULL, 'AVAILABLE')";
+    String countBedsSql = "SELECT COALESCE(SUM(total_beds), 0) FROM rooms WHERE hostel_id = ? AND block_name = ?";
+    String insertRoomSql = "INSERT INTO rooms "
+            + "(room_no, hostel_id, block_name, shared_tier, total_beds, occupied_beds, base_monthly_fee, status, is_active) "
+            + "VALUES (?, ?, ?, ?, ?, 0, ?, 'AVAILABLE', 1)";
+    String insertBedSql = "INSERT INTO beds (room_no, bed_number, status) VALUES (?, ?, 'AVAILABLE')";
 
-        int created = 0;
-        try (Connection conn = DBConnection.getConnection()) {
-            conn.setAutoCommit(false);
-            try (PreparedStatement psRoom = conn.prepareStatement(roomSql);
-                 PreparedStatement psBed = conn.prepareStatement(bedSql)) {
+    String tierLabel;
+    switch (bedsPerRoom) {
+        case 2:
+            tierLabel = "TWO_BED";
+            break;
+        case 4:
+            tierLabel = "FOUR_BED";
+            break;
+        case 6:
+            tierLabel = "SIX_BED";
+            break;
+        default:
+            tierLabel = bedsPerRoom + "_BED";
+            break;
+    }
+
+    int createdRooms = 0;
+
+    try (Connection conn = DBConnection.getConnection()) {
+        conn.setAutoCommit(false);
+        try {
+            // Find the next starting bed number based on existing beds in this hostel/block
+            int nextBedNumber = 1;
+            try (PreparedStatement psCount = conn.prepareStatement(countBedsSql)) {
+                psCount.setString(1, hostelId);
+                psCount.setString(2, blockName);
+                try (ResultSet rs = psCount.executeQuery()) {
+                    if (rs.next()) {
+                        nextBedNumber = rs.getInt(1) + 1;
+                    }
+                }
+            }
+
+            // Insert each room and its sequentially numbered integer beds
+            try (PreparedStatement psRoom = conn.prepareStatement(insertRoomSql);
+                 PreparedStatement psBed = conn.prepareStatement(insertBedSql)) {
 
                 for (int r = startRoom; r <= endRoom; r++) {
-                    String roomNo = String.valueOf(r);
+                    String roomNo = blockName + "-" + r;
+
                     psRoom.setString(1, roomNo);
                     psRoom.setString(2, hostelId);
                     psRoom.setString(3, blockName);
-                    psRoom.setString(4, sharedTier);
+                    psRoom.setString(4, tierLabel);
                     psRoom.setInt(5, bedsPerRoom);
                     psRoom.setDouble(6, monthlyFee);
                     psRoom.executeUpdate();
 
-                    for (int b = 1; b <= bedsPerRoom; b++) {
+                    for (int b = 0; b < bedsPerRoom; b++) {
                         psBed.setString(1, roomNo);
-                        psBed.setInt(2, b);
-                        psBed.executeUpdate();
+                        psBed.setInt(2, nextBedNumber);
+                        psBed.addBatch();
+                        nextBedNumber++;
                     }
-                    created++;
+                    psBed.executeBatch();
+                    createdRooms++;
                 }
-                conn.commit();
-            } catch (SQLException ex) {
-                conn.rollback();
-                throw ex;
             }
+
+            conn.commit();
+        } catch (SQLException ex) {
+            conn.rollback();
+            throw ex;
+        } finally {
+            conn.setAutoCommit(true);
         }
-        return created;
     }
+    return createdRooms;
+}
 
     public boolean assignStudentToBed(String roomNo, int bedNumber, String studentId) throws SQLException {
         String bedSql = "UPDATE beds SET student_id = ?, status = 'OCCUPIED' "
@@ -279,31 +310,41 @@ public class RoomDAO {
     }
 
     private SharedRoom mapRowToRoom(ResultSet rs) throws SQLException {
-        String roomNo = rs.getString("room_no");
-        String blockName = rs.getString("block_name");
-        String sharedTier = rs.getString("shared_tier");
-        int totalBeds = rs.getInt("total_beds");
-        int occupiedBeds = rs.getInt("occupied_beds");
-        double baseMonthlyFee = rs.getDouble("base_monthly_fee");
-        String status = rs.getString("status");
-        boolean active = rs.getInt("is_active") == 1;
+    String roomNo = rs.getString("room_no");
+    String blockName = rs.getString("block_name");
+    String sharedTier = rs.getString("shared_tier");
+    int totalBeds = rs.getInt("total_beds");
+    int occupiedBeds = rs.getInt("occupied_beds");
+    double baseMonthlyFee = rs.getDouble("base_monthly_fee");
+    String status = rs.getString("status");
+    boolean active = rs.getInt("is_active") == 1;
 
-        if (totalBeds != 4 && totalBeds != 6) {
-            throw new SQLException("Unsupported room capacity: " + totalBeds);
-        }
-
-        if ("FOUR_BED".equalsIgnoreCase(sharedTier) && totalBeds == 4) {
-            return new FourBedSharedRoom(
-                    roomNo, blockName, occupiedBeds,
-                    baseMonthlyFee, status, active);
-        }
-
-        if ("SIX_BED".equalsIgnoreCase(sharedTier) && totalBeds == 6) {
-            return new SixBedSharedRoom(
-                    roomNo, blockName, occupiedBeds,
-                    baseMonthlyFee, status, active);
-        }
-
-        throw new SQLException("Invalid room tier or capacity for room: " + roomNo);
+    if ("TWO_BED".equalsIgnoreCase(sharedTier) && totalBeds == 2) {
+        return new TwoBedSharedRoom(
+                roomNo, blockName, occupiedBeds,
+                baseMonthlyFee, status, active);
     }
+
+    if ("FOUR_BED".equalsIgnoreCase(sharedTier) && totalBeds == 4) {
+        return new FourBedSharedRoom(
+                roomNo, blockName, occupiedBeds,
+                baseMonthlyFee, status, active);
+    }
+
+    if ("SIX_BED".equalsIgnoreCase(sharedTier) && totalBeds == 6) {
+        return new SixBedSharedRoom(
+                roomNo, blockName, occupiedBeds,
+                baseMonthlyFee, status, active);
+    }
+
+    // Fallback for any custom bed count (1, 3, 5, 8, 10, etc.)
+   return new SharedRoom(
+            roomNo, blockName, sharedTier, totalBeds,
+            occupiedBeds, baseMonthlyFee, status, active) {
+        @Override
+        public double calculateMonthlyFee() {
+            return getBaseMonthlyFee();
+        }
+    };
+}
 }

@@ -204,6 +204,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnLogout = new javax.swing.JButton();
         btnComplaints = new javax.swing.JButton();
         btnRoomAllocation = new javax.swing.JButton();
+        btnBedAllocation = new javax.swing.JButton();
         btnGatePass = new javax.swing.JButton();
         btnNotifications = new javax.swing.JButton();
         btnFeeBilling = new javax.swing.JButton();
@@ -289,7 +290,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         plnSidebar.setBackground(new java.awt.Color(26, 40, 66));
         plnSidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 15, 10));
         plnSidebar.setPreferredSize(new java.awt.Dimension(210, 580));
-        plnSidebar.setLayout(new java.awt.GridLayout(10, 0, 1, 12));
+        plnSidebar.setLayout(new java.awt.GridLayout(11, 0, 1, 12));
 
         btnOverView.setBackground(new java.awt.Color(45, 65, 100));
         btnOverView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -354,11 +355,20 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnRoomAllocation.setBackground(new java.awt.Color(48, 69, 108));
         btnRoomAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnRoomAllocation.setForeground(new java.awt.Color(255, 255, 255));
-        btnRoomAllocation.setText("Room Allocation");
+        btnRoomAllocation.setText("Room Allocation(Stu.)");
         btnRoomAllocation.setFocusPainted(false);
         btnRoomAllocation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnRoomAllocation.addActionListener(this::btnRoomAllocationActionPerformed);
         plnSidebar.add(btnRoomAllocation);
+
+        btnBedAllocation.setBackground(new java.awt.Color(48, 69, 108));
+        btnBedAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBedAllocation.setForeground(new java.awt.Color(255, 255, 255));
+        btnBedAllocation.setText("Bed Allocation(Room)");
+        btnBedAllocation.setFocusPainted(false);
+        btnBedAllocation.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnBedAllocation.addActionListener(this::btnBedAllocationActionPerformed);
+        plnSidebar.add(btnBedAllocation);
 
         btnGatePass.setBackground(new java.awt.Color(45, 65, 100));
         btnGatePass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -978,6 +988,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         }
     }//GEN-LAST:event_btnUsersActionPerformed
 
+    private void btnBedAllocationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBedAllocationActionPerformed
+        new RoomInventoryFrame().setVisible(true);
+    }//GEN-LAST:event_btnBedAllocationActionPerformed
+
     
     /**
      * @param args the command line arguments
@@ -1005,6 +1019,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBedAllocation;
     private javax.swing.JButton btnClearHostelFilter;
     private javax.swing.JButton btnClearStudentFilter;
     private javax.swing.JButton btnClearWardenFilter;

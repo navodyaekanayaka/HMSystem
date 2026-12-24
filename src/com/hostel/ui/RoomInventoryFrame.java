@@ -15,12 +15,20 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
     /**
      * Creates new form RoomInventoryFrame
      */
-        private final com.hostel.dao.HostelDAO hostelDAO = new com.hostel.dao.HostelDAO();
+    private final com.hostel.dao.HostelDAO hostelDAO = new com.hostel.dao.HostelDAO();
     private final com.hostel.dao.RoomDAO roomDAO = new com.hostel.dao.RoomDAO();
+    private String assignedHostelId = null; // null = Admin (can choose any hostel)
 
+    // Constructor for Admin (can select any hostel)
     public RoomInventoryFrame() {
+        this(null);
+    }
+
+    // Constructor for Warden (defaults to assigned hostel)
+    public RoomInventoryFrame(String assignedHostelId) {
         initComponents();
-        setTitle("Room Management (Admin)");
+        this.assignedHostelId = assignedHostelId;
+        setTitle(assignedHostelId == null ? "Room Management (Admin)" : "Room Management (Warden)");
         setLocationRelativeTo(null);
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         loadHostelCombo();
@@ -30,8 +38,17 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
     private void loadHostelCombo() {
         cmbHostelId.removeAllItems();
         try {
-            for (com.hostel.model.Hostel h : hostelDAO.getAllHostels()) {
-                cmbHostelId.addItem(h.getHostelId());
+            if (assignedHostelId != null && !assignedHostelId.trim().isEmpty()) {
+                // Warden: only show and lock their assigned hostel
+                cmbHostelId.addItem(assignedHostelId);
+                cmbHostelId.setSelectedItem(assignedHostelId);
+                cmbHostelId.setEnabled(false);
+            } else {
+                // Admin: load all hostels and allow selection
+                for (com.hostel.model.Hostel h : hostelDAO.getAllHostels()) {
+                    cmbHostelId.addItem(h.getHostelId());
+                }
+                cmbHostelId.setEnabled(true);
             }
         } catch (java.sql.SQLException ex) {
             javax.swing.JOptionPane.showMessageDialog(this,
@@ -79,11 +96,11 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         txtRoomEnd = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
-        cmbBedsPerRoom = new javax.swing.JComboBox<>();
         lblMonthlyFee = new javax.swing.JLabel();
         txtMonthlyFee = new javax.swing.JTextField();
         btnAddRoomRange = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
+        txtBedsPerRoom = new javax.swing.JTextField();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -103,6 +120,7 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
         jLabel1.setText("Hostel");
 
         cmbHostelId.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        cmbHostelId.addActionListener(this::cmbHostelIdActionPerformed);
 
         jLabel2.setText("Block Name");
 
@@ -113,8 +131,6 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
         jLabel4.setText("Room To");
 
         jLabel5.setText("Beds per Room");
-
-        cmbBedsPerRoom.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "4", "6" }));
 
         lblMonthlyFee.setText("Monthly Fee");
 
@@ -150,7 +166,7 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
                             .addComponent(txtRoomStart, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(txtBlockName, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbHostelId, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(cmbBedsPerRoom, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtBedsPerRoom, javax.swing.GroupLayout.PREFERRED_SIZE, 302, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(btnAddRoomRange)
@@ -182,7 +198,7 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbBedsPerRoom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtBedsPerRoom, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblMonthlyFee)
@@ -203,65 +219,72 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
 
     private void btnAddRoomRangeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddRoomRangeActionPerformed
          if (cmbHostelId.getSelectedItem() == null) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please add a hostel first.");
+        javax.swing.JOptionPane.showMessageDialog(this, "Please add a hostel first.");
+        return;
+    }
+    String hostelId = cmbHostelId.getSelectedItem().toString();
+    String blockName = txtBlockName.getText().trim();
+    String startText = txtRoomStart.getText().trim();
+    String endText = txtRoomEnd.getText().trim();
+    String bedsText = txtBedsPerRoom.getText().trim();
+    String feeText = txtMonthlyFee.getText().trim();
+
+    if (blockName.isEmpty() || startText.isEmpty()
+            || endText.isEmpty() || bedsText.isEmpty() || feeText.isEmpty()) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Please fill all fields.");
+        return;
+    }
+
+    try {
+        int startRoom = Integer.parseInt(startText);
+        int endRoom = Integer.parseInt(endText);
+        int bedsPerRoom = Integer.parseInt(bedsText);
+        double fee = Double.parseDouble(feeText);
+
+        if (startRoom <= 0 || startRoom > endRoom) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Enter a valid room range (From <= To).");
             return;
         }
-        String hostelId = cmbHostelId.getSelectedItem().toString();
-        String blockName = txtBlockName.getText().trim();
-        String startText = txtRoomStart.getText().trim();
-        String endText = txtRoomEnd.getText().trim();
-        String feeText = txtMonthlyFee.getText().trim();
-
-        if (blockName.isEmpty() || startText.isEmpty()
-                || endText.isEmpty() || feeText.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Please fill all fields.");
+        if (bedsPerRoom <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Beds per room must be greater than 0.");
+            return;
+        }
+        if (fee <= 0) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Monthly fee must be greater than 0.");
             return;
         }
 
-        try {
-            int startRoom = Integer.parseInt(startText);
-            int endRoom = Integer.parseInt(endText);
-            int bedsPerRoom = Integer.parseInt(
-                    cmbBedsPerRoom.getSelectedItem().toString());
-            double fee = Double.parseDouble(feeText);
+        int created = roomDAO.addRoomsInRange(
+                hostelId, blockName, startRoom, endRoom, bedsPerRoom, fee);
+        javax.swing.JOptionPane.showMessageDialog(this,
+                created + " rooms added successfully.");
+        txtRoomStart.setText("");
+        txtRoomEnd.setText("");
+        txtBedsPerRoom.setText("");
+        txtMonthlyFee.setText("");
+        loadRooms();
 
-            if (startRoom <= 0 || startRoom > endRoom) {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Enter a valid room range (From <= To).");
-                return;
-            }
-            if (fee <= 0) {
-                javax.swing.JOptionPane.showMessageDialog(this,
-                        "Monthly fee must be greater than 0.");
-                return;
-            }
-
-            int created = roomDAO.addRoomsInRange(
-                    hostelId, blockName, startRoom, endRoom, bedsPerRoom, fee);
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    created + " rooms added successfully.");
-            txtRoomStart.setText("");
-            txtRoomEnd.setText("");
-            txtMonthlyFee.setText("");
-            loadRooms();
-
-        } catch (NumberFormatException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Room numbers and fee must be valid numbers.");
-        } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this,
-                    "Could not add rooms (a room number may already exist): "
-                    + ex.getMessage());
-        }
-    
-
-    
+    } catch (NumberFormatException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Room numbers, beds per room, and fee must be valid numbers.");
+    } catch (java.sql.SQLException ex) {
+        javax.swing.JOptionPane.showMessageDialog(this,
+                "Could not add rooms (a room number may already exist): "
+                + ex.getMessage());
+    }
     }//GEN-LAST:event_btnAddRoomRangeActionPerformed
 
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
-      loadHostelCombo();
+        loadHostelCombo();
         loadRooms();
     }//GEN-LAST:event_btnRefreshActionPerformed
+
+    private void cmbHostelIdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbHostelIdActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbHostelIdActionPerformed
 
     /**
      * @param args the command line arguments
@@ -291,7 +314,6 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAddRoomRange;
     private javax.swing.JButton btnRefresh;
-    private javax.swing.JComboBox<String> cmbBedsPerRoom;
     private javax.swing.JComboBox<String> cmbHostelId;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -301,6 +323,7 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblMonthlyFee;
     private javax.swing.JTable tblRooms;
+    private javax.swing.JTextField txtBedsPerRoom;
     private javax.swing.JTextField txtBlockName;
     private javax.swing.JTextField txtMonthlyFee;
     private javax.swing.JTextField txtRoomEnd;
