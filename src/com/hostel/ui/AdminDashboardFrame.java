@@ -236,6 +236,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnClearHostelFilter = new javax.swing.JButton();
         tblHostels = new javax.swing.JScrollPane();
         tblHostel = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
         pnlWardens = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         txtFilterWarden = new javax.swing.JTextField();
@@ -316,7 +317,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnLogout.setBackground(new java.awt.Color(45, 65, 100));
         btnLogout.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogout.setText("Student View");
+        btnLogout.setText("Manage Students");
         btnLogout.setBorderPainted(false);
         btnLogout.setFocusPainted(false);
         btnLogout.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -581,6 +582,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
 
         pnlHostels.add(tblHostels, java.awt.BorderLayout.CENTER);
 
+        jButton1.setText("Edit Hostels");
+        jButton1.addActionListener(this::jButton1ActionPerformed);
+        pnlHostels.add(jButton1, java.awt.BorderLayout.PAGE_END);
+
         tabMain.addTab("Hostels", pnlHostels);
 
         pnlWardens.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
@@ -807,6 +812,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         loadStudentsTable("ALL", "ALL", "");
     }//GEN-LAST:event_btnClearStudentFilterActionPerformed
 
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        new HostelManagementFrame().setVisible(true);
+    }//GEN-LAST:event_jButton1ActionPerformed
+
     
     /**
      * @param args the command line arguments
@@ -848,6 +857,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     private javax.swing.JComboBox<String> cmbStudentFacultyFilter;
     private javax.swing.JComboBox<String> cmbStudentHostelFilter;
     private javax.swing.JComboBox<String> cmbWardenStatus;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;

@@ -17,6 +17,7 @@ import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import com.hostel.util.PasswordUtil;
 
 public class UserDAO {
 
@@ -54,41 +55,31 @@ public class UserDAO {
         return null;
     }
 
-    public String[] loginByRoleId(String roleSpecificId, String password) throws SQLException {
-        String sql = "SELECT user_id, full_name, email, role, "
-                + "COALESCE(admin_id, reg_no, warden_id, staff_id) AS role_id, hostel_id "
-                + "FROM users "
-                + "WHERE is_active = 1 "
-                + "AND password = ? "
-                + "AND (admin_id = ? OR reg_no = ? OR warden_id = ? OR staff_id = ?)";
-
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql)) {
-
-            String cleanId = roleSpecificId.trim();
-            String hashedPassword = hashPassword(password);
-
-            stmt.setString(1, hashedPassword);
-            stmt.setString(2, cleanId);
-            stmt.setString(3, cleanId);
-            stmt.setString(4, cleanId);
-            stmt.setString(5, cleanId);
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                if (rs.next()) {
-                    return new String[]{
-                        rs.getString("user_id"),
-                        rs.getString("full_name"),
-                        rs.getString("email"),
-                        rs.getString("role"),
-                        rs.getString("role_id"),
-                        rs.getString("hostel_id")
-                    };
-                }
+public String[] loginByRoleId(String loginId, String password) throws SQLException {
+    String hashedPassword = PasswordUtil.hashPassword(password);
+    String sql = "SELECT user_id, full_name, email, role, username, hostel_id "
+               + "FROM users "
+               + "WHERE (user_id = ? OR username = ?) AND password = ?";
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setString(1, loginId);
+        stmt.setString(2, loginId);
+        stmt.setString(3, hashedPassword);
+        try (ResultSet rs = stmt.executeQuery()) {
+            if (rs.next()) {
+                return new String[]{
+                    rs.getString("user_id"),
+                    rs.getString("full_name"),
+                    rs.getString("email"),
+                    rs.getString("role"),
+                    rs.getString("username"),
+                    rs.getString("hostel_id")
+                };
             }
         }
-        return null;
     }
+    return null;
+}
 
     private User mapRow(ResultSet rs) throws SQLException {
         String userId = rs.getString("user_id");

@@ -93,6 +93,113 @@ public class RoomDAO {
         }
     }
 
+    public int addRoomsInRange(
+            String hostelId,
+            String blockName,
+            int startRoom,
+            int endRoom,
+            int bedsPerRoom,
+            double monthlyFee) throws SQLException {
+
+        String sharedTier = bedsPerRoom == 6 ? "SIX_BED" : "FOUR_BED";
+        String roomSql = "INSERT INTO rooms "
+                       + "(room_no, hostel_id, block_name, shared_tier, total_beds, "
+                       + "occupied_beds, base_monthly_fee, status, is_active) "
+                       + "VALUES (?, ?, ?, ?, ?, 0, ?, 'AVAILABLE', 1)";
+        String bedSql = "INSERT INTO beds (room_no, bed_number, student_id, status) "
+                      + "VALUES (?, ?, NULL, 'AVAILABLE')";
+
+        int created = 0;
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement psRoom = conn.prepareStatement(roomSql);
+                 PreparedStatement psBed = conn.prepareStatement(bedSql)) {
+
+                for (int r = startRoom; r <= endRoom; r++) {
+                    String roomNo = String.valueOf(r);
+                    psRoom.setString(1, roomNo);
+                    psRoom.setString(2, hostelId);
+                    psRoom.setString(3, blockName);
+                    psRoom.setString(4, sharedTier);
+                    psRoom.setInt(5, bedsPerRoom);
+                    psRoom.setDouble(6, monthlyFee);
+                    psRoom.executeUpdate();
+
+                    for (int b = 1; b <= bedsPerRoom; b++) {
+                        psBed.setString(1, roomNo);
+                        psBed.setInt(2, b);
+                        psBed.executeUpdate();
+                    }
+                    created++;
+                }
+                conn.commit();
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            }
+        }
+        return created;
+    }
+
+    public boolean assignStudentToBed(String roomNo, int bedNumber, String studentId) throws SQLException {
+        String bedSql = "UPDATE beds SET student_id = ?, status = 'OCCUPIED' "
+                      + "WHERE room_no = ? AND bed_number = ? AND status = 'AVAILABLE'";
+        String syncRoomSql = "UPDATE rooms r SET "
+                           + "occupied_beds = (SELECT COUNT(*) FROM beds b WHERE b.room_no = r.room_no AND b.status = 'OCCUPIED'), "
+                           + "status = IF((SELECT COUNT(*) FROM beds b WHERE b.room_no = r.room_no AND b.status = 'OCCUPIED') >= r.total_beds, 'FULL', 'AVAILABLE') "
+                           + "WHERE r.room_no = ?";
+
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement psBed = conn.prepareStatement(bedSql);
+                 PreparedStatement psRoom = conn.prepareStatement(syncRoomSql)) {
+                psBed.setString(1, studentId);
+                psBed.setString(2, roomNo);
+                psBed.setInt(3, bedNumber);
+                if (psBed.executeUpdate() == 0) {
+                    conn.rollback();
+                    return false;
+                }
+                psRoom.setString(1, roomNo);
+                psRoom.executeUpdate();
+                conn.commit();
+                return true;
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            }
+        }
+    }
+
+    public boolean releaseStudentFromBed(String roomNo, int bedNumber) throws SQLException {
+        String bedSql = "UPDATE beds SET student_id = NULL, status = 'AVAILABLE' "
+                      + "WHERE room_no = ? AND bed_number = ? AND status = 'OCCUPIED'";
+        String syncRoomSql = "UPDATE rooms r SET "
+                           + "occupied_beds = (SELECT COUNT(*) FROM beds b WHERE b.room_no = r.room_no AND b.status = 'OCCUPIED'), "
+                           + "status = IF((SELECT COUNT(*) FROM beds b WHERE b.room_no = r.room_no AND b.status = 'OCCUPIED') >= r.total_beds, 'FULL', 'AVAILABLE') "
+                           + "WHERE r.room_no = ?";
+
+        try (Connection conn = DBConnection.getConnection()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement psBed = conn.prepareStatement(bedSql);
+                 PreparedStatement psRoom = conn.prepareStatement(syncRoomSql)) {
+                psBed.setString(1, roomNo);
+                psBed.setInt(2, bedNumber);
+                if (psBed.executeUpdate() == 0) {
+                    conn.rollback();
+                    return false;
+                }
+                psRoom.setString(1, roomNo);
+                psRoom.executeUpdate();
+                conn.commit();
+                return true;
+            } catch (SQLException ex) {
+                conn.rollback();
+                throw ex;
+            }
+        }
+    }
+
     public boolean updateRoomOccupancyAndStatus(
             String roomNo,
             int occupiedBeds,
