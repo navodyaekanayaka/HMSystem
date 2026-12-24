@@ -333,29 +333,31 @@ public String[] loginByRoleId(String loginId, String password) throws SQLExcepti
     }
 
     public List<String[]> getAllActiveUsers() throws SQLException {
-        List<String[]> list = new ArrayList<>();
-        String sql = "SELECT user_id, full_name, email, role, "
-                   + "COALESCE(admin_id, reg_no, warden_id, staff_id, 'N/A') AS role_id"
-                   + "faculty, intake_period, hostel_id "
-                   + "FROM users WHERE is_active = 1";
-        try (Connection conn = DBConnection.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(sql);
-             ResultSet rs = stmt.executeQuery()) {
-            while (rs.next()) {
-                list.add(new String[]{
-                    rs.getString("user_id"),
-                    rs.getString("full_name"),
-                    rs.getString("email"),
-                    rs.getString("role"),
-                    rs.getString("role_id"),
-                    rs.getString("faculty"),
-                    rs.getString("intake_period"),
-                    rs.getString("hostel_id")
-                });
-            }
+    List<String[]> users = new ArrayList<>();
+    String sql = "SELECT user_id, full_name, email, role, "
+               + "COALESCE(warden_id, reg_no, staff_id, admin_id, '-') AS display_id, "
+               + "faculty, intake_period, hostel_id "
+               + "FROM users WHERE is_active = 1";
+
+    try (Connection conn = DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql);
+         ResultSet rs = ps.executeQuery()) {
+
+        while (rs.next()) {
+            users.add(new String[]{
+                rs.getString("user_id"),
+                rs.getString("full_name"),
+                rs.getString("email"),
+                rs.getString("role"),
+                rs.getString("display_id"),
+                rs.getString("faculty"),
+                rs.getString("intake_period"),
+                rs.getString("hostel_id")
+            });
         }
-        return list;
     }
+    return users;
+}
 
     public List<String[]> getStudentsByHostel(String hostelId) throws SQLException {
         List<String[]> list = new ArrayList<>();

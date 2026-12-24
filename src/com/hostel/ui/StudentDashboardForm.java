@@ -13,6 +13,14 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
 import com.hostel.ui.StudentGateVisitorFrame;
+import com.hostel.dao.NotificationDAO;
+import com.hostel.model.Notification;
+import java.awt.*;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.List;
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -73,6 +81,8 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         navPanel = new javax.swing.JPanel();
         btnOverview = new javax.swing.JButton();
         btnGateVisitor = new javax.swing.JButton();
+        btnComplaints = new javax.swing.JButton();
+        btnNotifications = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         kpiGrid = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -81,6 +91,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Student Dashboard");
         setPreferredSize(new java.awt.Dimension(1050, 640));
+        setResizable(false);
 
         topPanel.setBackground(new java.awt.Color(22, 36, 62));
         topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
@@ -121,6 +132,24 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnGateVisitor.addActionListener(this::btnGateVisitorActionPerformed);
         navPanel.add(btnGateVisitor);
 
+        btnComplaints.setBackground(new java.awt.Color(48, 69, 108));
+        btnComplaints.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnComplaints.setForeground(new java.awt.Color(255, 255, 255));
+        btnComplaints.setText("Submit Complaint");
+        btnComplaints.setFocusPainted(false);
+        btnComplaints.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnComplaints.addActionListener(this::btnComplaintsActionPerformed);
+        navPanel.add(btnComplaints);
+
+        btnNotifications.setBackground(new java.awt.Color(48, 69, 108));
+        btnNotifications.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
+        btnNotifications.setText("Notifications");
+        btnNotifications.setFocusPainted(false);
+        btnNotifications.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
+        navPanel.add(btnNotifications);
+
         getContentPane().add(navPanel, java.awt.BorderLayout.WEST);
 
         jPanel1.setBackground(new java.awt.Color(240, 244, 248));
@@ -157,6 +186,14 @@ public class StudentDashboardForm extends javax.swing.JFrame {
     private void btnGateVisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGateVisitorActionPerformed
         new StudentGateVisitorFrame(studentId).setVisible(true);
     }//GEN-LAST:event_btnGateVisitorActionPerformed
+
+    private void btnComplaintsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComplaintsActionPerformed
+        new ComplaintForm().setVisible(true);
+    }//GEN-LAST:event_btnComplaintsActionPerformed
+
+    private void btnNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotificationsActionPerformed
+        new StudentNotificationsFrame().setVisible(true);
+    }//GEN-LAST:event_btnNotificationsActionPerformed
 
     
     private void loadOverview() {
@@ -214,7 +251,9 @@ private JPanel createKpiCard(String title, String value, Color accent) {
 }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnComplaints;
     private javax.swing.JButton btnGateVisitor;
+    private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnOverview;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;

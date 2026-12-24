@@ -1,5 +1,6 @@
 package com.hostel.dao;
 
+import com.hostel.model.TwoBedSharedRoom;
 import com.hostel.model.FourBedSharedRoom;
 import com.hostel.model.SharedRoom;
 import com.hostel.model.SixBedSharedRoom;
@@ -18,8 +19,8 @@ public class RoomDAO {
     public List<SharedRoom> getAllRooms() throws SQLException {
         List<SharedRoom> rooms = new ArrayList<>();
         String sql = "SELECT room_no, block_name, shared_tier, total_beds, "
-                   + "occupied_beds, base_monthly_fee, status, is_active "
-                   + "FROM rooms WHERE shared_tier IN ('FOUR_BED', 'SIX_BED')";
+           + "occupied_beds, base_monthly_fee, status, is_active "
+           + "FROM rooms WHERE shared_tier IN ('TWO_BED', 'FOUR_BED', 'SIX_BED')";
 
         try (Connection conn = DBConnection.getConnection();
              PreparedStatement ps = conn.prepareStatement(sql);

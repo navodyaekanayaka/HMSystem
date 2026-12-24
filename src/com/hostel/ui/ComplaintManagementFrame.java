@@ -31,203 +31,120 @@ public class ComplaintManagementFrame extends javax.swing.JFrame {
      * Creates new form ComplaintManagementFrame
      */
     private final String dbUrl = "jdbc:mysql://localhost:3306/hostel_management_db";
-    private final String dbUser = "root";
-    private final String dbPassword = "";
+    private final String currentUserId;
+    private final String currentRole;
+    private final String currentHostelId;
     private int selectedComplaintId = -1;
 
     public ComplaintManagementFrame() {
+        this("USR-ADM-001", "ADMIN", null);
+    }
+
+    public ComplaintManagementFrame(String userId, String role, String hostelId) {
+        this.currentUserId = userId;
+        this.currentRole = role != null ? role.toUpperCase() : "ADMIN";
+        this.currentHostelId = hostelId;
         initComponents();
         setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        configureForRole();
         loadComplaintsTable();
     }
-    
-    private Connection getConnection() throws SQLException {
-    return DriverManager.getConnection(dbUrl, dbUser, dbPassword);
+
+private void configureForRole() {
+    boolean isStaff = "STAFF".equals(currentRole);
+    if (isStaff) {
+        lblTitle.setText("Maintenance Complaints (Staff View)");
+    } else {
+        lblTitle.setText("Complaint Management (" + currentRole + " View)");
+    }
 }
 
+    private Connection getConnection() throws SQLException {
+        return com.hostel.util.DBConnection.getConnection();
+    }
+
 private void loadComplaintsTable() {
-    String selectedStatus = cmbStatusFilter.getSelectedItem() == null ? "ALL" : cmbStatusFilter.getSelectedItem().toString();
-    DefaultTableModel model = new DefaultTableModel(
-        new String[]{"ID", "Student", "Anonymous", "Category", "Subject", "Status", "Submitted At", "Resolved At", "Remarks"}, 0
-    ) {
+    String selectedStatus = cmbStatusFilter.getSelectedItem() == null
+            ? "ALL" : cmbStatusFilter.getSelectedItem().toString();
+    boolean isStaff = "STAFF".equals(currentRole);
+
+    String[] columns = isStaff
+            ? new String[]{"ID", "Room No", "Category", "Subject", "Description", "Status", "Submitted At", "Resolved At", "Remarks"}
+            : new String[]{"ID", "Student", "Room No", "Anonymous", "Category", "Subject", "Description", "Status", "Submitted At", "Resolved At", "Resolved By", "Remarks"};
+
+    DefaultTableModel model = new DefaultTableModel(columns, 0) {
         @Override
         public boolean isCellEditable(int row, int column) {
             return false;
         }
     };
 
-    String sql = "SELECT complaint_id, COALESCE(student_id, 'ANONYMOUS') AS student, is_anonymous, category, subject, status, submitted_at, resolved_at, COALESCE(resolution_remarks, '') AS remarks FROM complaints";
-    if (!"ALL".equalsIgnoreCase(selectedStatus)) {
-        sql += " WHERE status = ?";
-    }
-    sql += " ORDER BY submitted_at DESC";
+    StringBuilder sql = new StringBuilder(
+        "SELECT c.complaint_id, " +
+        "COALESCE(c.student_id, 'ANONYMOUS') AS student, " +
+        "COALESCE(a.room_no, 'N/A') AS room_no, " +
+        "c.is_anonymous, c.category, c.subject, c.description, c.status, " +
+        "c.created_at, c.resolved_at, " +
+        "COALESCE(CONCAT(c.resolved_by, ' - ', u.full_name), '') AS resolved_by_info, " +
+        "COALESCE(c.resolution_remarks, '') AS remarks " +
+        "FROM complaints c " +
+        "LEFT JOIN allocations a ON c.student_id = a.student_id AND a.status = 'ACTIVE' " +
+        "LEFT JOIN users u ON c.resolved_by = u.user_id "
+    );
 
-    try (Connection conn = getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
+    if (!"ALL".equalsIgnoreCase(selectedStatus)) {
+        sql.append("WHERE c.status = ? ");
+    }
+    sql.append("ORDER BY c.created_at DESC");
+
+    try (Connection conn = com.hostel.util.DBConnection.getConnection();
+         PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
         if (!"ALL".equalsIgnoreCase(selectedStatus)) {
             ps.setString(1, selectedStatus);
         }
+
         try (ResultSet rs = ps.executeQuery()) {
             while (rs.next()) {
-                model.addRow(new Object[]{
-                    rs.getInt("complaint_id"),
-                    rs.getString("student"),
-                    rs.getBoolean("is_anonymous") ? "Yes" : "No",
-                    rs.getString("category"),
-                    rs.getString("subject"),
-                    rs.getString("status"),
-                    rs.getString("submitted_at"),
-                    rs.getString("resolved_at") == null ? "" : rs.getString("resolved_at"),
-                    rs.getString("remarks")
-                });
+                if (isStaff) {
+                    model.addRow(new Object[]{
+                        rs.getInt("complaint_id"),
+                        rs.getString("room_no"),
+                        rs.getString("category"),
+                        rs.getString("subject"),
+                        rs.getString("description"),
+                        rs.getString("status"),
+                        rs.getString("created_at"),
+                        rs.getString("resolved_at") == null ? "" : rs.getString("resolved_at"),
+                        rs.getString("remarks")
+                    });
+                } else {
+                    model.addRow(new Object[]{
+                        rs.getInt("complaint_id"),
+                        rs.getString("student"),
+                        rs.getString("room_no"),
+                        rs.getBoolean("is_anonymous") ? "Yes" : "No",
+                        rs.getString("category"),
+                        rs.getString("subject"),
+                        rs.getString("description"),
+                        rs.getString("status"),
+                        rs.getString("created_at"),
+                        rs.getString("resolved_at") == null ? "" : rs.getString("resolved_at"),
+                        rs.getString("resolved_by_info"),
+                        rs.getString("remarks")
+                    });
+                }
             }
         }
         tblComplaints.setModel(model);
     } catch (SQLException e) {
         JOptionPane.showMessageDialog(this, "Failed to load complaints: " + e.getMessage(), "Database Error", JOptionPane.ERROR_MESSAGE);
     }
+    tblComplaints.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_OFF);
+for (int i = 0; i < tblComplaints.getColumnCount(); i++) {
+    tblComplaints.getColumnModel().getColumn(i).setPreferredWidth(115);
 }
-
-private void submitComplaint() {
-    boolean isAnonymous = chkAnonymous.isSelected();
-    String studentId = txtStudentId.getText().trim();
-    String category = cmbCategory.getSelectedItem().toString();
-    String subject = txtSubject.getText().trim();
-    String description = txtDescription.getText().trim();
-
-    if (!isAnonymous && studentId.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Please enter Student ID or check Submit Anonymously.");
-        return;
-    }
-    if (subject.isEmpty() || description.isEmpty()) {
-        JOptionPane.showMessageDialog(this, "Subject and Description are required.");
-        return;
-    }
-
-    String formattedDateTime = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-    String insertComplaint = "INSERT INTO complaints (student_id, is_anonymous, category, subject, description, status, submitted_at) VALUES (?, ?, ?, ?, ?, 'PENDING', ?)";
-    String insertNotification = "INSERT INTO notifications (student_id, complaint_id, title, message) VALUES (?, ?, ?, ?)";
-
-    try (Connection conn = getConnection();
-         PreparedStatement ps = conn.prepareStatement(insertComplaint, Statement.RETURN_GENERATED_KEYS)) {
-        if (isAnonymous) {
-            ps.setNull(1, Types.VARCHAR);
-        } else {
-            ps.setString(1, studentId);
-        }
-        ps.setBoolean(2, isAnonymous);
-        ps.setString(3, category);
-        ps.setString(4, subject);
-        ps.setString(5, description);
-        ps.setString(6, formattedDateTime);
-
-        int rows = ps.executeUpdate();
-        if (rows > 0) {
-            int complaintId = -1;
-            try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) {
-                    complaintId = rs.getInt(1);
-                }
-            }
-            if (!isAnonymous && complaintId != -1) {
-                try (PreparedStatement nps = conn.prepareStatement(insertNotification)) {
-                    nps.setString(1, studentId);
-                    nps.setInt(2, complaintId);
-                    nps.setString(3, "Complaint Submitted (#" + complaintId + ")");
-                    nps.setString(4, "Your complaint '" + subject + "' was submitted on " + formattedDateTime);
-                    nps.executeUpdate();
-                }
-            }
-            JOptionPane.showMessageDialog(this, "Complaint #" + complaintId + " submitted at " + formattedDateTime);
-            clearForm();
-            loadComplaintsTable();
-        }
-    } catch (SQLException e) {
-        JOptionPane.showMessageDialog(this, "Database Error: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    }
-}
-
-private void resolveSelectedComplaint() {
-    if (selectedComplaintId == -1) {
-        JOptionPane.showMessageDialog(this, "Please select a complaint from the table first.");
-        return;
-    }
-    String remarks = txtRemarks.getText().trim();
-    if (remarks.isEmpty()) {
-        remarks = "Resolved by warden.";
-    }
-
-    String updateSql = "UPDATE complaints SET status = 'RESOLVED', resolution_remarks = ?, resolved_at = NOW() WHERE complaint_id = ?";
-    String fetchSql = "SELECT student_id, is_anonymous, subject FROM complaints WHERE complaint_id = ?";
-    String notifySql = "INSERT INTO notifications (student_id, complaint_id, title, message) VALUES (?, ?, ?, ?)";
-
-    try (Connection conn = getConnection()) {
-        try (PreparedStatement ps = conn.prepareStatement(updateSql)) {
-            ps.setString(1, remarks);
-            ps.setInt(2, selectedComplaintId);
-            ps.executeUpdate();
-        }
-
-        try (PreparedStatement fps = conn.prepareStatement(fetchSql)) {
-            fps.setInt(1, selectedComplaintId);
-            try (ResultSet rs = fps.executeQuery()) {
-                if (rs.next()) {
-                    String studentId = rs.getString("student_id");
-                    boolean isAnon = rs.getBoolean("is_anonymous");
-                    String subject = rs.getString("subject");
-
-                    try (PreparedStatement nps = conn.prepareStatement(notifySql)) {
-                        if (isAnon || studentId == null) {
-                            nps.setNull(1, Types.VARCHAR);
-                        } else {
-                            nps.setString(1, studentId);
-                        }
-                        nps.setInt(2, selectedComplaintId);
-                        nps.setString(3, "Complaint Resolved (#" + selectedComplaintId + ")");
-                        nps.setString(4, "Complaint '" + subject + "' has been resolved. Remarks: " + remarks);
-                        nps.executeUpdate();
-                    }
-                }
-            }
-        }
-        JOptionPane.showMessageDialog(this, "Complaint #" + selectedComplaintId + " marked as RESOLVED and notification created.");
-        clearForm();
-        loadComplaintsTable();
-    } catch (SQLException e) {
-        JOptionPane.showMessageDialog(this, "Error resolving complaint: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    }
-}
-
-private void viewNotifications() {
-    String studentFilter = txtStudentId.getText().trim();
-    String sql = "SELECT title, message, created_at FROM notifications";
-    if (!studentFilter.isEmpty()) {
-        sql += " WHERE student_id = ? OR student_id IS NULL";
-    }
-    sql += " ORDER BY created_at DESC LIMIT 20";
-
-    StringBuilder sb = new StringBuilder();
-    try (Connection conn = getConnection();
-         PreparedStatement ps = conn.prepareStatement(sql)) {
-        if (!studentFilter.isEmpty()) {
-            ps.setString(1, studentFilter);
-        }
-        try (ResultSet rs = ps.executeQuery()) {
-            while (rs.next()) {
-                sb.append("[").append(rs.getString("created_at")).append("] ")
-                  .append(rs.getString("title")).append("\n")
-                  .append(rs.getString("message")).append("\n\n");
-            }
-        }
-    } catch (SQLException e) {
-        JOptionPane.showMessageDialog(this, "Failed to load notifications: " + e.getMessage());
-        return;
-    }
-
-    if (sb.length() == 0) {
-        sb.append("No notifications found.");
-    }
-    JOptionPane.showMessageDialog(this, sb.toString(), "Notifications", JOptionPane.INFORMATION_MESSAGE);
 }
 
 private void exportToCsv() {
@@ -242,8 +159,7 @@ private void exportToCsv() {
         file = new File(file.getAbsolutePath() + ".csv");
     }
 
-    String sql = "SELECT complaint_id, COALESCE(student_id, 'ANONYMOUS'), is_anonymous, category, subject, status, submitted_at, COALESCE(resolved_at, ''), COALESCE(resolution_remarks, '') FROM complaints ORDER BY submitted_at DESC";
-
+    String sql = "SELECT complaint_id, COALESCE(student_id, 'ANONYMOUS'), is_anonymous, category, subject, status, created_at, COALESCE(resolved_at, ''), COALESCE(resolution_remarks, '') FROM complaints ORDER BY created_at DESC";
     try (Connection conn = getConnection();
          Statement st = conn.createStatement();
          ResultSet rs = st.executeQuery(sql);
@@ -267,16 +183,6 @@ private void exportToCsv() {
         JOptionPane.showMessageDialog(this, "Export failed: " + e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     }
 }
-
-private void clearForm() {
-    chkAnonymous.setSelected(false);
-    txtStudentId.setEnabled(true);
-    txtSubject.setText("");
-    txtDescription.setText("");
-    txtRemarks.setText("");
-    selectedComplaintId = -1;
-    lblSelectedInfo.setText("Selected Complaint ID: None");
-}
     
     /**
      * This method is called from within the constructor to initialize the form.
@@ -290,28 +196,10 @@ private void clearForm() {
         jPanel1 = new javax.swing.JPanel();
         lblTitle = new javax.swing.JLabel();
         lblSubtitle = new javax.swing.JLabel();
-        pnlForm = new javax.swing.JPanel();
-        lblStudentId = new javax.swing.JLabel();
-        txtStudentId = new javax.swing.JTextField();
-        chkAnonymous = new javax.swing.JCheckBox();
-        lblCategory = new javax.swing.JLabel();
-        cmbCategory = new javax.swing.JComboBox<>();
-        lblSubject = new javax.swing.JLabel();
-        txtSubject = new javax.swing.JTextField();
-        lblDescription = new javax.swing.JLabel();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        txtDescription = new javax.swing.JTextArea();
-        lblRemarks = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        txtRemarks = new javax.swing.JTextArea();
-        btnSubmit = new javax.swing.JButton();
-        btnResolve = new javax.swing.JButton();
-        btnClear = new javax.swing.JButton();
         pnlMain = new javax.swing.JPanel();
         lblFilter = new javax.swing.JLabel();
         cmbStatusFilter = new javax.swing.JComboBox<>();
         btnRefresh = new javax.swing.JButton();
-        btnNotifications = new javax.swing.JButton();
         btnExport = new javax.swing.JButton();
         jScrollPane4 = new javax.swing.JScrollPane();
         tblComplaints = new javax.swing.JTable();
@@ -328,7 +216,7 @@ private void clearForm() {
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setForeground(new java.awt.Color(255, 255, 255));
-        lblTitle.setText("Complaint Management & Notifications");
+        lblTitle.setText("Complaint Management");
         jPanel1.add(lblTitle, java.awt.BorderLayout.CENTER);
 
         lblSubtitle.setForeground(new java.awt.Color(203, 213, 225));
@@ -336,77 +224,6 @@ private void clearForm() {
         jPanel1.add(lblSubtitle, java.awt.BorderLayout.PAGE_END);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
-
-        pnlForm.setBackground(new java.awt.Color(255, 255, 255));
-        pnlForm.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0), 0), "Submit / Manage Complaint"));
-        pnlForm.setPreferredSize(new java.awt.Dimension(250, 550));
-        pnlForm.setLayout(new java.awt.GridLayout(14, 1, 5, 5));
-
-        lblStudentId.setForeground(new java.awt.Color(71, 85, 105));
-        lblStudentId.setText("Student ID");
-        pnlForm.add(lblStudentId);
-        pnlForm.add(txtStudentId);
-
-        chkAnonymous.setForeground(new java.awt.Color(15, 23, 42));
-        chkAnonymous.setText("Submit Anonymously");
-        chkAnonymous.addActionListener(this::chkAnonymousActionPerformed);
-        pnlForm.add(chkAnonymous);
-
-        lblCategory.setForeground(new java.awt.Color(71, 85, 105));
-        lblCategory.setText("Category");
-        pnlForm.add(lblCategory);
-
-        cmbCategory.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Water", "Electricity", "Furniture", "Internet", "Noise", "Security", "Other" }));
-        cmbCategory.setToolTipText("");
-        pnlForm.add(cmbCategory);
-
-        lblSubject.setForeground(new java.awt.Color(71, 85, 105));
-        lblSubject.setText("Subject");
-        pnlForm.add(lblSubject);
-        pnlForm.add(txtSubject);
-
-        lblDescription.setForeground(new java.awt.Color(71, 85, 105));
-        lblDescription.setText("Description");
-        pnlForm.add(lblDescription);
-
-        txtDescription.setColumns(4);
-        txtDescription.setLineWrap(true);
-        txtDescription.setRows(5);
-        txtDescription.setWrapStyleWord(true);
-        jScrollPane1.setViewportView(txtDescription);
-
-        pnlForm.add(jScrollPane1);
-
-        lblRemarks.setText("Resolution Remarks (Warden)");
-        pnlForm.add(lblRemarks);
-
-        txtRemarks.setColumns(3);
-        txtRemarks.setLineWrap(true);
-        txtRemarks.setRows(5);
-        txtRemarks.setWrapStyleWord(true);
-        jScrollPane2.setViewportView(txtRemarks);
-
-        pnlForm.add(jScrollPane2);
-
-        btnSubmit.setBackground(new java.awt.Color(37, 99, 235));
-        btnSubmit.setForeground(new java.awt.Color(255, 255, 255));
-        btnSubmit.setText("Submit Complaint");
-        btnSubmit.addActionListener(this::btnSubmitActionPerformed);
-        pnlForm.add(btnSubmit);
-
-        btnResolve.setBackground(new java.awt.Color(22, 163, 74));
-        btnResolve.setForeground(new java.awt.Color(255, 255, 255));
-        btnResolve.setText("Mark Resolved");
-        btnResolve.addActionListener(this::btnResolveActionPerformed);
-        pnlForm.add(btnResolve);
-
-        btnClear.setBackground(new java.awt.Color(100, 116, 139));
-        btnClear.setForeground(new java.awt.Color(255, 255, 255));
-        btnClear.setText("Clear");
-        btnClear.addActionListener(this::btnClearActionPerformed);
-        pnlForm.add(btnClear);
-
-        getContentPane().add(pnlForm, java.awt.BorderLayout.LINE_START);
 
         pnlMain.setBackground(new java.awt.Color(255, 255, 255));
         pnlMain.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240)));
@@ -421,11 +238,6 @@ private void clearForm() {
         btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
-
-        btnNotifications.setBackground(new java.awt.Color(30, 41, 59));
-        btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
-        btnNotifications.setText("View Notifications");
-        btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
 
         btnExport.setBackground(new java.awt.Color(15, 118, 110));
         btnExport.setForeground(new java.awt.Color(255, 255, 255));
@@ -477,9 +289,7 @@ private void clearForm() {
                         .addComponent(cmbStatusFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(125, 125, 125)
                         .addComponent(btnRefresh)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnNotifications)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 389, Short.MAX_VALUE)
                         .addComponent(btnExport)))
                 .addContainerGap())
         );
@@ -491,7 +301,6 @@ private void clearForm() {
                     .addComponent(lblFilter)
                     .addComponent(cmbStatusFilter, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRefresh)
-                    .addComponent(btnNotifications)
                     .addComponent(btnExport))
                 .addGap(18, 18, 18)
                 .addComponent(jScrollPane4, javax.swing.GroupLayout.DEFAULT_SIZE, 446, Short.MAX_VALUE)
@@ -509,25 +318,6 @@ private void clearForm() {
         loadComplaintsTable();
     }//GEN-LAST:event_btnRefreshActionPerformed
 
-    private void chkAnonymousActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkAnonymousActionPerformed
-        txtStudentId.setEnabled(!chkAnonymous.isSelected());
-        if (chkAnonymous.isSelected()) {
-            txtStudentId.setText("");
-        }
-    }//GEN-LAST:event_chkAnonymousActionPerformed
-
-    private void btnSubmitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSubmitActionPerformed
-        submitComplaint();
-    }//GEN-LAST:event_btnSubmitActionPerformed
-
-    private void btnResolveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnResolveActionPerformed
-        resolveSelectedComplaint();
-    }//GEN-LAST:event_btnResolveActionPerformed
-
-    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        clearForm();
-    }//GEN-LAST:event_btnClearActionPerformed
-
     private void cmbStatusFilterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusFilterActionPerformed
         loadComplaintsTable();
     }//GEN-LAST:event_cmbStatusFilterActionPerformed
@@ -536,17 +326,12 @@ private void clearForm() {
         exportToCsv();
     }//GEN-LAST:event_btnExportActionPerformed
 
-    private void btnNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotificationsActionPerformed
-        viewNotifications();
-    }//GEN-LAST:event_btnNotificationsActionPerformed
-
     private void jScrollPane4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jScrollPane4MouseClicked
-        int row = tblComplaints.getSelectedRow();
-        if (row >= 0) {
-            selectedComplaintId = Integer.parseInt(tblComplaints.getValueAt(row, 0).toString());
-            lblSelectedInfo.setText("Selected Complaint ID: #" + selectedComplaintId);
-            txtRemarks.setText(tblComplaints.getValueAt(row, 8) == null ? "" : tblComplaints.getValueAt(row, 8).toString());
-        }
+    int row = tblComplaints.getSelectedRow();
+    if (row >= 0) {
+        selectedComplaintId = Integer.parseInt(tblComplaints.getValueAt(row, 0).toString());
+        lblSelectedInfo.setText("Selected Complaint ID: #" + selectedComplaintId);
+    }
     }//GEN-LAST:event_jScrollPane4MouseClicked
 
     /**
@@ -575,34 +360,16 @@ private void clearForm() {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnClear;
     private javax.swing.JButton btnExport;
-    private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnRefresh;
-    private javax.swing.JButton btnResolve;
-    private javax.swing.JButton btnSubmit;
-    private javax.swing.JCheckBox chkAnonymous;
-    private javax.swing.JComboBox<String> cmbCategory;
     private javax.swing.JComboBox<String> cmbStatusFilter;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JScrollPane jScrollPane1;
-    private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane4;
-    private javax.swing.JLabel lblCategory;
-    private javax.swing.JLabel lblDescription;
     private javax.swing.JLabel lblFilter;
-    private javax.swing.JLabel lblRemarks;
     private javax.swing.JLabel lblSelectedInfo;
-    private javax.swing.JLabel lblStudentId;
-    private javax.swing.JLabel lblSubject;
     private javax.swing.JLabel lblSubtitle;
     private javax.swing.JLabel lblTitle;
-    private javax.swing.JPanel pnlForm;
     private javax.swing.JPanel pnlMain;
     private javax.swing.JTable tblComplaints;
-    private javax.swing.JTextArea txtDescription;
-    private javax.swing.JTextArea txtRemarks;
-    private javax.swing.JTextField txtStudentId;
-    private javax.swing.JTextField txtSubject;
     // End of variables declaration//GEN-END:variables
 }
