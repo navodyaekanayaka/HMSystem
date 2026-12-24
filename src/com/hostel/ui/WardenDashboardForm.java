@@ -142,6 +142,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
 
         contentPanel.setBackground(new java.awt.Color(240, 244, 248));
         contentPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        contentPanel.setPreferredSize(new java.awt.Dimension(1050, 640));
         contentPanel.setLayout(new java.awt.BorderLayout(16, 16));
 
         kpiGrid.setOpaque(false);

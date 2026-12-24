@@ -253,56 +253,57 @@ public class SignUpFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_txtEmailActionPerformed
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
-        String selectedRoleLabel = cmbRole.getSelectedItem().toString();
-        String fullName = txtFullName.getText().trim();
-        String email = txtEmail.getText().trim();
-        String password = new String(txtPassword.getPassword()).trim();
-        String hashedPassword = PasswordUtil.hashPassword(password);
-        String phone = txtPhone.getText().trim();
-        String regNo = txtRegNo.getText().trim();
+    String selectedRoleLabel = cmbRole.getSelectedItem().toString();
+    String fullName = txtFullName.getText().trim();
+    String username = txtUsername.getText().trim();
+    String email = txtEmail.getText().trim();
+    String password = new String(txtPassword.getPassword()).trim();
+    String hashedPassword = PasswordUtil.hashPassword(password);
+    String phone = txtPhone.getText().trim();
+    String regNo = txtRegNo.getText().trim();
 
-        if (fullName.isEmpty() || email.isEmpty() || password.isEmpty() || phone.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Full Name, Email, Password, and Phone are required.");
-            return;
-        }
+    if (fullName.isEmpty() || username.isEmpty() || email.isEmpty() || password.isEmpty() || phone.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Full Name, Username, Email, Password, and Phone are required.");
+        return;
+    }
 
-        String dbRole = "STUDENT";
-        if (selectedRoleLabel.equals("Warden (Administrator)")) {
-            dbRole = "WARDEN";
-        } else if (selectedRoleLabel.equals("Maintenance Staff (Operational User)")) {
-            dbRole = "STAFF";
-        }
+    String dbRole = "STUDENT";
+    if (selectedRoleLabel.equals("Warden (Administrator)")) {
+        dbRole = "WARDEN";
+    } else if (selectedRoleLabel.equals("Maintenance Staff (Operational User)")) {
+        dbRole = "STAFF";
+    }
 
-        if (dbRole.equals("STUDENT") && regNo.isEmpty()) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Registration Number is required for Students.");
-            return;
-        }
+    if (dbRole.equals("STUDENT") && regNo.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Registration Number is required for Students.");
+        return;
+    }
 
-        // Generate a simple unique user_id (e.g., USR-1234)
-        String newUserId = "USR-" + (100 + new java.util.Random().nextInt(900));
+    String newUserId = "USR-" + (100 + new java.util.Random().nextInt(900));
 
-        String sql = "INSERT INTO users (user_id, full_name, email, password, role, phone, reg_no, is_active) VALUES (?, ?, ?, ?, ?, ?, ?, 1)";
+    String sql = "INSERT INTO users (user_id, username, full_name, email, password, role, phone, reg_no) "
+               + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+    try (java.sql.Connection conn = DBConnection.getConnection();
+         java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
 
-        try (java.sql.Connection conn = DBConnection.getConnection();
-            java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+        pst.setString(1, newUserId);
+        pst.setString(2, username);
+        pst.setString(3, fullName);
+        pst.setString(4, email);
+        pst.setString(5, hashedPassword);
+        pst.setString(6, dbRole);
+        pst.setString(7, phone);
+        pst.setString(8, regNo.isEmpty() ? null : regNo);
 
-            pst.setString(1, newUserId);
-            pst.setString(2, fullName);
-            pst.setString(3, email);
-            pst.setString(4, hashedPassword);
-            pst.setString(5, dbRole);
-            pst.setString(6, phone);
-            pst.setString(7, regNo.isEmpty() ? null : regNo);
+        pst.executeUpdate();
+        JOptionPane.showMessageDialog(this, "Account created! Your ID is " + newUserId + ". Please sign in.");
 
-            pst.executeUpdate();
-            javax.swing.JOptionPane.showMessageDialog(this, "Account created! Your ID is " + newUserId + ". Please sign in with your email.");
+        new LoginFrame().setVisible(true);
+        this.dispose();
 
-            new LoginFrame().setVisible(true);
-            this.dispose();
-
-        } catch (java.sql.SQLException ex) {
-            javax.swing.JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
-        }
+    } catch (java.sql.SQLException ex) {
+        JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage());
+    }
     }//GEN-LAST:event_btnRegisterActionPerformed
 
     private void btnBackToLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackToLoginActionPerformed
