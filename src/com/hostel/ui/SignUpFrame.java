@@ -132,7 +132,7 @@ private void toggleStudentFields() {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(90, 98, 100));
-        jLabel4.setText("Username:");
+        jLabel4.setText("Role ID:");
 
         txtUsername.setColumns(10);
         txtUsername.addActionListener(this::txtUsernameActionPerformed);
@@ -367,7 +367,7 @@ private void toggleStudentFields() {
         pst.setString(10, dbRole.equals("STUDENT") ? hostelId : null);
 
         pst.executeUpdate();
-        JOptionPane.showMessageDialog(this, "Account created! Your ID is " + newUserId + ". Please sign in.");
+        JOptionPane.showMessageDialog(this, "Welcome! Account created. Your Role ID is " + username + ". Please sign in.");
 
         new LoginFrame().setVisible(true);
         this.dispose();
