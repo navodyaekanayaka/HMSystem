@@ -249,7 +249,9 @@ public class LoginFrame extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
 
-            if ("WARDEN".equalsIgnoreCase(role)) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
+                new AdminDashboardFrame().setVisible(true);
+            } else if ("WARDEN".equalsIgnoreCase(role)) {
                 new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
             } else if ("STAFF".equalsIgnoreCase(role)) {
                 new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);
