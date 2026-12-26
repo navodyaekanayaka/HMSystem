@@ -17,6 +17,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 
 public class StudentMaintenancePanel extends JPanel {
@@ -33,7 +34,9 @@ public class StudentMaintenancePanel extends JPanel {
     private final DefaultTableModel tableModel;
 
     public StudentMaintenancePanel(String studentId) {
-        this.studentId = studentId;
+        this.studentId = (studentId != null && !studentId.trim().isEmpty())
+                ? studentId.trim()
+                : "";
 
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
@@ -66,6 +69,8 @@ public class StudentMaintenancePanel extends JPanel {
             }
         };
         JTable table = new JTable(tableModel);
+        table.setRowHeight(24);
+        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         JScrollPane scroll = new JScrollPane(table);
         scroll.setBorder(BorderFactory.createTitledBorder("My Requests"));
 
@@ -76,13 +81,26 @@ public class StudentMaintenancePanel extends JPanel {
     }
 
     private void handleSubmit() {
+        if (studentId.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Student ID is missing. Please log in again.",
+                    "Invalid Session", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         try {
+            String block = (txtBlock.getText() != null) ? txtBlock.getText().trim() : "";
+            String room = (txtRoom.getText() != null) ? txtRoom.getText().trim() : "";
+            String priority = (cmbPriority.getSelectedItem() != null)
+                    ? cmbPriority.getSelectedItem().toString()
+                    : "LOW";
+            String description = (txtDescription.getText() != null) ? txtDescription.getText().trim() : "";
+
             MaintenanceTicket ticket = new MaintenanceTicket();
             ticket.setStudentId(studentId);
-            ticket.setBlockName(txtBlock.getText().trim());
-            ticket.setRoomNo(txtRoom.getText().trim());
-            ticket.setPriority((String) cmbPriority.getSelectedItem());
-            ticket.setDescription(txtDescription.getText());
+            ticket.setBlockName(block);
+            ticket.setRoomNo(room);
+            ticket.setPriority(priority);
+            ticket.setDescription(description);
             ticket.setRemarks("");
 
             service.submitTicket(ticket, studentId);
@@ -103,14 +121,24 @@ public class StudentMaintenancePanel extends JPanel {
     }
 
     private void refreshTable() {
+        if (studentId.isEmpty()) {
+            tableModel.setRowCount(0);
+            return;
+        }
+
         try {
             List<MaintenanceTicket> tickets = service.getStudentTickets(studentId);
             tableModel.setRowCount(0);
-            for (MaintenanceTicket t : tickets) {
-                tableModel.addRow(new Object[]{
-                    t.getTicketId(), t.getBlockName(), t.getRoomNo(),
-                    t.getPriority(), t.getStatus(), t.getDescription(), t.getRemarks()
-                });
+            if (tickets != null) {
+                for (MaintenanceTicket t : tickets) {
+                    if (t == null) {
+                        continue;
+                    }
+                    tableModel.addRow(new Object[]{
+                        t.getTicketId(), t.getBlockName(), t.getRoomNo(),
+                        t.getPriority(), t.getStatus(), t.getDescription(), t.getRemarks()
+                    });
+                }
             }
         } catch (SQLException ex) {
             JOptionPane.showMessageDialog(this, "Could not load tickets: " + ex.getMessage(),

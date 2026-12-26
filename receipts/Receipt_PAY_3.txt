@@ -1,0 +1,16 @@
+==========================================
+   UNIVERSITY HOSTEL MANAGEMENT SYSTEM    
+         OFFICIAL PAYMENT RECEIPT         
+==========================================
+Receipt / Payment ID : 3
+Student ID           : USR-003
+Student Name         : Sanduni Jayawardena
+Billing Month        : 2026-12
+Due Date             : 2026-12-15
+Paid Date            : 2026-12-23
+------------------------------------------
+Monthly Hostel Fee   : Rs. 3500.00
+Late Fine            : Rs. 400.00
+TOTAL PAID           : Rs. 3900.00
+Status               : PAID
+==========================================
