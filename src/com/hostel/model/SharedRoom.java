@@ -2,7 +2,7 @@ package com.hostel.model;
 
 import com.hostel.exception.RoomFullException;
 
-public abstract class SharedRoom implements Allocatable {
+public class SharedRoom implements Allocatable {
     private String roomNo;
     private String blockName;
     private String sharedTier;
@@ -60,7 +60,9 @@ public abstract class SharedRoom implements Allocatable {
         }
     }
 
-    public abstract double calculateMonthlyFee();
+    public double calculateMonthlyFee() {
+    return baseMonthlyFee;
+}
 
     public String getRoomNo() {
         return roomNo;
@@ -124,5 +126,15 @@ public abstract class SharedRoom implements Allocatable {
 
     public void setActive(boolean active) {
         this.active = active;
+    }
+
+    @Override
+    public void allocateBed(String studentId, String bedNo) throws RoomFullException {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    @Override
+    public void releaseBed(String studentId, String bedNo) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
 }

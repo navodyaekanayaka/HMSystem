@@ -47,7 +47,7 @@
                           <Component id="txtRoomStart" min="-2" pref="302" max="-2" attributes="0"/>
                           <Component id="txtBlockName" min="-2" pref="302" max="-2" attributes="0"/>
                           <Component id="cmbHostelId" min="-2" pref="302" max="-2" attributes="0"/>
-                          <Component id="cmbBedsPerRoom" min="-2" pref="302" max="-2" attributes="0"/>
+                          <Component id="txtBedsPerRoom" min="-2" pref="302" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace max="32767" attributes="0"/>
                   </Group>
@@ -89,7 +89,7 @@
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabel5" alignment="3" min="-2" pref="24" max="-2" attributes="0"/>
-                  <Component id="cmbBedsPerRoom" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="txtBedsPerRoom" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -144,6 +144,9 @@
           </StringArray>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbHostelIdActionPerformed"/>
+      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>
@@ -177,19 +180,6 @@
         <Property name="text" type="java.lang.String" value="Beds per Room"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JComboBox" name="cmbBedsPerRoom">
-      <Properties>
-        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="2">
-            <StringItem index="0" value="4"/>
-            <StringItem index="1" value="6"/>
-          </StringArray>
-        </Property>
-      </Properties>
-      <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-      </AuxValues>
-    </Component>
     <Component class="javax.swing.JLabel" name="lblMonthlyFee">
       <Properties>
         <Property name="text" type="java.lang.String" value="Monthly Fee"/>
@@ -212,6 +202,8 @@
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnRefreshActionPerformed"/>
       </Events>
+    </Component>
+    <Component class="javax.swing.JTextField" name="txtBedsPerRoom">
     </Component>
   </SubComponents>
 </Form>

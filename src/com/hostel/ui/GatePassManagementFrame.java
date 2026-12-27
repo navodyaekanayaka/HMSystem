@@ -92,6 +92,28 @@ private void loadVisitorLogs() {
     }
 }
 
+private void exportTableToCSV(javax.swing.JTable table, String defaultFileName) {
+    if (table.getRowCount() == 0) {
+        javax.swing.JOptionPane.showMessageDialog(this, "No records to export.");
+        return;
+    }
+    javax.swing.JFileChooser chooser = new javax.swing.JFileChooser();
+    chooser.setDialogTitle("Save Report as CSV");
+    chooser.setSelectedFile(new java.io.File(defaultFileName));
+
+    if (chooser.showSaveDialog(this) == javax.swing.JFileChooser.APPROVE_OPTION) {
+        java.io.File file = chooser.getSelectedFile();
+        if (!file.getName().toLowerCase().endsWith(".csv")) {
+            file = new java.io.File(file.getAbsolutePath() + ".csv");
+        }
+        try {
+            com.hostel.util.FileExportUtil.exportTableToCSV(table, file);
+            javax.swing.JOptionPane.showMessageDialog(this, "Report saved to:\n" + file.getAbsolutePath());
+        } catch (java.io.IOException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Export failed: " + ex.getMessage());
+        }
+    }
+}
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -109,14 +131,15 @@ private void loadVisitorLogs() {
         JScrollPane = new javax.swing.JScrollPane();
         tblLeaveLogs = new javax.swing.JTable();
         btnRefreshLeave = new javax.swing.JButton();
+        btnExportGatePass = new javax.swing.JButton();
         jPanel3 = new javax.swing.JPanel();
         JScrollPanel = new javax.swing.JScrollPane();
         tblVisitorLogs = new javax.swing.JTable();
         btnRefreshVisitor = new javax.swing.JButton();
+        btnExportVisitor = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gate Pass & Visitor Logs");
-        setPreferredSize(new java.awt.Dimension(1050, 640));
 
         jPanel1.setBackground(new java.awt.Color(22, 36, 62));
         jPanel1.setLayout(new java.awt.BorderLayout());
@@ -150,6 +173,9 @@ private void loadVisitorLogs() {
         btnRefreshLeave.setText("Refresh");
         btnRefreshLeave.addActionListener(this::btnRefreshLeaveActionPerformed);
 
+        btnExportGatePass.setText("Export");
+        btnExportGatePass.addActionListener(this::btnExportGatePassActionPerformed);
+
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
@@ -160,6 +186,8 @@ private void loadVisitorLogs() {
                     .addGroup(jPanel2Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addComponent(btnRefreshLeave)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnExportGatePass)
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addComponent(JScrollPane, javax.swing.GroupLayout.DEFAULT_SIZE, 828, Short.MAX_VALUE)))
         );
@@ -169,7 +197,9 @@ private void loadVisitorLogs() {
                 .addContainerGap()
                 .addComponent(JScrollPane, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 36, Short.MAX_VALUE)
-                .addComponent(btnRefreshLeave)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRefreshLeave)
+                    .addComponent(btnExportGatePass))
                 .addContainerGap())
         );
 
@@ -199,6 +229,9 @@ private void loadVisitorLogs() {
         btnRefreshVisitor.setText("Refresh");
         btnRefreshVisitor.addActionListener(this::btnRefreshVisitorActionPerformed);
 
+        btnExportVisitor.setText("Export");
+        btnExportVisitor.addActionListener(this::btnExportVisitorActionPerformed);
+
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
@@ -206,7 +239,9 @@ private void loadVisitorLogs() {
             .addGroup(jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(btnRefreshVisitor)
-                .addContainerGap(756, Short.MAX_VALUE))
+                .addGap(18, 18, 18)
+                .addComponent(btnExportVisitor)
+                .addContainerGap(666, Short.MAX_VALUE))
             .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel3Layout.createSequentialGroup()
                     .addComponent(JScrollPanel, javax.swing.GroupLayout.DEFAULT_SIZE, 828, Short.MAX_VALUE)
@@ -216,7 +251,9 @@ private void loadVisitorLogs() {
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap(469, Short.MAX_VALUE)
-                .addComponent(btnRefreshVisitor)
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnRefreshVisitor)
+                    .addComponent(btnExportVisitor))
                 .addContainerGap())
             .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(jPanel3Layout.createSequentialGroup()
@@ -239,6 +276,14 @@ private void loadVisitorLogs() {
     private void btnRefreshLeaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshLeaveActionPerformed
         loadLeaveLogs();
     }//GEN-LAST:event_btnRefreshLeaveActionPerformed
+
+    private void btnExportVisitorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportVisitorActionPerformed
+       exportTableToCSV(tblVisitorLogs, "visitor_logs.csv");
+    }//GEN-LAST:event_btnExportVisitorActionPerformed
+
+    private void btnExportGatePassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExportGatePassActionPerformed
+        exportTableToCSV(tblLeaveLogs, "gate_pass_leave_logs.csv");
+    }//GEN-LAST:event_btnExportGatePassActionPerformed
 
     /**
      * @param args the command line arguments
@@ -268,6 +313,8 @@ private void loadVisitorLogs() {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JScrollPane JScrollPane;
     private javax.swing.JScrollPane JScrollPanel;
+    private javax.swing.JButton btnExportGatePass;
+    private javax.swing.JButton btnExportVisitor;
     private javax.swing.JButton btnRefreshLeave;
     private javax.swing.JButton btnRefreshVisitor;
     private javax.swing.JLabel jLabel1;

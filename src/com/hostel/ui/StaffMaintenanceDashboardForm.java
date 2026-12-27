@@ -64,13 +64,9 @@ public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        filterPanel = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
-        cmbFilterStatus = new javax.swing.JComboBox<>();
-        jLabel2 = new javax.swing.JLabel();
-        txtFilterBlock = new javax.swing.JTextField();
-        btnFilter = new javax.swing.JButton();
-        btnShowAll = new javax.swing.JButton();
+        plnHeader = new javax.swing.JPanel();
+        lblStaffRole = new javax.swing.JLabel();
+        plnHeaderAD = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblQueue = new javax.swing.JTable();
         updatePanel = new javax.swing.JPanel();
@@ -79,23 +75,83 @@ public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
         jLabel4 = new javax.swing.JLabel();
         txtRemarks = new javax.swing.JTextField();
         btnUpdate = new javax.swing.JButton();
-        topPanel = new javax.swing.JPanel();
-        jLabel5 = new javax.swing.JLabel();
-        lblStaffRole = new javax.swing.JLabel();
+        filterPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        cmbFilterStatus = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        txtFilterBlock = new javax.swing.JTextField();
+        btnFilter = new javax.swing.JButton();
+        btnShowAll = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
-        setTitle("Hostel Management System - Maintenance Staff Dashboard");
-        setPreferredSize(new java.awt.Dimension(1050, 640));
+        setTitle("UniServe - Maintenance & Repair Queue (STAFF)");
 
-        filterPanel.setBackground(null);
-        filterPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Filter Tickets"));
-        filterPanel.setOpaque(false);
+        plnHeader.setBackground(new java.awt.Color(15, 32, 65));
+        plnHeader.setPreferredSize(new java.awt.Dimension(1050, 60));
+        plnHeader.setLayout(new java.awt.BorderLayout());
+
+        lblStaffRole.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
+        lblStaffRole.setForeground(new java.awt.Color(220, 225, 235));
+        lblStaffRole.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        lblStaffRole.setText("Role: Maintenance Staff");
+        lblStaffRole.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 0, 0, 20));
+        plnHeader.add(lblStaffRole, java.awt.BorderLayout.CENTER);
+
+        plnHeaderAD.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        plnHeaderAD.setForeground(new java.awt.Color(255, 255, 255));
+        plnHeaderAD.setText("Maintenance Staff Dashboard");
+        plnHeaderAD.setBorder(javax.swing.BorderFactory.createEmptyBorder(0, 20, 0, 0));
+        plnHeader.add(plnHeaderAD, java.awt.BorderLayout.LINE_START);
+
+        jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Complaints Queue"));
+
+        tblQueue.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Complaint ID", "Room No", "Category", "Subject", "Description", "Status", "Submitted At", "Resolved At", "Remarks"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false, true, true, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblQueue.setRowHeight(24);
+        tblQueue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        tblQueue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+        jScrollPane1.setViewportView(tblQueue);
+
+        updatePanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Update Selected Complaint"));
+        updatePanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
+
+        jLabel3.setText("New Status:");
+        updatePanel.add(jLabel3);
+
+        cmbUpdateStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "IN_PROGRESS", "RESOLVED" }));
+        updatePanel.add(cmbUpdateStatus);
+
+        jLabel4.setText("Remarks:");
+        updatePanel.add(jLabel4);
+
+        txtRemarks.setColumns(20);
+        updatePanel.add(txtRemarks);
+
+        btnUpdate.setText("Update Complaint");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+        updatePanel.add(btnUpdate);
+
+        filterPanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Filter Complaints"));
         filterPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 4));
 
         jLabel1.setText("Status:");
         filterPanel.add(jLabel1);
 
-        cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "PENDING", "IN_PROGRESS", "RESOLVE" }));
+        cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "PENDING", "IN_PROGRESS", "RESOLVED" }));
         filterPanel.add(cmbFilterStatus);
 
         jLabel2.setText("Block:");
@@ -112,87 +168,28 @@ public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
         btnShowAll.addActionListener(this::btnShowAllActionPerformed);
         filterPanel.add(btnShowAll);
 
-        jScrollPane1.setBackground(null);
-        jScrollPane1.setBorder(javax.swing.BorderFactory.createTitledBorder("Repair Queue"));
-        jScrollPane1.setOpaque(false);
-
-        tblQueue.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-
-            },
-            new String [] {
-                "Ticket ID", "Student ID", "Block", "Room", "Priority", "Status", "Description", "Remarks"
-            }
-        ) {
-            boolean[] canEdit = new boolean [] {
-                false, false, false, false, false, false, false, false
-            };
-
-            public boolean isCellEditable(int rowIndex, int columnIndex) {
-                return canEdit [columnIndex];
-            }
-        });
-        tblQueue.setRowHeight(24);
-        tblQueue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        tblQueue.setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
-        jScrollPane1.setViewportView(tblQueue);
-
-        updatePanel.setBackground(null);
-        updatePanel.setBorder(javax.swing.BorderFactory.createTitledBorder("Update Selected Ticket"));
-        updatePanel.setOpaque(false);
-        updatePanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 6));
-
-        jLabel3.setText("New Status:");
-        updatePanel.add(jLabel3);
-
-        cmbUpdateStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "PENDING", "IN_PROGRESS", "RESOLVED" }));
-        updatePanel.add(cmbUpdateStatus);
-
-        jLabel4.setText("Remarks:");
-        updatePanel.add(jLabel4);
-
-        txtRemarks.setColumns(20);
-        updatePanel.add(txtRemarks);
-
-        btnUpdate.setText("Update Ticket");
-        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
-        updatePanel.add(btnUpdate);
-
-        topPanel.setBackground(new java.awt.Color(22, 36, 62));
-        topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
-        topPanel.setLayout(new java.awt.BorderLayout());
-
-        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
-        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
-        jLabel5.setText("Maintenance Staff Dashboard");
-        topPanel.add(jLabel5, java.awt.BorderLayout.CENTER);
-
-        lblStaffRole.setFont(new java.awt.Font("Segoe UI", 0, 13)); // NOI18N
-        lblStaffRole.setForeground(new java.awt.Color(210, 220, 235));
-        lblStaffRole.setText("Role: Maintenance Staff");
-        topPanel.add(lblStaffRole, java.awt.BorderLayout.EAST);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addComponent(plnHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
             .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(filterPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jScrollPane1)
-                    .addComponent(updatePanel, javax.swing.GroupLayout.DEFAULT_SIZE, 940, Short.MAX_VALUE)
-                    .addComponent(topPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(27, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(filterPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(jScrollPane1)
+            .addComponent(updatePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addComponent(topPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(plnHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(3, 3, 3)
                 .addComponent(filterPanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 401, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 0, 0)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 414, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(updatePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
@@ -216,76 +213,130 @@ public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     
-    private void handleUpdate() {
+private void refreshTable() {
+    String status = (cmbFilterStatus.getSelectedItem() != null)
+            ? cmbFilterStatus.getSelectedItem().toString()
+            : "ALL";
+    String block = (txtFilterBlock.getText() != null) ? txtFilterBlock.getText().trim() : "";
+
+    tableModel.setRowCount(0);
+
+    StringBuilder sql = new StringBuilder(
+        "SELECT c.complaint_id, " +
+        "COALESCE(a.room_no, 'N/A') AS room_no, " +
+        "c.category, c.subject, c.description, c.status, " +
+        "c.created_at, c.resolved_at, " +
+        "COALESCE(c.resolution_remarks, '') AS remarks " +
+        "FROM complaints c " +
+        "LEFT JOIN allocations a ON c.student_id = a.student_id AND a.status = 'ACTIVE' " +
+        "LEFT JOIN rooms r ON a.room_no = r.room_no " +
+        "WHERE 1=1 "
+    );
+
+    if (!"ALL".equalsIgnoreCase(status)) {
+        sql.append("AND c.status = ? ");
+    }
+    if (!block.isEmpty()) {
+        sql.append("AND r.block_name LIKE ? ");
+    }
+    sql.append("ORDER BY c.created_at DESC");
+
+    try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
+        int idx = 1;
+        if (!"ALL".equalsIgnoreCase(status)) {
+            ps.setString(idx++, status);
+        }
+        if (!block.isEmpty()) {
+            ps.setString(idx++, "%" + block + "%");
+        }
+
+        try (java.sql.ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                tableModel.addRow(new Object[]{
+                    rs.getInt("complaint_id"),
+                    rs.getString("room_no"),
+                    rs.getString("category"),
+                    rs.getString("subject"),
+                    rs.getString("description"),
+                    rs.getString("status"),
+                    rs.getString("created_at"),
+                    rs.getString("resolved_at") == null ? "" : rs.getString("resolved_at"),
+                    rs.getString("remarks")
+                });
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "Could not load complaints: " + ex.getMessage(),
+                "Database Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+private void handleUpdate() {
     int viewRow = tblQueue.getSelectedRow();
     if (viewRow == -1) {
-        JOptionPane.showMessageDialog(this, "Please select a ticket first.",
+        JOptionPane.showMessageDialog(this, "Please select a complaint first.",
                 "No Selection", JOptionPane.WARNING_MESSAGE);
         return;
     }
 
     int modelRow = tblQueue.convertRowIndexToModel(viewRow);
-    Object ticketIdObj = tableModel.getValueAt(modelRow, 0);
-    if (ticketIdObj == null) {
-        JOptionPane.showMessageDialog(this, "Selected ticket has an invalid ID.",
-                "Invalid Selection", JOptionPane.WARNING_MESSAGE);
-        return;
-    }
-
-    int ticketId;
-    try {
-        ticketId = Integer.parseInt(ticketIdObj.toString().trim());
-    } catch (NumberFormatException ex) {
-        JOptionPane.showMessageDialog(this, "Could not read Ticket ID: " + ticketIdObj,
-                "Invalid Ticket ID", JOptionPane.ERROR_MESSAGE);
-        return;
-    }
-
+    int complaintId = Integer.parseInt(tableModel.getValueAt(modelRow, 0).toString().trim());
     String newStatus = (cmbUpdateStatus.getSelectedItem() != null)
             ? cmbUpdateStatus.getSelectedItem().toString()
             : "PENDING";
     String remarks = (txtRemarks.getText() != null) ? txtRemarks.getText().trim() : "";
 
-    try {
-        service.updateTicket(ticketId, newStatus, remarks, role);
-        txtRemarks.setText("");
-        refreshTable();
-        JOptionPane.showMessageDialog(this, "Ticket updated successfully.");
-    } catch (InvalidInputException ex) {
-        JOptionPane.showMessageDialog(this, ex.getMessage(),
-                "Invalid Input", JOptionPane.WARNING_MESSAGE);
-    } catch (UnauthorizedAccessException ex) {
-        JOptionPane.showMessageDialog(this, ex.getMessage(),
-                "Access Denied", JOptionPane.ERROR_MESSAGE);
+    String updateSql = "RESOLVED".equalsIgnoreCase(newStatus)
+            ? "UPDATE complaints SET status = ?, resolution_remarks = ?, resolved_at = NOW(), resolved_by = ? WHERE complaint_id = ?"
+            : "UPDATE complaints SET status = ?, resolution_remarks = ? WHERE complaint_id = ?";
+
+    try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+         java.sql.PreparedStatement ps = conn.prepareStatement(updateSql)) {
+
+        ps.setString(1, newStatus);
+        ps.setString(2, remarks);
+        if ("RESOLVED".equalsIgnoreCase(newStatus)) {
+            ps.setString(3, (userId != null && !userId.trim().isEmpty()) ? userId : roleId);
+            ps.setInt(4, complaintId);
+        } else {
+            ps.setInt(3, complaintId);
+        }
+
+        if (ps.executeUpdate() > 0) {
+            // Send notification if resolved
+            if ("RESOLVED".equalsIgnoreCase(newStatus)) {
+                String fetchSql = "SELECT student_id, is_anonymous, subject FROM complaints WHERE complaint_id = ?";
+                String notifySql = "INSERT INTO notifications (student_id, title, message, notification_type) VALUES (?, ?, ?, 'COMPLAINT_RESOLVED')";
+                try (java.sql.PreparedStatement fps = conn.prepareStatement(fetchSql)) {
+                    fps.setInt(1, complaintId);
+                    try (java.sql.ResultSet rs = fps.executeQuery()) {
+                        if (rs.next()) {
+                            String studentId = rs.getString("student_id");
+                            boolean isAnon = rs.getBoolean("is_anonymous");
+                            String subject = rs.getString("subject");
+                            try (java.sql.PreparedStatement nps = conn.prepareStatement(notifySql)) {
+                                if (isAnon || studentId == null) {
+                                    nps.setNull(1, java.sql.Types.VARCHAR);
+                                } else {
+                                    nps.setString(1, studentId);
+                                }
+                                nps.setString(2, "Complaint Resolved (#" + complaintId + ")");
+                                nps.setString(3, "Complaint '" + subject + "' has been resolved. Remarks: " + remarks);
+                                nps.executeUpdate();
+                            }
+                        }
+                    }
+                }
+            }
+            txtRemarks.setText("");
+            refreshTable();
+            JOptionPane.showMessageDialog(this, "Complaint updated successfully.");
+        }
     } catch (SQLException ex) {
         JOptionPane.showMessageDialog(this, "Database error: " + ex.getMessage(),
                 "Error", JOptionPane.ERROR_MESSAGE);
-    }
-}
-
-private void refreshTable() {
-    try {
-        String status = (cmbFilterStatus.getSelectedItem() != null)
-                ? cmbFilterStatus.getSelectedItem().toString()
-                : "ALL";
-        String block = (txtFilterBlock.getText() != null) ? txtFilterBlock.getText().trim() : "";
-        List<MaintenanceTicket> tickets = service.getRepairQueue(status, block);
-
-        tableModel.setRowCount(0);
-        if (tickets != null) {
-            for (MaintenanceTicket t : tickets) {
-                if (t == null) {
-                    continue;
-                }
-                tableModel.addRow(new Object[]{
-                    t.getTicketId(), t.getStudentId(), t.getBlockName(), t.getRoomNo(),
-                    t.getPriority(), t.getStatus(), t.getDescription(), t.getRemarks()
-                });
-            }
-        }
-    } catch (SQLException ex) {
-        JOptionPane.showMessageDialog(this, "Could not load tickets: " + ex.getMessage(),
-                "Database Error", JOptionPane.ERROR_MESSAGE);
     }
 }
 
@@ -307,11 +358,11 @@ private void refreshTable() {
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblStaffRole;
+    private javax.swing.JPanel plnHeader;
+    private javax.swing.JLabel plnHeaderAD;
     private javax.swing.JTable tblQueue;
-    private javax.swing.JPanel topPanel;
     private javax.swing.JTextField txtFilterBlock;
     private javax.swing.JTextField txtRemarks;
     private javax.swing.JPanel updatePanel;

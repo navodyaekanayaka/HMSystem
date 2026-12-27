@@ -249,7 +249,9 @@ public class LoginFrame extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
 
-            if ("WARDEN".equalsIgnoreCase(role)) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
+                new AdminDashboardFrame().setVisible(true);
+            } else if ("WARDEN".equalsIgnoreCase(role)) {
                 new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
             } else if ("STAFF".equalsIgnoreCase(role)) {
                 new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);
@@ -264,8 +266,10 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void btnSignUpActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignUpActionPerformed
-        new SignUpFrame().setVisible(true);
-        this.dispose();
+            SignUpFrame signUp = new SignUpFrame();
+            signUp.setLocationRelativeTo(this); // opens in the exact same spot
+            signUp.setVisible(true);
+            this.dispose();
     }//GEN-LAST:event_btnSignUpActionPerformed
 
     private void chkShowPasswordActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPasswordActionPerformed
