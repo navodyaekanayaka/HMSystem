@@ -215,24 +215,30 @@ setLocationRelativeTo(null);
         loadAvailableRoomsForStudent(stuId);
     }
     }//GEN-LAST:event_btnRefreshActionPerformed
-            private void loadBeds() {
+        private void loadBeds() {
         cmbBedNumber.removeAllItems();
         Object selected = cmbRoomNumber.getSelectedItem();
         if (selected == null) {
             return;
         }
-        try {
-            com.hostel.service.RoomAllocationService service =
-                    new com.hostel.service.RoomAllocationService();
-            String roomNo = selected.toString();
+        String roomNo = selected.toString();
+        String sql = "SELECT bed_number FROM beds "
+                   + "WHERE room_no = ? AND status = 'AVAILABLE' "
+                   + "ORDER BY bed_number";
 
-            int totalBeds = 0;
-            for (com.hostel.model.SharedRoom r : service.getAllRooms()) {
-                if (r.getRoomNo().equals(roomNo)) {
-                    totalBeds = r.getTotalBeds();
-                    break;
+        try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+             java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, roomNo);
+            try (java.sql.ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    cmbBedNumber.addItem(String.valueOf(rs.getInt("bed_number")));
                 }
             }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to load available beds: " + ex.getMessage());
+        }
+    }
 
     private void loadAvailableRoomsForStudent(String studentId) {
     if (studentId == null || studentId.trim().isEmpty()) {
@@ -326,33 +332,42 @@ setLocationRelativeTo(null);
 
     private void btnAllocateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAllocateActionPerformed
     String studentId = txtStudentId.getText().trim();
-    String roomNo = txtRoomNumber.getText().trim();
-    String bedNo = txtBedNumber.getText().trim();
+        Object selectedRoom = cmbRoomNumber.getSelectedItem();
+        Object selectedBed = cmbBedNumber.getSelectedItem();
 
-    try {
-        boolean ok = new com.hostel.service.RoomAllocationService()
-                .allocateStudentToRoom(
-                        studentId,
-                        roomNo,
-                        bedNo,
-                        java.time.LocalDate.parse(txtCheckIn.getText().trim()),
-                        java.time.LocalDate.parse(txtCheckout.getText().trim()));
-
-        if (ok) {
-            // Also update users.hostel_id from the selected room's hostel_id
-            updateStudentHostelFromRoom(studentId, roomNo);
-            javax.swing.JOptionPane.showMessageDialog(this, "Hostel, room, and bed allocated successfully!");
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Allocation failed.");
+        if (studentId.isEmpty() || selectedRoom == null || selectedBed == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please enter a Student ID and select an available Room and Bed.");
+            return;
         }
-        loadRooms();
 
-    } catch (java.time.format.DateTimeParseException e) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
-    }
+        String roomNo = selectedRoom.toString();
+        String bedNo = selectedBed.toString();
+
+        try {
+            boolean ok = new com.hostel.service.RoomAllocationService()
+                    .allocateStudentToRoom(
+                            studentId,
+                            roomNo,
+                            bedNo,
+                            java.time.LocalDate.parse(txtCheckIn.getText().trim()),
+                            java.time.LocalDate.parse(txtCheckout.getText().trim()));
+
+            if (ok) {
+                updateStudentHostelFromRoom(studentId, roomNo);
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Hostel, room, and bed allocated successfully!");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Allocation failed.");
+            }
+            loadRooms();
+
+        } catch (java.time.format.DateTimeParseException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+        }
     }//GEN-LAST:event_btnAllocateActionPerformed
 
     private void btnHistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistoryActionPerformed
