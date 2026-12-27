@@ -17,6 +17,7 @@ public class RoomManagementFrame extends javax.swing.JFrame {
      */
     public RoomManagementFrame() {
         initComponents();
+        cmbRoomNumber.addActionListener(e -> loadBeds());
         loadRooms();
         setTitle("Room Allocation");
         setLocationRelativeTo(null);
@@ -74,17 +75,17 @@ setLocationRelativeTo(null);
         jLabel1 = new javax.swing.JLabel();
         txtStudentId = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
-        txtRoomNumber = new javax.swing.JTextField();
         btnAllocate = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        txtBedNumber = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtCheckIn = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         txtCheckout = new javax.swing.JTextField();
         btnRelease = new javax.swing.JButton();
         btnHistory = new javax.swing.JButton();
+        cmbRoomNumber = new javax.swing.JComboBox<>();
+        cmbBedNumber = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -129,6 +130,10 @@ setLocationRelativeTo(null);
         btnHistory.setText("History");
         btnHistory.addActionListener(this::btnHistoryActionPerformed);
 
+        cmbRoomNumber.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbBedNumber.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -156,10 +161,10 @@ setLocationRelativeTo(null);
                         .addGap(34, 34, 34)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtStudentId, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)
-                            .addComponent(txtRoomNumber, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtBedNumber, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtCheckIn, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCheckout, javax.swing.GroupLayout.Alignment.LEADING))))
+                            .addComponent(txtCheckout, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbRoomNumber, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbBedNumber, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(198, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -171,13 +176,13 @@ setLocationRelativeTo(null);
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtStudentId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel2)
-                    .addComponent(txtRoomNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbRoomNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(txtBedNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbBedNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -210,6 +215,24 @@ setLocationRelativeTo(null);
         loadAvailableRoomsForStudent(stuId);
     }
     }//GEN-LAST:event_btnRefreshActionPerformed
+            private void loadBeds() {
+        cmbBedNumber.removeAllItems();
+        Object selected = cmbRoomNumber.getSelectedItem();
+        if (selected == null) {
+            return;
+        }
+        try {
+            com.hostel.service.RoomAllocationService service =
+                    new com.hostel.service.RoomAllocationService();
+            String roomNo = selected.toString();
+
+            int totalBeds = 0;
+            for (com.hostel.model.SharedRoom r : service.getAllRooms()) {
+                if (r.getRoomNo().equals(roomNo)) {
+                    totalBeds = r.getTotalBeds();
+                    break;
+                }
+            }
 
     private void loadAvailableRoomsForStudent(String studentId) {
     if (studentId == null || studentId.trim().isEmpty()) {
@@ -263,11 +286,16 @@ setLocationRelativeTo(null);
                     new javax.swing.table.DefaultTableModel(
                             new Object[]{"Room No", "Total Beds", "Occupied", "Status"}, 0);
 
+            cmbRoomNumber.removeAllItems();
+
             for (com.hostel.model.SharedRoom r :
                     new com.hostel.service.RoomAllocationService().getAllRooms()) {
                 model.addRow(new Object[]{
                     r.getRoomNo(), r.getTotalBeds(), r.getOccupiedBeds(), r.getStatus()
                 });
+                if (r.hasAvailableBed()) {
+                    cmbRoomNumber.addItem(r.getRoomNo());
+                }
             }
             tblRooms.setModel(model);
 
@@ -397,6 +425,8 @@ try {
     private javax.swing.JButton btnHistory;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnRelease;
+    private javax.swing.JComboBox<String> cmbBedNumber;
+    private javax.swing.JComboBox<String> cmbRoomNumber;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -404,10 +434,8 @@ try {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblRooms;
-    private javax.swing.JTextField txtBedNumber;
     private javax.swing.JTextField txtCheckIn;
     private javax.swing.JTextField txtCheckout;
-    private javax.swing.JTextField txtRoomNumber;
     private javax.swing.JTextField txtStudentId;
     // End of variables declaration//GEN-END:variables
 }
