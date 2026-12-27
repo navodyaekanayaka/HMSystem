@@ -48,10 +48,10 @@
                       <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="1" max="-2" attributes="0">
                           <Component id="txtStudentId" alignment="0" pref="202" max="32767" attributes="0"/>
-                          <Component id="txtRoomNumber" alignment="0" max="32767" attributes="0"/>
-                          <Component id="txtBedNumber" alignment="0" max="32767" attributes="0"/>
                           <Component id="txtCheckIn" alignment="0" max="32767" attributes="0"/>
                           <Component id="txtCheckout" alignment="0" max="32767" attributes="0"/>
+                          <Component id="cmbRoomNumber" alignment="0" max="32767" attributes="0"/>
+                          <Component id="cmbBedNumber" alignment="0" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -69,14 +69,14 @@
                   <Component id="txtStudentId" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtRoomNumber" alignment="3" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbRoomNumber" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabel3" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="txtBedNumber" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbBedNumber" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
@@ -137,8 +137,6 @@
         <Property name="text" type="java.lang.String" value="Room Number"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="txtRoomNumber">
-    </Component>
     <Component class="javax.swing.JButton" name="btnAllocate">
       <Properties>
         <Property name="text" type="java.lang.String" value="Allocate"/>
@@ -159,8 +157,6 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Bed Number (B1)"/>
       </Properties>
-    </Component>
-    <Component class="javax.swing.JTextField" name="txtBedNumber">
     </Component>
     <Component class="javax.swing.JLabel" name="jLabel4">
       <Properties>
@@ -197,6 +193,36 @@
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnHistoryActionPerformed"/>
       </Events>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbRoomNumber">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="4">
+            <StringItem index="0" value="Item 1"/>
+            <StringItem index="1" value="Item 2"/>
+            <StringItem index="2" value="Item 3"/>
+            <StringItem index="3" value="Item 4"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="cmbBedNumber">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="4">
+            <StringItem index="0" value="Item 1"/>
+            <StringItem index="1" value="Item 2"/>
+            <StringItem index="2" value="Item 3"/>
+            <StringItem index="3" value="Item 4"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
     </Component>
   </SubComponents>
 </Form>
