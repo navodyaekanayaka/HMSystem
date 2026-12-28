@@ -77,31 +77,40 @@ private void updateTemplateHint() {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Send Notification / Announcement");
+        setBackground(new java.awt.Color(102, 0, 0));
         setResizable(false);
 
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Notification Type:");
 
         cmbType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "GENERAL_NOTICE", "GATE_TIME_EXTENDED", "FEE_DUE_REMINDER" }));
         cmbType.addActionListener(this::cmbTypeActionPerformed);
 
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Recipient:");
 
         cmbRecipient.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "All Students (Broadcast)", "Specific Student ID" }));
         cmbRecipient.addActionListener(this::cmbRecipientActionPerformed);
 
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Student ID:");
 
+        jLable4.setForeground(new java.awt.Color(255, 255, 255));
         jLable4.setText("Title:");
 
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Effective / Due Date:");
 
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("New Closing Time / Amount:");
 
+        jLabel6.setForeground(new java.awt.Color(255, 255, 255));
         jLabel6.setText("Reason / Details:");
 
-        btnSend.setBackground(new java.awt.Color(45, 65, 100));
+        btnSend.setBackground(new java.awt.Color(255, 153, 0));
         btnSend.setForeground(new java.awt.Color(255, 255, 255));
         btnSend.setText("Send Notification");
+        getContentPane().setBackground(new java.awt.Color(48, 0, 0));
         btnSend.addActionListener(this::btnSendActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
