@@ -75,6 +75,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton1 = new javax.swing.JButton();
         topPanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         lblRole = new javax.swing.JLabel();
@@ -83,10 +84,13 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnGateVisitor = new javax.swing.JButton();
         btnComplaints = new javax.swing.JButton();
         btnNotifications = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         kpiGrid = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         txtNotices = new javax.swing.JTextArea();
+
+        jButton1.setText("jButton1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Student Dashboard");
@@ -150,6 +154,12 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
         navPanel.add(btnNotifications);
 
+        jButton2.setBackground(new java.awt.Color(204, 0, 0));
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
+        jButton2.setText("LogOut");
+        jButton2.addActionListener(this::jButton2ActionPerformed);
+        navPanel.add(jButton2);
+
         getContentPane().add(navPanel, java.awt.BorderLayout.WEST);
 
         jPanel1.setBackground(new java.awt.Color(240, 244, 248));
@@ -194,6 +204,11 @@ public class StudentDashboardForm extends javax.swing.JFrame {
     private void btnNotificationsActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnNotificationsActionPerformed
         new StudentNotificationsFrame().setVisible(true);
     }//GEN-LAST:event_btnNotificationsActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+AuthHelper.logout(this);
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     
     private void loadOverview() {
@@ -255,6 +270,8 @@ private JPanel createKpiCard(String title, String value, Color accent) {
     private javax.swing.JButton btnGateVisitor;
     private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnOverview;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;

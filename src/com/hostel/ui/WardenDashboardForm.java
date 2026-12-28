@@ -64,6 +64,9 @@ public class WardenDashboardForm extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jButton1 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
+        jButton3 = new javax.swing.JButton();
         topPanel = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
@@ -76,6 +79,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnComplaints = new javax.swing.JButton();
         btnGenerateReport = new javax.swing.JButton();
         btnBedAllocation = new javax.swing.JButton();
+        jButton4 = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         pnlContent = new javax.swing.JPanel();
         pnlKpiGrid = new javax.swing.JPanel();
@@ -109,6 +113,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnClearStudentFilter = new javax.swing.JButton();
         tblStudent = new javax.swing.JScrollPane();
         tblStudents = new javax.swing.JTable();
+
+        jButton1.setText("jButton1");
+
+        jButton2.setText("jButton2");
+
+        jButton3.setText("jButton3");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Warden Dashboard");
@@ -208,6 +218,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnBedAllocation.addActionListener(this::btnBedAllocationActionPerformed);
         navPanel.add(btnBedAllocation);
 
+        jButton4.setBackground(new java.awt.Color(204, 0, 51));
+        jButton4.setForeground(new java.awt.Color(255, 255, 255));
+        jButton4.setText("LogOUt");
+        jButton4.addActionListener(this::jButton4ActionPerformed);
+        navPanel.add(jButton4);
+
         getContentPane().add(navPanel, java.awt.BorderLayout.LINE_START);
 
         jPanel1.setLayout(new java.awt.BorderLayout());
@@ -237,12 +253,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlOccupancyVal.setLayout(pnlOccupancyValLayout);
         pnlOccupancyValLayout.setHorizontalGroup(
             pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 172, Short.MAX_VALUE)
+            .addGap(0, 193, Short.MAX_VALUE)
             .addGroup(pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(pnlOccupancyValLayout.createSequentialGroup()
-                    .addGap(0, 86, Short.MAX_VALUE)
+                    .addGap(0, 96, Short.MAX_VALUE)
                     .addComponent(lblOccupancyVal)
-                    .addGap(0, 86, Short.MAX_VALUE)))
+                    .addGap(0, 97, Short.MAX_VALUE)))
         );
         pnlOccupancyValLayout.setVerticalGroup(
             pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,7 +291,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
             pnlStudentsValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlStudentsValLayout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(lblStudentsVal, javax.swing.GroupLayout.DEFAULT_SIZE, 160, Short.MAX_VALUE)
+                .addComponent(lblStudentsVal, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
                 .addContainerGap())
         );
         pnlStudentsValLayout.setVerticalGroup(
@@ -302,12 +318,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlRevenueVal.setLayout(pnlRevenueValLayout);
         pnlRevenueValLayout.setHorizontalGroup(
             pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 172, Short.MAX_VALUE)
+            .addGap(0, 193, Short.MAX_VALUE)
             .addGroup(pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(pnlRevenueValLayout.createSequentialGroup()
-                    .addGap(0, 54, Short.MAX_VALUE)
+                    .addGap(0, 65, Short.MAX_VALUE)
                     .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 55, Short.MAX_VALUE)))
+                    .addGap(0, 65, Short.MAX_VALUE)))
         );
         pnlRevenueValLayout.setVerticalGroup(
             pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -338,12 +354,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlOverdueVal.setLayout(pnlOverdueValLayout);
         pnlOverdueValLayout.setHorizontalGroup(
             pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 172, Short.MAX_VALUE)
+            .addGap(0, 193, Short.MAX_VALUE)
             .addGroup(pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(pnlOverdueValLayout.createSequentialGroup()
-                    .addGap(0, 54, Short.MAX_VALUE)
+                    .addGap(0, 65, Short.MAX_VALUE)
                     .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 55, Short.MAX_VALUE)))
+                    .addGap(0, 65, Short.MAX_VALUE)))
         );
         pnlOverdueValLayout.setVerticalGroup(
             pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -548,6 +564,11 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         new RoomInventoryFrame().setVisible(true);
     }//GEN-LAST:event_btnBedAllocationActionPerformed
 
+    private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
+AuthHelper.logout(this);
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton4ActionPerformed
+
     
     private void loadOverview() {
     loadKpis();
@@ -658,6 +679,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     private javax.swing.JButton btnRoomAllocation;
     private javax.swing.JComboBox<String> cmbStudentFacultyFilter;
     private javax.swing.JComboBox<String> cmbStudentHostelFilter;
+    private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
+    private javax.swing.JButton jButton4;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel7;

@@ -265,6 +265,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnClearStudentFilter = new javax.swing.JButton();
         tblStudent = new javax.swing.JScrollPane();
         tblStudents = new javax.swing.JTable();
+        btnLogOut = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Admin Dashboard");
@@ -847,6 +848,11 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
 
         pnlContent.add(tabMain, java.awt.BorderLayout.PAGE_END);
 
+        btnLogOut.setBackground(new java.awt.Color(204, 0, 0));
+        btnLogOut.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogOut.setText("Logout");
+        btnLogOut.addActionListener(this::btnLogOutActionPerformed);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -861,6 +867,10 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnlContent, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -870,6 +880,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(plnSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(pnlContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(btnLogOut)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -992,6 +1004,11 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         new RoomInventoryFrame().setVisible(true);
     }//GEN-LAST:event_btnBedAllocationActionPerformed
 
+    private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
+        AuthHelper.logout(this);
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLogOutActionPerformed
+
     
     /**
      * @param args the command line arguments
@@ -1030,6 +1047,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
     private javax.swing.JButton btnFilterWarden;
     private javax.swing.JButton btnGatePass;
     private javax.swing.JButton btnHostels;
+    private javax.swing.JButton btnLogOut;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnNotifications;
     private javax.swing.JButton btnOverView;
