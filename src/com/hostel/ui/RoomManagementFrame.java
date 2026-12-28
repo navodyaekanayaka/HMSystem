@@ -31,7 +31,8 @@ public class RoomManagementFrame extends javax.swing.JFrame {
         tblRooms.setRowHeight(26);
         tblRooms.getTableHeader().setFont(
         new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-        java.awt.Color navy = new java.awt.Color(25, 55, 109);
+        java.awt.Color navy = new java.awt.Color(48,0,0
+        );
 
 javax.swing.JLabel title = new javax.swing.JLabel("Room Allocation", javax.swing.SwingConstants.CENTER);
 title.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
@@ -40,11 +41,6 @@ title.setOpaque(true);
 title.setBackground(navy);
 title.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 0, 14, 0));
 
-btnRefresh.setBackground(new java.awt.Color(21, 101, 192));
-btnRefresh.setForeground(java.awt.Color.WHITE);
-btnHistory.setBackground(new java.awt.Color(239, 108, 0));
-btnHistory.setForeground(java.awt.Color.WHITE);
-
 javax.swing.table.DefaultTableCellRenderer header = new javax.swing.table.DefaultTableCellRenderer();
 header.setBackground(navy);
 header.setForeground(java.awt.Color.WHITE);
@@ -52,7 +48,7 @@ header.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 tblRooms.getTableHeader().setDefaultRenderer(header);
 
 java.awt.Container form = getContentPane();
-form.setBackground(new java.awt.Color(240, 244, 250));
+form.setBackground(new java.awt.Color(48,0,0));
 javax.swing.JPanel page = new javax.swing.JPanel(new java.awt.BorderLayout());
 page.add(title, java.awt.BorderLayout.NORTH);
 page.add(form, java.awt.BorderLayout.CENTER);
@@ -102,24 +98,32 @@ setLocationRelativeTo(null);
         ));
         jScrollPane1.setViewportView(tblRooms);
 
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Student ID");
 
         txtStudentId.addActionListener(this::txtStudentIdActionPerformed);
 
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Room Number");
 
         btnAllocate.setText("Allocate");
         btnAllocate.addActionListener(this::btnAllocateActionPerformed);
 
+        btnRefresh.setBackground(new java.awt.Color(0, 51, 153));
+        btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
 
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Bed Number (B1)");
 
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Check-in (YYYY-MM-DD)");
 
         txtCheckIn.addActionListener(this::txtCheckInActionPerformed);
 
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Checkout (YYYY-MM-DD)");
 
         txtCheckout.addActionListener(this::txtCheckoutActionPerformed);
@@ -127,6 +131,8 @@ setLocationRelativeTo(null);
         btnRelease.setText("Release");
         btnRelease.addActionListener(this::btnReleaseActionPerformed);
 
+        btnHistory.setBackground(new java.awt.Color(255, 102, 0));
+        btnHistory.setForeground(new java.awt.Color(255, 255, 255));
         btnHistory.setText("History");
         btnHistory.addActionListener(this::btnHistoryActionPerformed);
 
@@ -155,9 +161,9 @@ setLocationRelativeTo(null);
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(34, 34, 34)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtStudentId, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)
@@ -170,15 +176,15 @@ setLocationRelativeTo(null);
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtStudentId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel2)
-                    .addComponent(cmbRoomNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cmbRoomNumber)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
@@ -197,7 +203,7 @@ setLocationRelativeTo(null);
                     .addComponent(btnRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRelease)
                     .addComponent(btnHistory))
-                .addGap(0, 39, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
