@@ -109,7 +109,7 @@ private void showSelectedDetails() {
         setTitle("Notifications");
         setPreferredSize(new java.awt.Dimension(1050, 640));
 
-        jPanel1.setBackground(new java.awt.Color(22, 36, 62));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setPreferredSize(new java.awt.Dimension(194, 54));
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -117,6 +117,8 @@ private void showSelectedDetails() {
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel1.setText("Notifications & Announcements");
 
+        btnRefresh.setBackground(new java.awt.Color(51, 51, 51));
+        btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
