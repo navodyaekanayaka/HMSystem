@@ -139,7 +139,7 @@ public class FeeBillingForm extends javax.swing.JFrame {
         setTitle("University Hostel System - Monthly Welfare Fees & Billing");
         setPreferredSize(new java.awt.Dimension(1050, 750));
 
-        topPanel.setBackground(new java.awt.Color(30, 58, 95));
+        topPanel.setBackground(new java.awt.Color(48, 0, 0));
         topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 18, 12, 18));
         topPanel.setLayout(new java.awt.BorderLayout());
 
@@ -202,7 +202,7 @@ public class FeeBillingForm extends javax.swing.JFrame {
 
         cmbBillingMonth.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "2026-12", "2027-01", "2027-02", "2027-03", "2027-04", "2027-05", "2026-11", "2026-10" }));
 
-        btnGenerateBill.setBackground(new java.awt.Color(30, 115, 190));
+        btnGenerateBill.setBackground(new java.awt.Color(255, 182, 12));
         btnGenerateBill.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnGenerateBill.setForeground(new java.awt.Color(255, 255, 255));
         btnGenerateBill.setText("+ Generate Bill");

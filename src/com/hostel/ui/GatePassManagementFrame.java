@@ -141,7 +141,7 @@ private void exportTableToCSV(javax.swing.JTable table, String defaultFileName) 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Gate Pass & Visitor Logs");
 
-        jPanel1.setBackground(new java.awt.Color(22, 36, 62));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N

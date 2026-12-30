@@ -105,7 +105,7 @@ private void toggleStudentFields() {
         setBackground(new java.awt.Color(240, 244, 248));
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(22, 36, 62));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
@@ -165,14 +165,14 @@ private void toggleStudentFields() {
         jLabel9.setForeground(new java.awt.Color(90, 98, 100));
         jLabel9.setText("Reg No ");
 
-        btnRegister.setBackground(new java.awt.Color(30, 115, 190));
+        btnRegister.setBackground(new java.awt.Color(255, 207, 11));
         btnRegister.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnRegister.setForeground(new java.awt.Color(255, 255, 255));
         btnRegister.setText("Create Account");
         btnRegister.setFocusPainted(false);
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
-        btnBackToLogin.setBackground(new java.awt.Color(48, 69, 108));
+        btnBackToLogin.setBackground(new java.awt.Color(51, 51, 51));
         btnBackToLogin.setFont(new java.awt.Font("Segoe UI", 1, 13)); // NOI18N
         btnBackToLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnBackToLogin.setText("Back to Login");

@@ -136,15 +136,21 @@ public class UserManagementForm extends javax.swing.JFrame {
         ));
         jScrollPane1.setViewportView(tblUsers);
 
+        btnEdit.setBackground(new java.awt.Color(255, 51, 51));
         btnEdit.setText("Edit User");
         btnEdit.addActionListener(this::btnEditActionPerformed);
 
+        btnDeactivate.setBackground(new java.awt.Color(0, 153, 153));
         btnDeactivate.setText("Deactivate");
         btnDeactivate.addActionListener(this::btnDeactivateActionPerformed);
 
+        btnRefresh.setBackground(new java.awt.Color(51, 51, 51));
+        btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
 
+        btnAdd.setBackground(new java.awt.Color(255, 204, 0));
+        btnAdd.setForeground(new java.awt.Color(255, 255, 255));
         btnAdd.setText("Add User");
         btnAdd.addActionListener(this::btnAddActionPerformed);
 

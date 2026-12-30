@@ -234,7 +234,7 @@ private void exportToCsv() {
         cmbStatusFilter.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "ALL", "PENDING", "IN_PROGRESS", "RESOLVED" }));
         cmbStatusFilter.addActionListener(this::cmbStatusFilterActionPerformed);
 
-        btnRefresh.setBackground(new java.awt.Color(100, 116, 139));
+        btnRefresh.setBackground(new java.awt.Color(51, 51, 51));
         btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);

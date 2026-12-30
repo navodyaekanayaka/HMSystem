@@ -93,7 +93,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1050, 640));
         setResizable(false);
 
-        topPanel.setBackground(new java.awt.Color(22, 36, 62));
+        topPanel.setBackground(new java.awt.Color(48, 0, 0));
         topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
         topPanel.setLayout(new java.awt.BorderLayout());
 
@@ -109,12 +109,12 @@ public class StudentDashboardForm extends javax.swing.JFrame {
 
         getContentPane().add(topPanel, java.awt.BorderLayout.PAGE_START);
 
-        navPanel.setBackground(new java.awt.Color(30, 48, 80));
+        navPanel.setBackground(new java.awt.Color(48, 0, 0));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
         navPanel.setLayout(new java.awt.GridLayout(4, 1, 0, 12));
 
-        btnOverview.setBackground(new java.awt.Color(48, 69, 108));
+        btnOverview.setBackground(new java.awt.Color(43, 0, 0));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnOverview.setForeground(new java.awt.Color(255, 255, 255));
         btnOverview.setText("My Overview");
@@ -123,7 +123,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnOverview.addActionListener(this::btnOverviewActionPerformed);
         navPanel.add(btnOverview);
 
-        btnGateVisitor.setBackground(new java.awt.Color(48, 69, 108));
+        btnGateVisitor.setBackground(new java.awt.Color(43, 0, 0));
         btnGateVisitor.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnGateVisitor.setForeground(new java.awt.Color(255, 255, 255));
         btnGateVisitor.setText("Gate Pass / Visitor");
@@ -132,7 +132,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnGateVisitor.addActionListener(this::btnGateVisitorActionPerformed);
         navPanel.add(btnGateVisitor);
 
-        btnComplaints.setBackground(new java.awt.Color(48, 69, 108));
+        btnComplaints.setBackground(new java.awt.Color(43, 0, 0));
         btnComplaints.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnComplaints.setForeground(new java.awt.Color(255, 255, 255));
         btnComplaints.setText("Submit Complaint");
@@ -141,7 +141,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         btnComplaints.addActionListener(this::btnComplaintsActionPerformed);
         navPanel.add(btnComplaints);
 
-        btnNotifications.setBackground(new java.awt.Color(48, 69, 108));
+        btnNotifications.setBackground(new java.awt.Color(43, 0, 0));
         btnNotifications.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
         btnNotifications.setText("Notifications");
