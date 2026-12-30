@@ -115,7 +115,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         setPreferredSize(new java.awt.Dimension(1100, 680));
         setResizable(false);
 
-        topPanel.setBackground(new java.awt.Color(22, 36, 62));
+        topPanel.setBackground(new java.awt.Color(48, 0, 0));
         topPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
         topPanel.setLayout(new java.awt.BorderLayout());
 
@@ -131,12 +131,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
 
         getContentPane().add(topPanel, java.awt.BorderLayout.PAGE_START);
 
-        navPanel.setBackground(new java.awt.Color(30, 48, 80));
+        navPanel.setBackground(new java.awt.Color(48, 0, 0));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
         navPanel.setLayout(new java.awt.GridLayout(8, 1, 0, 12));
 
-        btnOverview.setBackground(new java.awt.Color(48, 69, 108));
+        btnOverview.setBackground(new java.awt.Color(48, 0, 0));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnOverview.setForeground(new java.awt.Color(255, 255, 255));
         btnOverview.setText("Overview");
@@ -145,7 +145,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnOverview.addActionListener(this::btnOverviewActionPerformed);
         navPanel.add(btnOverview);
 
-        btnRoomAllocation.setBackground(new java.awt.Color(48, 69, 108));
+        btnRoomAllocation.setBackground(new java.awt.Color(48, 0, 0));
         btnRoomAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnRoomAllocation.setForeground(new java.awt.Color(255, 255, 255));
         btnRoomAllocation.setText("Room Allocation");
@@ -154,7 +154,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnRoomAllocation.addActionListener(this::btnRoomAllocationActionPerformed);
         navPanel.add(btnRoomAllocation);
 
-        btnFeeBilling.setBackground(new java.awt.Color(48, 69, 108));
+        btnFeeBilling.setBackground(new java.awt.Color(48, 0, 0));
         btnFeeBilling.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnFeeBilling.setForeground(new java.awt.Color(255, 255, 255));
         btnFeeBilling.setText("Fee Billing & Payments");
@@ -163,7 +163,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnFeeBilling.addActionListener(this::btnFeeBillingActionPerformed);
         navPanel.add(btnFeeBilling);
 
-        btnGatePass.setBackground(new java.awt.Color(48, 69, 108));
+        btnGatePass.setBackground(new java.awt.Color(48, 0, 0));
         btnGatePass.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnGatePass.setForeground(new java.awt.Color(255, 255, 255));
         btnGatePass.setText("Gate Pass & Logs");
@@ -172,7 +172,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnGatePass.addActionListener(this::btnGatePassActionPerformed);
         navPanel.add(btnGatePass);
 
-        btnNotifications.setBackground(new java.awt.Color(48, 69, 108));
+        btnNotifications.setBackground(new java.awt.Color(48, 0, 0));
         btnNotifications.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnNotifications.setForeground(new java.awt.Color(255, 255, 255));
         btnNotifications.setText("Send Notifications");
@@ -181,7 +181,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnNotifications.addActionListener(this::btnNotificationsActionPerformed);
         navPanel.add(btnNotifications);
 
-        btnComplaints.setBackground(new java.awt.Color(48, 69, 108));
+        btnComplaints.setBackground(new java.awt.Color(48, 0, 0));
         btnComplaints.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnComplaints.setForeground(new java.awt.Color(255, 255, 255));
         btnComplaints.setText("Complaints");
@@ -190,7 +190,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnComplaints.addActionListener(this::btnComplaintsActionPerformed);
         navPanel.add(btnComplaints);
 
-        btnGenerateReport.setBackground(new java.awt.Color(48, 69, 108));
+        btnGenerateReport.setBackground(new java.awt.Color(48, 0, 0));
         btnGenerateReport.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnGenerateReport.setForeground(new java.awt.Color(255, 255, 255));
         btnGenerateReport.setText("Generate Report");
@@ -199,7 +199,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         btnGenerateReport.addActionListener(this::btnGenerateReportActionPerformed);
         navPanel.add(btnGenerateReport);
 
-        btnBedAllocation.setBackground(new java.awt.Color(48, 69, 108));
+        btnBedAllocation.setBackground(new java.awt.Color(48, 0, 0));
         btnBedAllocation.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         btnBedAllocation.setForeground(new java.awt.Color(255, 255, 255));
         btnBedAllocation.setText("Bed Allocation(Room)");

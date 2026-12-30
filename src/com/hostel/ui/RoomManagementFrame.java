@@ -107,10 +107,12 @@ setLocationRelativeTo(null);
         jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Room Number");
 
+        btnAllocate.setBackground(new java.awt.Color(0, 153, 153));
+        btnAllocate.setForeground(new java.awt.Color(255, 255, 255));
         btnAllocate.setText("Allocate");
         btnAllocate.addActionListener(this::btnAllocateActionPerformed);
 
-        btnRefresh.setBackground(new java.awt.Color(0, 51, 153));
+        btnRefresh.setBackground(new java.awt.Color(51, 51, 51));
         btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
@@ -128,10 +130,12 @@ setLocationRelativeTo(null);
 
         txtCheckout.addActionListener(this::txtCheckoutActionPerformed);
 
+        btnRelease.setBackground(new java.awt.Color(255, 51, 51));
+        btnRelease.setForeground(new java.awt.Color(255, 255, 255));
         btnRelease.setText("Release");
         btnRelease.addActionListener(this::btnReleaseActionPerformed);
 
-        btnHistory.setBackground(new java.awt.Color(255, 102, 0));
+        btnHistory.setBackground(new java.awt.Color(255, 179, 9));
         btnHistory.setForeground(new java.awt.Color(255, 255, 255));
         btnHistory.setText("History");
         btnHistory.addActionListener(this::btnHistoryActionPerformed);
