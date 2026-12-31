@@ -69,7 +69,7 @@ public class LoginFrame extends javax.swing.JFrame {
         setBackground(new java.awt.Color(255, 255, 255));
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(22, 36, 62));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 20, 14, 20));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
@@ -108,7 +108,7 @@ public class LoginFrame extends javax.swing.JFrame {
         });
         txtPassword.addActionListener(this::txtPasswordActionPerformed);
 
-        btnLogin.setBackground(new java.awt.Color(30, 115, 190));
+        btnLogin.setBackground(new java.awt.Color(255, 188, 23));
         btnLogin.setForeground(new java.awt.Color(255, 255, 255));
         btnLogin.setText("Login");
         btnLogin.addActionListener(this::btnLoginActionPerformed);
@@ -249,7 +249,9 @@ public class LoginFrame extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Welcome, " + fullName + " (" + roleId + ")!");
 
-            if ("WARDEN".equalsIgnoreCase(role)) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
+                new AdminDashboardFrame().setVisible(true);
+            } else if ("WARDEN".equalsIgnoreCase(role)) {
                 new WardenDashboardForm(userId, roleId, hostelId).setVisible(true);
             } else if ("STAFF".equalsIgnoreCase(role)) {
                 new StaffMaintenanceDashboardForm(userId, roleId, hostelId).setVisible(true);

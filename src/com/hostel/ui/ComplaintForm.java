@@ -50,9 +50,10 @@ public class ComplaintForm extends javax.swing.JFrame {
         setBackground(new java.awt.Color(240, 242, 245));
         setPreferredSize(new java.awt.Dimension(620, 480));
 
-        jPanel1.setBackground(new java.awt.Color(15, 32, 65));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setLayout(new java.awt.BorderLayout());
 
+        jLabel1.setBackground(new java.awt.Color(48, 0, 0));
         jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Submit a Complaint");
@@ -84,13 +85,13 @@ public class ComplaintForm extends javax.swing.JFrame {
         lblHint.setForeground(new java.awt.Color(100, 116, 139));
         lblHint.setText("Non-anonymous complaints receive a notification once solved.");
 
-        btnSubmit.setBackground(new java.awt.Color(30, 115, 190));
+        btnSubmit.setBackground(new java.awt.Color(255, 204, 0));
         btnSubmit.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         btnSubmit.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmit.setText("Submit Complaint");
         btnSubmit.addActionListener(this::btnSubmitActionPerformed);
 
-        btnClear.setBackground(new java.awt.Color(48, 69, 108));
+        btnClear.setBackground(new java.awt.Color(51, 51, 51));
         btnClear.setForeground(new java.awt.Color(255, 255, 255));
         btnClear.setText("Reset / Clear");
         btnClear.addActionListener(this::btnClearActionPerformed);

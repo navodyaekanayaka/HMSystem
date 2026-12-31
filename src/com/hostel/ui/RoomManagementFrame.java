@@ -17,6 +17,7 @@ public class RoomManagementFrame extends javax.swing.JFrame {
      */
     public RoomManagementFrame() {
         initComponents();
+        cmbRoomNumber.addActionListener(e -> loadBeds());
         loadRooms();
         setTitle("Room Allocation");
         setLocationRelativeTo(null);
@@ -30,7 +31,8 @@ public class RoomManagementFrame extends javax.swing.JFrame {
         tblRooms.setRowHeight(26);
         tblRooms.getTableHeader().setFont(
         new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 13));
-        java.awt.Color navy = new java.awt.Color(25, 55, 109);
+        java.awt.Color navy = new java.awt.Color(48,0,0
+        );
 
 javax.swing.JLabel title = new javax.swing.JLabel("Room Allocation", javax.swing.SwingConstants.CENTER);
 title.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
@@ -39,11 +41,6 @@ title.setOpaque(true);
 title.setBackground(navy);
 title.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 0, 14, 0));
 
-btnRefresh.setBackground(new java.awt.Color(21, 101, 192));
-btnRefresh.setForeground(java.awt.Color.WHITE);
-btnHistory.setBackground(new java.awt.Color(239, 108, 0));
-btnHistory.setForeground(java.awt.Color.WHITE);
-
 javax.swing.table.DefaultTableCellRenderer header = new javax.swing.table.DefaultTableCellRenderer();
 header.setBackground(navy);
 header.setForeground(java.awt.Color.WHITE);
@@ -51,7 +48,7 @@ header.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 tblRooms.getTableHeader().setDefaultRenderer(header);
 
 java.awt.Container form = getContentPane();
-form.setBackground(new java.awt.Color(240, 244, 250));
+form.setBackground(new java.awt.Color(48,0,0));
 javax.swing.JPanel page = new javax.swing.JPanel(new java.awt.BorderLayout());
 page.add(title, java.awt.BorderLayout.NORTH);
 page.add(form, java.awt.BorderLayout.CENTER);
@@ -74,17 +71,17 @@ setLocationRelativeTo(null);
         jLabel1 = new javax.swing.JLabel();
         txtStudentId = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
-        txtRoomNumber = new javax.swing.JTextField();
         btnAllocate = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
         jLabel3 = new javax.swing.JLabel();
-        txtBedNumber = new javax.swing.JTextField();
         jLabel4 = new javax.swing.JLabel();
         txtCheckIn = new javax.swing.JTextField();
         jLabel5 = new javax.swing.JLabel();
         txtCheckout = new javax.swing.JTextField();
         btnRelease = new javax.swing.JButton();
         btnHistory = new javax.swing.JButton();
+        cmbRoomNumber = new javax.swing.JComboBox<>();
+        cmbBedNumber = new javax.swing.JComboBox<>();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
 
@@ -101,33 +98,51 @@ setLocationRelativeTo(null);
         ));
         jScrollPane1.setViewportView(tblRooms);
 
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Student ID");
 
         txtStudentId.addActionListener(this::txtStudentIdActionPerformed);
 
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
         jLabel2.setText("Room Number");
 
+        btnAllocate.setBackground(new java.awt.Color(0, 153, 153));
+        btnAllocate.setForeground(new java.awt.Color(255, 255, 255));
         btnAllocate.setText("Allocate");
         btnAllocate.addActionListener(this::btnAllocateActionPerformed);
 
+        btnRefresh.setBackground(new java.awt.Color(51, 51, 51));
+        btnRefresh.setForeground(new java.awt.Color(255, 255, 255));
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
 
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Bed Number (B1)");
 
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Check-in (YYYY-MM-DD)");
 
         txtCheckIn.addActionListener(this::txtCheckInActionPerformed);
 
+        jLabel5.setForeground(new java.awt.Color(255, 255, 255));
         jLabel5.setText("Checkout (YYYY-MM-DD)");
 
         txtCheckout.addActionListener(this::txtCheckoutActionPerformed);
 
+        btnRelease.setBackground(new java.awt.Color(255, 51, 51));
+        btnRelease.setForeground(new java.awt.Color(255, 255, 255));
         btnRelease.setText("Release");
         btnRelease.addActionListener(this::btnReleaseActionPerformed);
 
+        btnHistory.setBackground(new java.awt.Color(255, 179, 9));
+        btnHistory.setForeground(new java.awt.Color(255, 255, 255));
         btnHistory.setText("History");
         btnHistory.addActionListener(this::btnHistoryActionPerformed);
+
+        cmbRoomNumber.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        cmbBedNumber.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
@@ -150,34 +165,34 @@ setLocationRelativeTo(null);
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jLabel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(jLabel4, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(34, 34, 34)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txtStudentId, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.DEFAULT_SIZE, 202, Short.MAX_VALUE)
-                            .addComponent(txtRoomNumber, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtBedNumber, javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(txtCheckIn, javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtCheckout, javax.swing.GroupLayout.Alignment.LEADING))))
+                            .addComponent(txtCheckout, javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(cmbRoomNumber, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(cmbBedNumber, javax.swing.GroupLayout.Alignment.LEADING, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(198, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 117, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 163, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtStudentId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtRoomNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cmbRoomNumber)
+                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
-                    .addComponent(txtBedNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(cmbBedNumber, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -192,7 +207,7 @@ setLocationRelativeTo(null);
                     .addComponent(btnRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnRelease)
                     .addComponent(btnHistory))
-                .addGap(0, 39, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -210,6 +225,30 @@ setLocationRelativeTo(null);
         loadAvailableRoomsForStudent(stuId);
     }
     }//GEN-LAST:event_btnRefreshActionPerformed
+        private void loadBeds() {
+        cmbBedNumber.removeAllItems();
+        Object selected = cmbRoomNumber.getSelectedItem();
+        if (selected == null) {
+            return;
+        }
+        String roomNo = selected.toString();
+        String sql = "SELECT bed_number FROM beds "
+                   + "WHERE room_no = ? AND status = 'AVAILABLE' "
+                   + "ORDER BY bed_number";
+
+        try (java.sql.Connection conn = com.hostel.util.DBConnection.getConnection();
+             java.sql.PreparedStatement pst = conn.prepareStatement(sql)) {
+            pst.setString(1, roomNo);
+            try (java.sql.ResultSet rs = pst.executeQuery()) {
+                while (rs.next()) {
+                    cmbBedNumber.addItem(String.valueOf(rs.getInt("bed_number")));
+                }
+            }
+        } catch (java.sql.SQLException ex) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Failed to load available beds: " + ex.getMessage());
+        }
+    }
 
     private void loadAvailableRoomsForStudent(String studentId) {
     if (studentId == null || studentId.trim().isEmpty()) {
@@ -263,11 +302,16 @@ setLocationRelativeTo(null);
                     new javax.swing.table.DefaultTableModel(
                             new Object[]{"Room No", "Total Beds", "Occupied", "Status"}, 0);
 
+            cmbRoomNumber.removeAllItems();
+
             for (com.hostel.model.SharedRoom r :
                     new com.hostel.service.RoomAllocationService().getAllRooms()) {
                 model.addRow(new Object[]{
                     r.getRoomNo(), r.getTotalBeds(), r.getOccupiedBeds(), r.getStatus()
                 });
+                if (r.hasAvailableBed()) {
+                    cmbRoomNumber.addItem(r.getRoomNo());
+                }
             }
             tblRooms.setModel(model);
 
@@ -298,33 +342,42 @@ setLocationRelativeTo(null);
 
     private void btnAllocateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAllocateActionPerformed
     String studentId = txtStudentId.getText().trim();
-    String roomNo = txtRoomNumber.getText().trim();
-    String bedNo = txtBedNumber.getText().trim();
+        Object selectedRoom = cmbRoomNumber.getSelectedItem();
+        Object selectedBed = cmbBedNumber.getSelectedItem();
 
-    try {
-        boolean ok = new com.hostel.service.RoomAllocationService()
-                .allocateStudentToRoom(
-                        studentId,
-                        roomNo,
-                        bedNo,
-                        java.time.LocalDate.parse(txtCheckIn.getText().trim()),
-                        java.time.LocalDate.parse(txtCheckout.getText().trim()));
-
-        if (ok) {
-            // Also update users.hostel_id from the selected room's hostel_id
-            updateStudentHostelFromRoom(studentId, roomNo);
-            javax.swing.JOptionPane.showMessageDialog(this, "Hostel, room, and bed allocated successfully!");
-        } else {
-            javax.swing.JOptionPane.showMessageDialog(this, "Allocation failed.");
+        if (studentId.isEmpty() || selectedRoom == null || selectedBed == null) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Please enter a Student ID and select an available Room and Bed.");
+            return;
         }
-        loadRooms();
 
-    } catch (java.time.format.DateTimeParseException e) {
-        javax.swing.JOptionPane.showMessageDialog(this,
-                "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
-    } catch (Exception e) {
-        javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
-    }
+        String roomNo = selectedRoom.toString();
+        String bedNo = selectedBed.toString();
+
+        try {
+            boolean ok = new com.hostel.service.RoomAllocationService()
+                    .allocateStudentToRoom(
+                            studentId,
+                            roomNo,
+                            bedNo,
+                            java.time.LocalDate.parse(txtCheckIn.getText().trim()),
+                            java.time.LocalDate.parse(txtCheckout.getText().trim()));
+
+            if (ok) {
+                updateStudentHostelFromRoom(studentId, roomNo);
+                javax.swing.JOptionPane.showMessageDialog(this,
+                        "Hostel, room, and bed allocated successfully!");
+            } else {
+                javax.swing.JOptionPane.showMessageDialog(this, "Allocation failed.");
+            }
+            loadRooms();
+
+        } catch (java.time.format.DateTimeParseException e) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                    "Date format: YYYY-MM-DD (e.g. 2026-12-22)");
+        } catch (Exception e) {
+            javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
+        }
     }//GEN-LAST:event_btnAllocateActionPerformed
 
     private void btnHistoryActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHistoryActionPerformed
@@ -397,6 +450,8 @@ try {
     private javax.swing.JButton btnHistory;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JButton btnRelease;
+    private javax.swing.JComboBox<String> cmbBedNumber;
+    private javax.swing.JComboBox<String> cmbRoomNumber;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -404,10 +459,8 @@ try {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblRooms;
-    private javax.swing.JTextField txtBedNumber;
     private javax.swing.JTextField txtCheckIn;
     private javax.swing.JTextField txtCheckout;
-    private javax.swing.JTextField txtRoomNumber;
     private javax.swing.JTextField txtStudentId;
     // End of variables declaration//GEN-END:variables
 }
