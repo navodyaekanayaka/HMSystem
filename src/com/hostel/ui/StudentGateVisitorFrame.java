@@ -170,6 +170,8 @@ public class StudentGateVisitorFrame extends javax.swing.JFrame {
 
         jLabel10.setText("Exit Time (YYYY-MM-DD HH:MM)");
 
+        btnAddVisitor.setBackground(new java.awt.Color(0, 145, 148));
+        btnAddVisitor.setForeground(new java.awt.Color(255, 255, 255));
         btnAddVisitor.setText("Add Visitor");
         btnAddVisitor.addActionListener(this::btnAddVisitorActionPerformed);
 

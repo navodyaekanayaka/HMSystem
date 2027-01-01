@@ -230,9 +230,13 @@ private void exportTableToCSV(javax.swing.JTable table, String defaultFileName) 
         });
         JScrollPanel.setViewportView(tblVisitorLogs);
 
+        btnRefreshVisitor.setBackground(new java.awt.Color(48, 48, 48));
+        btnRefreshVisitor.setForeground(new java.awt.Color(255, 255, 255));
         btnRefreshVisitor.setText("Refresh");
         btnRefreshVisitor.addActionListener(this::btnRefreshVisitorActionPerformed);
 
+        btnExportVisitor.setBackground(new java.awt.Color(0, 145, 148));
+        btnExportVisitor.setForeground(new java.awt.Color(255, 255, 255));
         btnExportVisitor.setText("Export");
         btnExportVisitor.addActionListener(this::btnExportVisitorActionPerformed);
 
