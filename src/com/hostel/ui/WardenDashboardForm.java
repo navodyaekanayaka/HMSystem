@@ -122,7 +122,6 @@ public class WardenDashboardForm extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Warden Dashboard");
-        setPreferredSize(new java.awt.Dimension(1100, 680));
         setResizable(false);
 
         topPanel.setBackground(new java.awt.Color(48, 0, 0));
@@ -144,7 +143,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         navPanel.setBackground(new java.awt.Color(48, 0, 0));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
-        navPanel.setLayout(new java.awt.GridLayout(8, 1, 0, 12));
+        navPanel.setLayout(new java.awt.GridLayout(9, 1, 0, 12));
 
         btnOverview.setBackground(new java.awt.Color(48, 0, 0));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -220,7 +219,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
 
         jButton4.setBackground(new java.awt.Color(204, 0, 51));
         jButton4.setForeground(new java.awt.Color(255, 255, 255));
-        jButton4.setText("LogOUt");
+        jButton4.setText("LogOut");
         jButton4.addActionListener(this::jButton4ActionPerformed);
         navPanel.add(jButton4);
 
@@ -229,7 +228,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         jPanel1.setLayout(new java.awt.BorderLayout());
 
         pnlContent.setBackground(new java.awt.Color(240, 244, 248));
-        pnlContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
+        pnlContent.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         pnlContent.setLayout(new java.awt.BorderLayout());
 
         pnlKpiGrid.setOpaque(false);
@@ -237,7 +236,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlKpiGrid.setLayout(new java.awt.GridLayout(1, 5, 12, 12));
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel2.setForeground(new java.awt.Color(51, 51, 51));
         jPanel2.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -253,12 +252,12 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlOccupancyVal.setLayout(pnlOccupancyValLayout);
         pnlOccupancyValLayout.setHorizontalGroup(
             pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 193, Short.MAX_VALUE)
+            .addGap(0, 195, Short.MAX_VALUE)
             .addGroup(pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                 .addGroup(pnlOccupancyValLayout.createSequentialGroup()
-                    .addGap(0, 96, Short.MAX_VALUE)
+                    .addGap(0, 97, Short.MAX_VALUE)
                     .addComponent(lblOccupancyVal)
-                    .addGap(0, 97, Short.MAX_VALUE)))
+                    .addGap(0, 98, Short.MAX_VALUE)))
         );
         pnlOccupancyValLayout.setVerticalGroup(
             pnlOccupancyValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -275,7 +274,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlKpiGrid.add(jPanel2);
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel4.setForeground(new java.awt.Color(51, 51, 51));
         jPanel4.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -283,16 +282,14 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         lblStudentsTitle.setText("Total Students");
         jPanel4.add(lblStudentsTitle);
 
-        lblStudentsVal.setForeground(new java.awt.Color(90, 98, 110));
+        lblStudentsVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblStudentsVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlStudentsValLayout = new javax.swing.GroupLayout(pnlStudentsVal);
         pnlStudentsVal.setLayout(pnlStudentsValLayout);
         pnlStudentsValLayout.setHorizontalGroup(
             pnlStudentsValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlStudentsValLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(lblStudentsVal, javax.swing.GroupLayout.DEFAULT_SIZE, 181, Short.MAX_VALUE)
-                .addContainerGap())
+            .addComponent(lblStudentsVal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
         );
         pnlStudentsValLayout.setVerticalGroup(
             pnlStudentsValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -304,7 +301,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlKpiGrid.add(jPanel4);
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel5.setForeground(new java.awt.Color(51, 51, 51));
         jPanel5.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -312,27 +309,20 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         lblRevenueTitle.setText("Monthly Revenue");
         jPanel5.add(lblRevenueTitle);
 
-        lblRevenueVal.setForeground(new java.awt.Color(90, 98, 110));
+        lblRevenueVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblRevenueVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlRevenueValLayout = new javax.swing.GroupLayout(pnlRevenueVal);
         pnlRevenueVal.setLayout(pnlRevenueValLayout);
         pnlRevenueValLayout.setHorizontalGroup(
             pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 193, Short.MAX_VALUE)
-            .addGroup(pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnlRevenueValLayout.createSequentialGroup()
-                    .addGap(0, 65, Short.MAX_VALUE)
-                    .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 65, Short.MAX_VALUE)))
+            .addComponent(lblRevenueVal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
         );
         pnlRevenueValLayout.setVerticalGroup(
             pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 29, Short.MAX_VALUE)
-            .addGroup(pnlRevenueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnlRevenueValLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addGroup(pnlRevenueValLayout.createSequentialGroup()
+                .addComponent(lblRevenueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jPanel5.add(pnlRevenueVal);
@@ -340,7 +330,7 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         pnlKpiGrid.add(jPanel5);
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel6.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel6.setForeground(new java.awt.Color(51, 51, 51));
         jPanel6.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -348,27 +338,20 @@ public class WardenDashboardForm extends javax.swing.JFrame {
         lblOverdueTitle.setText("Overdue Payments");
         jPanel6.add(lblOverdueTitle);
 
-        lblOverdueVal.setForeground(new java.awt.Color(90, 98, 110));
+        lblOverdueVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblOverdueVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlOverdueValLayout = new javax.swing.GroupLayout(pnlOverdueVal);
         pnlOverdueVal.setLayout(pnlOverdueValLayout);
         pnlOverdueValLayout.setHorizontalGroup(
             pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 193, Short.MAX_VALUE)
-            .addGroup(pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnlOverdueValLayout.createSequentialGroup()
-                    .addGap(0, 65, Short.MAX_VALUE)
-                    .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 65, Short.MAX_VALUE)))
+            .addComponent(lblOverdueVal, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 195, Short.MAX_VALUE)
         );
         pnlOverdueValLayout.setVerticalGroup(
             pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 29, Short.MAX_VALUE)
-            .addGroup(pnlOverdueValLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(pnlOverdueValLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
+            .addGroup(pnlOverdueValLayout.createSequentialGroup()
+                .addComponent(lblOverdueVal, javax.swing.GroupLayout.PREFERRED_SIZE, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         jPanel6.add(pnlOverdueVal);

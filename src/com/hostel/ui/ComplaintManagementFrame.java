@@ -208,10 +208,9 @@ private void exportToCsv() {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("UniServe - Complaint Management");
         setBackground(new java.awt.Color(244, 246, 250));
-        setPreferredSize(new java.awt.Dimension(1050, 680));
         setResizable(false);
 
-        jPanel1.setBackground(new java.awt.Color(30, 41, 59));
+        jPanel1.setBackground(new java.awt.Color(48, 0, 0));
         jPanel1.setLayout(new java.awt.BorderLayout(5, 0));
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -239,7 +238,7 @@ private void exportToCsv() {
         btnRefresh.setText("Refresh");
         btnRefresh.addActionListener(this::btnRefreshActionPerformed);
 
-        btnExport.setBackground(new java.awt.Color(15, 118, 110));
+        btnExport.setBackground(new java.awt.Color(0, 153, 153));
         btnExport.setForeground(new java.awt.Color(255, 255, 255));
         btnExport.setText("Export to Excel (CSV)");
         btnExport.addActionListener(this::btnExportActionPerformed);

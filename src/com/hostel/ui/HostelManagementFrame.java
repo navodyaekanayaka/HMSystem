@@ -75,7 +75,6 @@ public class HostelManagementFrame extends javax.swing.JFrame {
         tblHostels = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(610, 390));
 
         jPanel1.setLayout(new java.awt.GridBagLayout());
 
@@ -138,6 +137,8 @@ public class HostelManagementFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(5, 5, 0, 0);
         jPanel1.add(txtWardenId, gridBagConstraints);
 
+        btnAddHostel.setBackground(new java.awt.Color(245, 182, 24));
+        btnAddHostel.setForeground(new java.awt.Color(255, 255, 255));
         btnAddHostel.setText("Add Hostel");
         btnAddHostel.addActionListener(this::btnAddHostelActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -147,6 +148,8 @@ public class HostelManagementFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(34, 12, 0, 0);
         jPanel1.add(btnAddHostel, gridBagConstraints);
 
+        btnAssignWarden.setBackground(new java.awt.Color(0, 145, 148));
+        btnAssignWarden.setForeground(new java.awt.Color(255, 255, 255));
         btnAssignWarden.setText("Assign Warden");
         btnAssignWarden.addActionListener(this::btnAssignWardenActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -157,6 +160,8 @@ public class HostelManagementFrame extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(34, 18, 0, 0);
         jPanel1.add(btnAssignWarden, gridBagConstraints);
 
+        btnRefreshHostels.setBackground(new java.awt.Color(48, 48, 48));
+        btnRefreshHostels.setForeground(new java.awt.Color(255, 255, 255));
         btnRefreshHostels.setText("Refresh");
         btnRefreshHostels.addActionListener(this::btnRefreshHostelsActionPerformed);
         gridBagConstraints = new java.awt.GridBagConstraints();

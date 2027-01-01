@@ -170,9 +170,13 @@ private void exportTableToCSV(javax.swing.JTable table, String defaultFileName) 
         });
         JScrollPane.setViewportView(tblLeaveLogs);
 
+        btnRefreshLeave.setBackground(new java.awt.Color(48, 48, 48));
+        btnRefreshLeave.setForeground(new java.awt.Color(255, 255, 255));
         btnRefreshLeave.setText("Refresh");
         btnRefreshLeave.addActionListener(this::btnRefreshLeaveActionPerformed);
 
+        btnExportGatePass.setBackground(new java.awt.Color(0, 145, 148));
+        btnExportGatePass.setForeground(new java.awt.Color(255, 255, 255));
         btnExportGatePass.setText("Export");
         btnExportGatePass.addActionListener(this::btnExportGatePassActionPerformed);
 

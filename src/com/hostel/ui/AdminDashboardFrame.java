@@ -208,6 +208,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnGatePass = new javax.swing.JButton();
         btnNotifications = new javax.swing.JButton();
         btnFeeBilling = new javax.swing.JButton();
+        btnLogOut = new javax.swing.JButton();
         pnlContent = new javax.swing.JPanel();
         pnlKpiGrid = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -265,7 +266,6 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnClearStudentFilter = new javax.swing.JButton();
         tblStudent = new javax.swing.JScrollPane();
         tblStudents = new javax.swing.JTable();
-        btnLogOut = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Hostel Management System - Admin Dashboard");
@@ -291,7 +291,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         plnSidebar.setBackground(new java.awt.Color(43, 0, 0));
         plnSidebar.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 10, 15, 10));
         plnSidebar.setPreferredSize(new java.awt.Dimension(210, 580));
-        plnSidebar.setLayout(new java.awt.GridLayout(11, 0, 1, 12));
+        plnSidebar.setLayout(new java.awt.GridLayout(12, 0, 1, 12));
 
         btnOverView.setBackground(new java.awt.Color(43, 0, 0));
         btnOverView.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -407,6 +407,12 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         btnFeeBilling.addActionListener(this::btnFeeBillingActionPerformed);
         plnSidebar.add(btnFeeBilling);
 
+        btnLogOut.setBackground(new java.awt.Color(204, 0, 0));
+        btnLogOut.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogOut.setText("LogOut");
+        btnLogOut.addActionListener(this::btnLogOutActionPerformed);
+        plnSidebar.add(btnLogOut);
+
         pnlContent.setBackground(new java.awt.Color(240, 244, 248));
         pnlContent.setBorder(javax.swing.BorderFactory.createEmptyBorder(16, 16, 16, 16));
         pnlContent.setLayout(new java.awt.BorderLayout());
@@ -416,7 +422,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         pnlKpiGrid.setLayout(new java.awt.GridLayout(1, 5, 12, 12));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel1.setForeground(new java.awt.Color(51, 51, 51));
         jPanel1.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -454,7 +460,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         pnlKpiGrid.add(jPanel1);
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel2.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel2.setForeground(new java.awt.Color(51, 51, 51));
         jPanel2.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -492,7 +498,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         pnlKpiGrid.add(jPanel2);
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel3.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel3.setForeground(new java.awt.Color(51, 51, 51));
         jPanel3.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -500,7 +506,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         lblStudentsTitle.setText("Total Students");
         jPanel3.add(lblStudentsTitle);
 
-        lblStudentsVal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblStudentsVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblStudentsVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlStudentsValLayout = new javax.swing.GroupLayout(pnlStudentsVal);
         pnlStudentsVal.setLayout(pnlStudentsValLayout);
@@ -518,7 +525,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         pnlKpiGrid.add(jPanel3);
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel4.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel4.setForeground(new java.awt.Color(51, 51, 51));
         jPanel4.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -526,7 +533,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         lblRevenueTitle.setText("Monthly Revenue");
         jPanel4.add(lblRevenueTitle);
 
-        lblRevenueVal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblRevenueVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblRevenueVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlRevenueValLayout = new javax.swing.GroupLayout(pnlRevenueVal);
         pnlRevenueVal.setLayout(pnlRevenueValLayout);
@@ -546,7 +554,7 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         pnlKpiGrid.add(jPanel4);
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(25, 118, 210)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        jPanel5.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createMatteBorder(3, 0, 0, 0, new java.awt.Color(48, 0, 0)), javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         jPanel5.setForeground(new java.awt.Color(51, 51, 51));
         jPanel5.setLayout(new java.awt.GridLayout(2, 1, 0, 4));
 
@@ -554,7 +562,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         lblOverdueTitle.setText("Overdue Payments");
         jPanel5.add(lblOverdueTitle);
 
-        lblOverdueVal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        lblOverdueVal.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        lblOverdueVal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
 
         javax.swing.GroupLayout pnlOverdueValLayout = new javax.swing.GroupLayout(pnlOverdueVal);
         pnlOverdueVal.setLayout(pnlOverdueValLayout);
@@ -640,6 +649,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         });
         tblHostels.setViewportView(tblHostel);
 
+        jButton1.setBackground(new java.awt.Color(244, 54, 54));
+        jButton1.setForeground(new java.awt.Color(255, 255, 255));
         jButton1.setText("Edit Hostels");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
@@ -696,6 +707,8 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
         });
         tblWarden.setViewportView(tblWardens);
 
+        jButton2.setBackground(new java.awt.Color(244, 54, 54));
+        jButton2.setForeground(new java.awt.Color(255, 255, 255));
         jButton2.setText("Assign Wardens");
         jButton2.addActionListener(this::jButton2ActionPerformed);
 
@@ -842,11 +855,6 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
 
         pnlContent.add(tabMain, java.awt.BorderLayout.CENTER);
 
-        btnLogOut.setBackground(new java.awt.Color(204, 0, 0));
-        btnLogOut.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogOut.setText("Logout");
-        btnLogOut.addActionListener(this::btnLogOutActionPerformed);
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
@@ -861,20 +869,18 @@ private void loadStudentsTable(String selectedHostel, String facultyFilter, Stri
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(pnlContent, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, 196, javax.swing.GroupLayout.PREFERRED_SIZE)
-       .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)));            layout.setVerticalGroup(
+        );
+        layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(plnHeader, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(plnSidebar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(pnlContent, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(btnLogOut)
-                    .addComponent(pnlContent, javax.swing.GroupLayout.DEFAULT_SIZE, 706, Short.MAX_VALUE)));
+                    .addComponent(pnlContent, javax.swing.GroupLayout.DEFAULT_SIZE, 706, Short.MAX_VALUE))
+                .addContainerGap(35, Short.MAX_VALUE))
+        );
+
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents

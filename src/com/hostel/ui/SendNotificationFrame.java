@@ -75,7 +75,7 @@ private void updateTemplateHint() {
         txtMessage = new javax.swing.JTextField();
         btnSend = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Send Notification / Announcement");
         setBackground(new java.awt.Color(102, 0, 0));
         setResizable(false);

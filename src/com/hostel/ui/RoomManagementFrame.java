@@ -34,13 +34,6 @@ public class RoomManagementFrame extends javax.swing.JFrame {
         java.awt.Color navy = new java.awt.Color(48,0,0
         );
 
-javax.swing.JLabel title = new javax.swing.JLabel("Room Allocation", javax.swing.SwingConstants.CENTER);
-title.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
-title.setForeground(java.awt.Color.WHITE);
-title.setOpaque(true);
-title.setBackground(navy);
-title.setBorder(javax.swing.BorderFactory.createEmptyBorder(14, 0, 14, 0));
-
 javax.swing.table.DefaultTableCellRenderer header = new javax.swing.table.DefaultTableCellRenderer();
 header.setBackground(navy);
 header.setForeground(java.awt.Color.WHITE);
@@ -50,7 +43,6 @@ tblRooms.getTableHeader().setDefaultRenderer(header);
 java.awt.Container form = getContentPane();
 form.setBackground(new java.awt.Color(48,0,0));
 javax.swing.JPanel page = new javax.swing.JPanel(new java.awt.BorderLayout());
-page.add(title, java.awt.BorderLayout.NORTH);
 page.add(form, java.awt.BorderLayout.CENTER);
 setContentPane(page);
 pack();
@@ -204,7 +196,7 @@ setLocationRelativeTo(null);
                 .addGap(31, 31, 31)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(btnAllocate)
-                    .addComponent(btnRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnRefresh)
                     .addComponent(btnRelease)
                     .addComponent(btnHistory))
                 .addGap(0, 0, Short.MAX_VALUE))

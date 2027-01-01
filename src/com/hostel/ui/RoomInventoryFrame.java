@@ -166,6 +166,7 @@ public class RoomInventoryFrame extends javax.swing.JFrame {
         lblMonthlyFee.setOpaque(true);
 
         btnAddRoomRange.setBackground(new java.awt.Color(204, 185, 20));
+        btnAddRoomRange.setForeground(new java.awt.Color(255, 255, 255));
         btnAddRoomRange.setText("Add Room Range");
         btnAddRoomRange.addActionListener(this::btnAddRoomRangeActionPerformed);
 

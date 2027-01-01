@@ -91,7 +91,7 @@
               <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="btnAllocate" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="btnRefresh" alignment="3" min="-2" pref="23" max="-2" attributes="0"/>
+                  <Component id="btnRefresh" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnRelease" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnHistory" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>

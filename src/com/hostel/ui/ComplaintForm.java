@@ -45,7 +45,7 @@ public class ComplaintForm extends javax.swing.JFrame {
         btnSubmit = new javax.swing.JButton();
         btnClear = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("University Hostel System - Submit Complaint");
         setBackground(new java.awt.Color(240, 242, 245));
         setPreferredSize(new java.awt.Dimension(620, 480));

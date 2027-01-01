@@ -74,7 +74,6 @@ public class StudentGateVisitorFrame extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("Submit Gate Pass & Visitor Log");
-        setPreferredSize(new java.awt.Dimension(650, 480));
 
         jPanel1.setLayout(new java.awt.BorderLayout());
 
@@ -98,6 +97,8 @@ public class StudentGateVisitorFrame extends javax.swing.JFrame {
         txtExpectedIn.setColumns(5);
         txtExpectedIn.setPreferredSize(new java.awt.Dimension(100, 22));
 
+        btnSubmitLeave.setBackground(new java.awt.Color(0, 145, 148));
+        btnSubmitLeave.setForeground(new java.awt.Color(255, 255, 255));
         btnSubmitLeave.setText("Submit Gate Pass");
         btnSubmitLeave.addActionListener(this::btnSubmitLeaveActionPerformed);
 

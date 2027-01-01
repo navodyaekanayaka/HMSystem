@@ -87,7 +87,7 @@ public class StaffMaintenanceDashboardForm extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setTitle("UniServe - Maintenance & Repair Queue (STAFF)");
 
-        plnHeader.setBackground(new java.awt.Color(15, 32, 65));
+        plnHeader.setBackground(new java.awt.Color(48, 0, 0));
         plnHeader.setPreferredSize(new java.awt.Dimension(1050, 60));
         plnHeader.setLayout(new java.awt.BorderLayout());
 

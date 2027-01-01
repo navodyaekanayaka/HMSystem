@@ -116,7 +116,7 @@ public class StudentDashboardForm extends javax.swing.JFrame {
         navPanel.setBackground(new java.awt.Color(48, 0, 0));
         navPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 10, 12, 10));
         navPanel.setPreferredSize(new java.awt.Dimension(220, 580));
-        navPanel.setLayout(new java.awt.GridLayout(4, 1, 0, 12));
+        navPanel.setLayout(new java.awt.GridLayout(5, 1, 0, 12));
 
         btnOverview.setBackground(new java.awt.Color(43, 0, 0));
         btnOverview.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
