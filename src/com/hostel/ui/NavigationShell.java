@@ -13,10 +13,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingConstants;
 
-/**
- * Shared navigation shell (top header + left sidebar + content area)
- * used across Warden, Admin, and Student dashboard frames.
- */
+
 public class NavigationShell extends JPanel {
 
     private final JPanel sidebarPanel;
@@ -31,7 +28,7 @@ public class NavigationShell extends JPanel {
         String safeTitle = (appTitle != null) ? appTitle : "Hostel Management System";
         String safeRole = (roleName != null) ? roleName : "User";
 
-        // Top Header Bar
+        
         JPanel headerPanel = new JPanel(new BorderLayout());
         headerPanel.setBackground(new Color(28, 45, 74));
         headerPanel.setPreferredSize(new Dimension(0, 56));
@@ -52,14 +49,14 @@ public class NavigationShell extends JPanel {
         headerPanel.add(titleLabel, BorderLayout.WEST);
         headerPanel.add(rightHeader, BorderLayout.EAST);
 
-        // Left Sidebar
+       
         sidebarPanel = new JPanel();
         sidebarPanel.setBackground(new Color(38, 56, 89));
         sidebarPanel.setPreferredSize(new Dimension(210, 0));
         sidebarPanel.setLayout(new GridLayout(0, 1, 0, 6));
         sidebarPanel.setBorder(BorderFactory.createEmptyBorder(16, 12, 16, 12));
 
-        // Main Content Container
+        
         contentPanel = new JPanel(new BorderLayout(16, 16));
         contentPanel.setBackground(new Color(245, 247, 250));
         contentPanel.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));

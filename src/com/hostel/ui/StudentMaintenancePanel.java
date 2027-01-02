@@ -41,7 +41,7 @@ public class StudentMaintenancePanel extends JPanel {
         setLayout(new BorderLayout(10, 10));
         setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
 
-        // Top: submit form
+        
         JPanel form = new JPanel(new GridLayout(3, 4, 8, 8));
         form.setBorder(BorderFactory.createTitledBorder("Submit Maintenance Request"));
         form.add(new JLabel("Block:"));
@@ -60,7 +60,7 @@ public class StudentMaintenancePanel extends JPanel {
         form.add(new JLabel(""));
         form.add(btnSubmit);
 
-        // Center: this student's tickets (read-only)
+        
         String[] columns = {"Ticket ID", "Block", "Room", "Priority", "Status", "Description", "Remarks"};
         tableModel = new DefaultTableModel(columns, 0) {
             @Override
