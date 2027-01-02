@@ -14,12 +14,14 @@ public class FourBedSharedRoom extends SharedRoom {
         return getBaseMonthlyFee();
     }
 
+    @Override
     public void allocateBed(String studentId, String bedNo) throws RoomFullException {
         if (getAvailableBeds() <= 0) {
             throw new RoomFullException("Room " + getRoomNo() + " is already full.");
         }
     }
 
+    @Override
     public void releaseBed(String studentId, String bedNo) {
     }
 }
