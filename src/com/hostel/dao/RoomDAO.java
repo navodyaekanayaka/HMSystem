@@ -104,20 +104,12 @@ public class RoomDAO {
     String insertBedSql = "INSERT INTO beds (room_no, bed_number, status) VALUES (?, ?, 'AVAILABLE')";
 
     String tierLabel;
-    switch (bedsPerRoom) {
-        case 2:
-            tierLabel = "TWO_BED";
-            break;
-        case 4:
-            tierLabel = "FOUR_BED";
-            break;
-        case 6:
-            tierLabel = "SIX_BED";
-            break;
-        default:
-            tierLabel = bedsPerRoom + "_BED";
-            break;
-    }
+    tierLabel = switch (bedsPerRoom) {
+            case 2 -> "TWO_BED";
+            case 4 -> "FOUR_BED";
+            case 6 -> "SIX_BED";
+            default -> bedsPerRoom + "_BED";
+        };
 
     int createdRooms = 0;
 

@@ -89,21 +89,16 @@ public String[] loginByRoleId(String loginId, String password) throws SQLExcepti
         boolean active = rs.getBoolean("is_active");
         String role = rs.getString("role");
 
-        switch (role) {
-            case "ADMIN":
-                return new Admin(userId, fullName, email, phone, active);
-            case "WARDEN":
-                return new Warden(userId, fullName, email, phone, active);
-            case "STUDENT":
-                return new Student(userId, fullName, email, phone, active,
-                        rs.getString("reg_no"),
-                        rs.getString("faculty"),
-                        rs.getString("intake_period"));
-            default:
-                return new AdministrativeStaff(userId, fullName, email, phone, active);
-        }
+        return switch (role) {
+            case "ADMIN" -> new Admin(userId, fullName, email, phone, active);
+            case "WARDEN" -> new Warden(userId, fullName, email, phone, active);
+            case "STUDENT" -> new Student(userId, fullName, email, phone, active,
+                    rs.getString("reg_no"),
+                    rs.getString("faculty"),
+                    rs.getString("intake_period"));
+            default -> new AdministrativeStaff(userId, fullName, email, phone, active);
+        };
     }
-
     public List<User> getAllUsers() throws SQLException {
         List<User> users = new ArrayList<>();
         String sql = "SELECT * FROM users ORDER BY user_id";
@@ -142,8 +137,7 @@ public String[] loginByRoleId(String loginId, String password) throws SQLExcepti
         String faculty = null;
         String intakePeriod = null;
 
-        if (user instanceof Student) {
-            Student student = (Student) user;
+        if (user instanceof Student student) {
             dbRole = "STUDENT";
             regNo = student.getRegNo();
             faculty = student.getFaculty();
@@ -186,8 +180,7 @@ public String[] loginByRoleId(String loginId, String password) throws SQLExcepti
         String faculty = null;
         String intakePeriod = null;
 
-        if (user instanceof Student) {
-            Student student = (Student) user;
+        if (user instanceof Student student) {
             regNo = student.getRegNo();
             faculty = student.getFaculty();
             intakePeriod = student.getAcademicYear();
