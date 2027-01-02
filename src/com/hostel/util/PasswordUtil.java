@@ -6,7 +6,7 @@ import java.security.NoSuchAlgorithmException;
 
 public class PasswordUtil {
 
-    // Converts a plain-text password into a SHA-256 hex hash
+   
     public static String hashPassword(String plainPassword) {
         try {
             MessageDigest md = MessageDigest.getInstance("SHA-256");
@@ -21,7 +21,7 @@ public class PasswordUtil {
         }
     }
 
-    // Helper method to verify a plain-text password against a stored hash
+    
     public static boolean verifyPassword(String plainPassword, String storedHash) {
         return hashPassword(plainPassword).equals(storedHash);
     }
