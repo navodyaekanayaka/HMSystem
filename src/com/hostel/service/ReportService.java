@@ -98,7 +98,7 @@ public class ReportService {
                              + "WHERE student_id = ? AND status IN ('OPEN', 'PENDING', 'IN_PROGRESS')";
 
         try (Connection conn = DBConnection.getConnection()) {
-            // Room & Check-in Date
+           
             String roomLabel = "Not Assigned";
             String checkInDate = "-";
             try (PreparedStatement ps = conn.prepareStatement(roomSql)) {
@@ -116,7 +116,7 @@ public class ReportService {
             } catch (SQLException ignored) {
             }
 
-            // Latest Payment Status
+            
             String paymentStatus = "No Bills";
             try (PreparedStatement ps = conn.prepareStatement(paymentSql)) {
                 ps.setString(1, cleanId);
@@ -128,7 +128,7 @@ public class ReportService {
             } catch (SQLException ignored) {
             }
 
-            // Active Complaints Count
+            
             int activeComplaints = 0;
             try (PreparedStatement ps = conn.prepareStatement(complaintsSql)) {
                 ps.setString(1, cleanId);

@@ -45,7 +45,7 @@ public class RoomAllocationService {
             throws SQLException, InvalidInputException,
             DuplicateRecordException, RoomFullException {
 
-        // Validate required inputs
+        
         if (studentId == null || studentId.trim().isEmpty()
                 || roomNo == null || roomNo.trim().isEmpty()
                 || bedNumber == null || bedNumber.trim().isEmpty()) {
@@ -54,7 +54,7 @@ public class RoomAllocationService {
                     "Student ID, Room No, and Bed Number are required.");
         }
 
-        // Validate dates
+        
         if (checkInDate == null || expectedCheckout == null
                 || !expectedCheckout.isAfter(checkInDate)) {
 
@@ -66,13 +66,13 @@ public class RoomAllocationService {
         roomNo = roomNo.trim();
         bedNumber = bedNumber.trim();
 
-        // Check existing allocation
+        
         if (allocationDAO.hasActiveAllocation(studentId)) {
             throw new DuplicateRecordException(
                     "Student already has an active allocation.");
         }
 
-        // Find room
+        
         SharedRoom room = roomDAO.getRoomByNo(roomNo);
 
         if (room == null || !room.isActive()) {
@@ -80,8 +80,7 @@ public class RoomAllocationService {
                     "Room does not exist or is inactive.");
         }
 
-        // Validate bed number
-                // Validate bed number
+        
         if (!bedNumber.matches("B[0-9]+")) {
             throw new InvalidInputException(
                     "Bed number must be in B1 format.");
@@ -95,19 +94,19 @@ public class RoomAllocationService {
                     "Invalid bed number for this room.");
         }
 
-        // Check room capacity
+        
         if (!room.hasAvailableBed()) {
             throw new RoomFullException(
                     "Room has no available beds.");
         }
 
-        // Check selected bed
+        
         if (allocationDAO.isBedOccupied(roomNo, bedNumber)) {
             throw new DuplicateRecordException(
                     "Selected bed is already occupied.");
         }
 
-        // Allocate bed
+        
         room.allocateBed();
 
         boolean created = allocationDAO.createAllocation(
