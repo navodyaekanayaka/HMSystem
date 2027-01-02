@@ -21,7 +21,7 @@ import java.util.Map;
 
 public class BillingService {
 
-    protected static final double DAILY_LATE_RATE = 50.00; // දිනකට ප්‍රමාද ගාස්තුව රු. 50
+    protected static final double DAILY_LATE_RATE = 50.00; 
     private final PaymentDAO paymentDAO;
 
     public BillingService() {

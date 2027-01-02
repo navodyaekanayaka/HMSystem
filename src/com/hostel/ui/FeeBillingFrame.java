@@ -469,11 +469,12 @@ public class FeeBillingFrame extends JFrame {
             showError("Please select a bill from the table first.");
             return;
         }
-        String receiptText = "==========================================\n"
-                + "   UNIVERSITY HOSTEL MANAGEMENT SYSTEM\n"
-                + "              FEE STATEMENT\n"
-                + "==========================================\n"
-                + "Bill ID       : " + selected.getPaymentId() + "\n"
+        String receiptText = """
+                             ==========================================
+                                UNIVERSITY HOSTEL MANAGEMENT SYSTEM
+                                           FEE STATEMENT
+                             ==========================================
+                             Bill ID       : """ + selected.getPaymentId() + "\n"
                 + "Student ID    : " + selected.getStudentId() + "\n"
                 + "Student Name  : " + selected.getStudentName() + "\n"
                 + "Billing Month : " + selected.getBillingMonth() + "\n"
