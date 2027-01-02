@@ -4,7 +4,7 @@ import java.sql.Timestamp;
 
 public class Notification {
     private int notificationId;
-    private String studentId; // null if sent to all students
+    private String studentId; 
     private String title;
     private String message;
     private String notificationType;
@@ -22,7 +22,7 @@ public class Notification {
         this.createdAt = createdAt;
     }
 
-    // Getters
+   
     public int getNotificationId() { return notificationId; }
     public String getStudentId() { return studentId; }
     public String getTitle() { return title; }

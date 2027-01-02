@@ -3,7 +3,7 @@ package com.hostel.model;
 public class Student extends User {
     private String regNo;
     private String faculty;
-    private String academicYear; // 1st Year, 2nd Year, 3rd Year, 4th Year
+    private String academicYear; 
 
     public Student(String userId, String fullName, String email, String phone, boolean active,
                    String regNo, String faculty, String academicYear) {

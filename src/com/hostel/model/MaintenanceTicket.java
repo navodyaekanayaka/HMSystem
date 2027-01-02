@@ -6,8 +6,8 @@ public class MaintenanceTicket {
     private String blockName;
     private String roomNo;
     private String description;
-    private String priority; // LOW, MEDIUM, HIGH
-    private String status;   // PENDING, IN_PROGRESS, RESOLVED
+    private String priority; 
+    private String status;   
     private String remarks;
 
     public MaintenanceTicket() {
