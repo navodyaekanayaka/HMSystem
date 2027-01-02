@@ -60,6 +60,7 @@ public class SharedRoom implements Allocatable {
         }
     }
 
+    @Override
     public double calculateMonthlyFee() {
     return baseMonthlyFee;
 }
