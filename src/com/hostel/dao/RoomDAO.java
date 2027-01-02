@@ -124,7 +124,7 @@ public class RoomDAO {
     try (Connection conn = DBConnection.getConnection()) {
         conn.setAutoCommit(false);
         try {
-            // Find the next starting bed number based on existing beds in this hostel/block
+           
             int nextBedNumber = 1;
             try (PreparedStatement psCount = conn.prepareStatement(countBedsSql)) {
                 psCount.setString(1, hostelId);
@@ -136,7 +136,7 @@ public class RoomDAO {
                 }
             }
 
-            // Insert each room and its sequentially numbered integer beds
+            
             try (PreparedStatement psRoom = conn.prepareStatement(insertRoomSql);
                  PreparedStatement psBed = conn.prepareStatement(insertBedSql)) {
 
@@ -337,7 +337,7 @@ public class RoomDAO {
                 baseMonthlyFee, status, active);
     }
 
-    // Fallback for any custom bed count (1, 3, 5, 8, 10, etc.)
+    
    return new SharedRoom(
             roomNo, blockName, sharedTier, totalBeds,
             occupiedBeds, baseMonthlyFee, status, active) {

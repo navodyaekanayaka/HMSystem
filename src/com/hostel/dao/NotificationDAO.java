@@ -8,9 +8,7 @@ import java.util.List;
 
 public class NotificationDAO {
 
-    /**
-     * Send a notification to a specific student (e.g., complaint resolved).
-     */
+   
     public boolean sendNotificationToStudent(String studentId, String title, String message, String type) throws SQLException {
         String sql = "INSERT INTO notifications (student_id, title, message, notification_type) VALUES (?, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -23,9 +21,6 @@ public class NotificationDAO {
         }
     }
 
-    /**
-     * Broadcast a notification to ALL students (e.g., gate closing time extended).
-     */
     public boolean broadcastToAllStudents(String title, String message, String type) throws SQLException {
         String sql = "INSERT INTO notifications (student_id, title, message, notification_type) VALUES (NULL, ?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -37,9 +32,7 @@ public class NotificationDAO {
         }
     }
 
-    /**
-     * Fetch notifications for a student (both personal and broadcast notifications).
-     */
+    
     public List<Notification> getNotificationsForStudent(String studentId) throws SQLException {
         List<Notification> list = new ArrayList<>();
         String sql = "SELECT notification_id, student_id, title, message, notification_type, is_read, created_at "
